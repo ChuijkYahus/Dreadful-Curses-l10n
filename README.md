@@ -1,3 +1,3 @@
-# NeoForge Mod Template
+# Malum: Dreadful Abominations
 
-This is a mod template repository for NeoForge mods.
+Form evil pacts, that in some ways manifest as curses, all in a desperate attempt for power.

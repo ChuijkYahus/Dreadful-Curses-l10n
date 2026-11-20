@@ -1,9 +1,9 @@
 plugins {
-    id 'java-library'
-    id 'idea'
-    id 'maven-publish'
-    id 'net.neoforged.moddev' version '1.0.14'
-    id 'net.swedz.deploy-inator' version '1.0.1'
+    id "java-library"
+    id "idea"
+    id "maven-publish"
+    id "net.neoforged.moddev" version "1.0.14"
+    id "net.swedz.deploy-inator" version "1.0.1"
 }
 
 configurations {
@@ -19,28 +19,29 @@ base {
 
 logger.lifecycle("${mod_name} version ${version}")
 
-apply from: 'dependencies.gradle'
+apply from: "dependencies.gradle"
 
-tasks.named('jar') {
+tasks.named("jar") {
     from "LICENSE"
 }
 
-task sourceJar(type: Jar) {
+tasks.register("sourceJar", Jar) {
+    group = "build"
     archiveClassifier.set("sources")
     from sourceSets.main.allJava
     from "LICENSE"
 }
 
-apply from: 'deploy.gradle'
+apply from: "deploy.gradle"
 
-apply from: 'neoforge.gradle'
+apply from: "neoforge.gradle"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+sourceSets.main.resources { srcDir "src/generated/resources" }
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
+    options.encoding = "UTF-8"
 }
 
 idea {
@@ -51,7 +52,6 @@ idea {
 }
 
 processResources {
-    duplicatesStrategy = 'exclude'
-
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     exclude(".cache")
 }

@@ -31,3 +31,10 @@ type = "required"
 versionRange = "${tesseract_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "malum"
+type = "required"
+versionRange = "${malum_version_range}"
+ordering = "AFTER"
+side = "BOTH"

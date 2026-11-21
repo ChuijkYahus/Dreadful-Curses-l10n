@@ -10,6 +10,12 @@ public final class SanguineCurseGeas extends VampirismGeas
 	}
 	
 	@Override
+	public boolean usesDarkVision()
+	{
+		return true;
+	}
+	
+	@Override
 	public float getBiteDamage()
 	{
 		return 4;

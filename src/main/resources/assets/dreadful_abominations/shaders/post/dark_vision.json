@@ -1,0 +1,17 @@
+{
+    "targets": [
+        "final"
+    ],
+    "passes": [
+        {
+            "name": "dreadful_abominations:dark_vision",
+            "intarget": "minecraft:main",
+            "outtarget": "final"
+        },
+        {
+            "name": "blit",
+            "intarget": "final",
+            "outtarget": "minecraft:main"
+        }
+    ]
+}

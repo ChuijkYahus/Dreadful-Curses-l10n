@@ -13,20 +13,6 @@ public final class DAAttributes
 {
 	public static final DeferredRegister<Attribute> REGISTRY = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, DreadfulAbominations.ID);
 	
-	public static void init(IEventBus bus)
-	{
-		REGISTRY.register(bus);
-		
-		bus.addListener((EntityAttributeModificationEvent event) ->
-				event.getTypes().forEach((entityType) ->
-				{
-					for(var entry : REGISTRY.getEntries())
-					{
-						event.add(entityType, entry);
-					}
-				}));
-	}
-	
 	public static final DeferredHolder<Attribute, Attribute> LIFE_STEAL = register(
 			"life_steal",
 			"Life Steal",
@@ -55,5 +41,19 @@ public final class DAAttributes
 				() -> new BaseZeroPercentageRangedAttribute(descriptionId, minValue, maxValue)
 						.setSyncable(true)
 		);
+	}
+	
+	public static void init(IEventBus bus)
+	{
+		REGISTRY.register(bus);
+		
+		bus.addListener((EntityAttributeModificationEvent event) ->
+				event.getTypes().forEach((entityType) ->
+				{
+					for(var entry : REGISTRY.getEntries())
+					{
+						event.add(entityType, entry);
+					}
+				}));
 	}
 }

@@ -4,12 +4,14 @@
     "package": "net.swedz.dreadful_abominations.mixin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
+        "malum.RemoveGeasListenerMixin",
         "malum.accessor.TotemicRuneCurioItemAccessor",
         "minecraft.NoFoodFromNonVampiricFoodsMixin"
     ],
     "client": [
         "malum.BrighterGeasDistortionMixin",
-        "minecraft.BloodBarMixin"
+        "minecraft.BloodBarMixin",
+        "minecraft.DarkVisionBrightnessMixin"
     ],
     "injectors": {
         "defaultRequire": 1

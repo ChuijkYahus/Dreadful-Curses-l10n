@@ -21,11 +21,6 @@ public final class DAGeasa
 {
 	private static final DeferredGeasTypes REGISTRY = DeferredGeasTypes.create(DreadfulAbominations.ID);
 	
-	public static void init(IEventBus bus)
-	{
-		REGISTRY.register(bus);
-	}
-	
 	public static final GeasHolder<GeasEffectType> SANGUINE_CURSE = register(
 			"sanguine_curse",
 			"Sanguine Curse",
@@ -50,5 +45,10 @@ public final class DAGeasa
 		LanguageDatagenProvider.include(DreadfulAbominations.ID + ".gui.geas." + name, englishName);
 		LanguageDatagenProvider.include(DreadfulAbominations.ID + ".gui.geas." + name + ".tooltip", subtext);
 		return REGISTRY.register(name, () -> new GeasEffectType(effect, spiritTypes));
+	}
+	
+	public static void init(IEventBus bus)
+	{
+		REGISTRY.register(bus);
 	}
 }

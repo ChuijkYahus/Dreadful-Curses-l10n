@@ -15,27 +15,6 @@ import java.util.function.Function;
 
 public final class DAItems
 {
-	public static final class Registry
-	{
-		public static final  DeferredRegister.Items  ITEMS   = DeferredRegister.createItems(DreadfulAbominations.ID);
-		private static final Map<String, ItemHolder> HOLDERS = Maps.newHashMap();
-		
-		private static void init(IEventBus bus)
-		{
-			ITEMS.register(bus);
-		}
-		
-		public static void include(ItemHolder holder)
-		{
-			HOLDERS.put(holder.identifier().id(), holder);
-		}
-	}
-	
-	public static void init(IEventBus bus)
-	{
-		Registry.init(bus);
-	}
-	
 	public static final ItemHolder<BloodBottleItem> BLOOD_BOTTLE = create
 			(
 					"blood_bottle",
@@ -67,5 +46,26 @@ public final class DAItems
 		ItemHolder<Type> holder = new ItemHolder<>(DreadfulAbominations.id(id), englishName, Registry.ITEMS, creator).sorted(sortOrder);
 		Registry.include(holder);
 		return holder;
+	}
+	
+	public static final class Registry
+	{
+		public static final  DeferredRegister.Items  ITEMS   = DeferredRegister.createItems(DreadfulAbominations.ID);
+		private static final Map<String, ItemHolder> HOLDERS = Maps.newHashMap();
+		
+		private static void init(IEventBus bus)
+		{
+			ITEMS.register(bus);
+		}
+		
+		public static void include(ItemHolder holder)
+		{
+			HOLDERS.put(holder.identifier().id(), holder);
+		}
+	}
+	
+	public static void init(IEventBus bus)
+	{
+		Registry.init(bus);
 	}
 }

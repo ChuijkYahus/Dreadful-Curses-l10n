@@ -116,11 +116,10 @@ public abstract class VampirismGeas extends GeasEffect
 		{
 			return;
 		}
-		
-		// TODO dark vision / night vision
-		
 		this.burn(entity);
 	}
+	
+	public abstract boolean usesDarkVision();
 	
 	public abstract float getBiteDamage();
 	

@@ -7,10 +7,12 @@
   "dreadful_abominations.gui.geas.sanguine_curse": "Sanguine Curse",
   "dreadful_abominations.gui.geas.sanguine_curse.tooltip": "Reject thy humanity",
   "geas.effect.dreadful_abominations.burn_in_sunlight": "Natural sunlight burns your skin",
-  "geas.effect.dreadful_abominations.dark_vision": "Your eyes see clearly in the dark",
+  "geas.effect.dreadful_abominations.dark_vision": "Your eyes see clearly in the dark %s",
   "geas.effect.dreadful_abominations.only_blood_food": "Only blood satiates your hunger",
   "geas.effect.dreadful_abominations.vampiric_bite": "Collect blood by biting living creatures with a bottle in hand %s %s",
   "item.dreadful_abominations.blood_bottle": "Blood Bottle",
   "itemGroup.dreadful_abominations.dreadful_abominations": "Malum: Dreadful Abominations",
+  "key.categories.dreadful_abominations.dreadful_abominations": "Malum: Dreadful Abominations",
+  "key.dreadful_abominations.toggle_eyes_of_the_night": "Toggle Eyes of the Night",
   "tag.item.dreadful_abominations.vampire_foods": "Vampire Foods"
 }

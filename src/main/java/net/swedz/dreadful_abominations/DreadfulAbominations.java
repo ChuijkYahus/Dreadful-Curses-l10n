@@ -7,6 +7,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.swedz.dreadful_abominations.datagen.client.provider.LanguageDatagenProvider;
+import net.swedz.dreadful_abominations.network.DAPackets;
 import net.swedz.dreadful_abominations.text.DAText;
 import net.swedz.tesseract.api.Assert;
 import net.swedz.tesseract.neoforge.lang.LangManager;
@@ -31,10 +32,12 @@ public final class DreadfulAbominations
 	{
 		setupText();
 		
+		DAAttachments.init(bus);
 		DAAttributes.init(bus);
-		DAItems.init(bus);
-		DAGeasa.init(bus);
 		DACreativeTabs.init(bus);
+		DAGeasa.init(bus);
+		DAItems.init(bus);
+		DAPackets.init(bus);
 	}
 	
 	private static DAText TEXT;

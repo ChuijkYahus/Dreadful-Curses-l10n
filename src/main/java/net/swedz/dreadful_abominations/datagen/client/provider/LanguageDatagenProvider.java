@@ -6,6 +6,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.swedz.dreadful_abominations.DADamageTypes;
 import net.swedz.dreadful_abominations.DAItems;
+import net.swedz.dreadful_abominations.DAKeybinds;
 import net.swedz.dreadful_abominations.DATags;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
 import net.swedz.tesseract.neoforge.lang.LangInstance;
@@ -51,6 +52,13 @@ public final class LanguageDatagenProvider extends LanguageProvider
 		{
 			this.add(item.asItem(), item.identifier().englishName());
 		}
+		
+		for(var keybind : DAKeybinds.Registry.getMappings())
+		{
+			this.add(keybind.descriptionId(), keybind.englishName());
+		}
+		
+		this.add(DAKeybinds.CATEGORY, DreadfulAbominations.NAME);
 		
 		this.addTag(() -> DATags.Items.VAMPIRE_FOODS, "Vampire Foods");
 		

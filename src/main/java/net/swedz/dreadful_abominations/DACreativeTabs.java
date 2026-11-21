@@ -14,11 +14,6 @@ public final class DACreativeTabs
 {
 	private static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, DreadfulAbominations.ID);
 	
-	public static void init(IEventBus bus)
-	{
-		CREATIVE_MODE_TABS.register(bus);
-	}
-	
 	public static final Supplier<CreativeModeTab> CREATIVE_TAB = CREATIVE_MODE_TABS.register(
 			DreadfulAbominations.ID,
 			() -> CreativeModeTab.builder()
@@ -40,4 +35,9 @@ public final class DACreativeTabs
 					})
 					.build()
 	);
+	
+	public static void init(IEventBus bus)
+	{
+		CREATIVE_MODE_TABS.register(bus);
+	}
 }

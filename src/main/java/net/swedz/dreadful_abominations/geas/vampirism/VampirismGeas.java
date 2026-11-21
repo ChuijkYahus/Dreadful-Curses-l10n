@@ -4,9 +4,11 @@ import com.google.common.collect.Multimap;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
 import com.sammy.malum.core.systems.geas.GeasEffect;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
+import com.sammy.malum.registry.common.item.MalumItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -16,6 +18,8 @@ import net.swedz.dreadful_abominations.DAAttributes;
 import net.swedz.dreadful_abominations.DAGeasa;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
 import net.swedz.dreadful_abominations.geas.GeasTooltips;
+import net.swedz.dreadful_abominations.mixin.malum.accessor.TotemicRuneCurioItemAccessor;
+import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.function.Consumer;
 
@@ -83,18 +87,39 @@ public abstract class VampirismGeas extends GeasEffect
 		return false;
 	}
 	
+	private void burn(LivingEntity entity)
+	{
+		if(this.isInSun(entity))
+		{
+			entity.igniteForSeconds(8);
+			
+			// Immediately trigger Rune of Fiery Embrace so there's no fire ticks
+			var curios = CuriosApi.getCuriosInventory(entity);
+			if(curios.isPresent())
+			{
+				var curiosInventory = curios.get();
+				var totemCurioFound = curiosInventory.findFirstCurio(MalumItems.RUNE_OF_FIERY_EMBRACE.get());
+				if(totemCurioFound.isPresent())
+				{
+					var item = (TotemicRuneCurioItemAccessor) totemCurioFound.get().stack().getItem();
+					item.getEffect().value().applyRuneEffect((ServerLevel) entity.level(), entity);
+					entity.extinguishFire();
+				}
+			}
+		}
+	}
+	
 	@Override
 	public void update(EntityTickEvent.Pre event, LivingEntity entity)
 	{
+		if(entity.level().isClientSide())
+		{
+			return;
+		}
+		
 		// TODO dark vision / night vision
 		
-		if(this.isInSun(entity))
-		{
-			// TODO helmet? umbrella?
-			// TODO potential synergy with rune of fiery embrace? could skip the ignite here and just apply the rune
-			//      effect so theres no annoying flickering
-			entity.igniteForSeconds(8);
-		}
+		this.burn(entity);
 	}
 	
 	public abstract float getBiteDamage();

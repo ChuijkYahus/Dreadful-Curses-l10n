@@ -4,6 +4,7 @@
     "package": "net.swedz.dreadful_abominations.mixin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
+        "malum.accessor.TotemicRuneCurioItemAccessor",
         "minecraft.NoFoodFromNonVampiricFoodsMixin"
     ],
     "client": [

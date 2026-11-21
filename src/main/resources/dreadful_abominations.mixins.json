@@ -3,8 +3,13 @@
     "minVersion": "0.8",
     "package": "net.swedz.dreadful_abominations.mixin",
     "compatibilityLevel": "JAVA_21",
-    "mixins": [],
-    "client": [],
+    "mixins": [
+        "minecraft.NoFoodFromNonVampiricFoodsMixin"
+    ],
+    "client": [
+        "malum.BrighterGeasDistortionMixin",
+        "minecraft.BloodBarMixin"
+    ],
     "injectors": {
         "defaultRequire": 1
     }

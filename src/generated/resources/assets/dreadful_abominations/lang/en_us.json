@@ -1,0 +1,16 @@
+{
+  "attribute.name.generic.dreadful_abominations.life_feed": "Life Feed",
+  "attribute.name.generic.dreadful_abominations.life_steal": "Life Steal",
+  "death.attack.dreadful_abominations.vampiric_bite": "%1$s had all their blood drained",
+  "death.attack.dreadful_abominations.vampiric_bite.item": "%1$s was devoured by %2$s using %3$s",
+  "death.attack.dreadful_abominations.vampiric_bite.player": "%1$s was devoured by %2$s",
+  "dreadful_abominations.gui.geas.sanguine_curse": "Sanguine Curse",
+  "dreadful_abominations.gui.geas.sanguine_curse.tooltip": "Reject thy humanity",
+  "geas.effect.dreadful_abominations.burn_in_sunlight": "Natural sunlight burns your skin",
+  "geas.effect.dreadful_abominations.dark_vision": "Your eyes see clearly in the dark",
+  "geas.effect.dreadful_abominations.only_blood_food": "Only blood satiates your hunger",
+  "geas.effect.dreadful_abominations.vampiric_bite": "Collect blood by biting living creatures with a bottle in hand %s %s",
+  "item.dreadful_abominations.blood_bottle": "Blood Bottle",
+  "itemGroup.dreadful_abominations.dreadful_abominations": "Malum: Dreadful Abominations",
+  "tag.item.dreadful_abominations.vampire_foods": "Vampire Foods"
+}

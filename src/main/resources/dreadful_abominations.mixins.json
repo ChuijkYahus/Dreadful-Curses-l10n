@@ -11,7 +11,8 @@
     "client": [
         "malum.BrighterGeasDistortionMixin",
         "minecraft.BloodBarMixin",
-        "minecraft.DarkVisionBrightnessMixin"
+        "minecraft.DarkVisionBrightnessMixin",
+        "minecraft.GameRendererMixin"
     ],
     "injectors": {
         "defaultRequire": 1

@@ -22,7 +22,7 @@ public final class DarkVisionPostProcessor extends PostProcessor
 	}
 	
 	@Override
-	public void beforeProcess(Matrix4f viewModelStack)
+	public void beforeProcess(Matrix4f matrix)
 	{
 		if(effects != null)
 		{

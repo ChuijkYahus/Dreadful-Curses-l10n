@@ -12,7 +12,6 @@ import net.swedz.dreadful_abominations.DreadfulAbominations;
 import net.swedz.dreadful_abominations.client.shader.DarkVisionPostProcessor;
 import net.swedz.dreadful_abominations.geas.vampirism.VampirismGeas;
 import net.swedz.dreadful_abominations.network.packet.SetEyesOfTheNightPacket;
-import team.lodestar.lodestone.systems.postprocess.PostProcessHandler;
 
 @EventBusSubscriber(modid = DreadfulAbominations.ID, value = Dist.CLIENT)
 public final class EyesOfTheNightHandler
@@ -56,7 +55,7 @@ public final class EyesOfTheNightHandler
 	@SubscribeEvent
 	private static void onSetup(FMLClientSetupEvent event)
 	{
-		PostProcessHandler.addInstance(DarkVisionPostProcessor.INSTANCE);
+		PostererProcessHandler.addInstance(DarkVisionPostProcessor.INSTANCE);
 	}
 	
 	public static float getShaderProgress()

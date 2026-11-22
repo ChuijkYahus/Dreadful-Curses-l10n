@@ -20,27 +20,27 @@ public final class PostererProcessHandler
 {
 	private static final List<PostProcessor> INSTANCES = new ArrayList<>();
 	
-	private static boolean didCopyDepth = false;
+	private static boolean DID_COPY_DEPTH = false;
 	
 	public static void addInstance(PostProcessor instance)
 	{
 		INSTANCES.add(instance);
 	}
 	
-	public static void render()
+	private static void render()
 	{
 		INSTANCES.forEach(PostProcessor::applyPostProcess);
 		Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
 	}
 	
-	public static void copyDepthBuffer()
+	private static void copyDepthBuffer()
 	{
-		if(didCopyDepth)
+		if(DID_COPY_DEPTH)
 		{
 			return;
 		}
 		INSTANCES.forEach(PostProcessor::copyDepthBuffer);
-		didCopyDepth = true;
+		DID_COPY_DEPTH = true;
 	}
 	
 	public static void resize(int width, int height)
@@ -53,6 +53,6 @@ public final class PostererProcessHandler
 	{
 		copyDepthBuffer();
 		render();
-		didCopyDepth = false;
+		DID_COPY_DEPTH = false;
 	}
 }

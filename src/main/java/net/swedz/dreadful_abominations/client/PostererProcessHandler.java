@@ -18,18 +18,18 @@ import java.util.List;
 @EventBusSubscriber(modid = DreadfulAbominations.ID, value = Dist.CLIENT)
 public final class PostererProcessHandler
 {
-	private static final List<PostProcessor> instances = new ArrayList<>();
+	private static final List<PostProcessor> INSTANCES = new ArrayList<>();
 	
 	private static boolean didCopyDepth = false;
 	
 	public static void addInstance(PostProcessor instance)
 	{
-		instances.add(instance);
+		INSTANCES.add(instance);
 	}
 	
 	public static void render()
 	{
-		instances.forEach(PostProcessor::applyPostProcess);
+		INSTANCES.forEach(PostProcessor::applyPostProcess);
 		Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
 	}
 	
@@ -39,13 +39,13 @@ public final class PostererProcessHandler
 		{
 			return;
 		}
-		instances.forEach(PostProcessor::copyDepthBuffer);
+		INSTANCES.forEach(PostProcessor::copyDepthBuffer);
 		didCopyDepth = true;
 	}
 	
 	public static void resize(int width, int height)
 	{
-		instances.forEach((processor) -> processor.resize(width, height));
+		INSTANCES.forEach((processor) -> processor.resize(width, height));
 	}
 	
 	@SubscribeEvent(priority = EventPriority.LOWEST)

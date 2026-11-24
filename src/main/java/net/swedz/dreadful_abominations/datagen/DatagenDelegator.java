@@ -13,7 +13,7 @@ public final class DatagenDelegator
 	@SubscribeEvent
 	private static void gatherData(GatherDataEvent event)
 	{
-		DatagenDelegatorClient.configure(event);
 		DatagenDelegatorServer.configure(event);
+		DatagenDelegatorClient.configure(event);
 	}
 }

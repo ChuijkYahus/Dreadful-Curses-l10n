@@ -3,8 +3,11 @@ package net.swedz.dreadful_abominations;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.swedz.dreadful_abominations.component.blood.BloodTier;
+import net.swedz.dreadful_abominations.item.BloodBottleItem;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
 
 import java.util.Comparator;
@@ -25,6 +28,25 @@ public final class DACreativeTabs
 						Comparator<ItemHolder> compareByName = Comparator.comparing((i) -> i.identifier().id());
 						DAItems.values().stream()
 								.sorted(compareBySortOrder.thenComparing(compareByName))
+								.<ItemStack>mapMulti((item, stream) ->
+								{
+									if(item.asItem() instanceof BloodBottleItem)
+									{
+										params.holders().lookupOrThrow(BloodTier.KEY)
+												.listElements()
+												.map((tier) ->
+												{
+													var stack = new ItemStack(item);
+													stack.set(DAComponents.BLOOD_TIER, tier);
+													return stack;
+												})
+												.forEach(stream);
+									}
+									else
+									{
+										stream.accept(item.asItem().getDefaultInstance());
+									}
+								})
 								.forEach(output::accept);
 						
 						for(var geasHolder : DAGeasa.values())

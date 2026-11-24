@@ -1,12 +1,14 @@
 package net.swedz.dreadful_abominations;
 
 import com.google.common.collect.Maps;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.swedz.dreadful_abominations.datagen.client.provider.ItemModelsDatagenProvider;
 import net.swedz.dreadful_abominations.item.BloodBottleItem;
+import net.swedz.dreadful_abominations.item.BloodlustItem;
 import net.swedz.tesseract.neoforge.registry.SortOrder;
-import net.swedz.tesseract.neoforge.registry.common.CommonModelBuilders;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
 
 import java.util.Map;
@@ -20,10 +22,21 @@ public final class DAItems
 					"blood_bottle",
 					"Blood Bottle",
 					BloodBottleItem::new,
-					SortOrder.UNSORTED
+					DASortOrder.RESOURCES
 			)
 			.tag(DATags.Items.VAMPIRE_FOODS)
-			.withModelBuilder(CommonModelBuilders::generated)
+			.withModel(ItemModelsDatagenProvider::bloodTieredGenerated)
+			.register();
+	
+	public static final ItemHolder<BloodlustItem> BLOODLUST = create
+			(
+					"bloodlust",
+					"Bloodlust",
+					BloodlustItem::new,
+					DASortOrder.GEAR
+			)
+			.tag(ItemTags.SWORDS)
+			.withModel(ItemModelsDatagenProvider::bloodTieredHandheld)
 			.register();
 	
 	public static Set<ItemHolder> values()

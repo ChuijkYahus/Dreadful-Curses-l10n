@@ -16,12 +16,6 @@ public final class SanguineCurseGeas extends VampirismGeas
 	}
 	
 	@Override
-	public float getBiteDamage()
-	{
-		return 4;
-	}
-	
-	@Override
 	protected float getLifeStealScale()
 	{
 		return 0.15f;

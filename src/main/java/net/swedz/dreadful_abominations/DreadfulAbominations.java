@@ -6,6 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.swedz.dreadful_abominations.component.blood.BloodTier;
 import net.swedz.dreadful_abominations.datagen.client.provider.LanguageDatagenProvider;
 import net.swedz.dreadful_abominations.network.DAPackets;
 import net.swedz.dreadful_abominations.text.DAText;
@@ -34,10 +36,16 @@ public final class DreadfulAbominations
 		
 		DAAttachments.init(bus);
 		DAAttributes.init(bus);
+		DAComponents.init(bus);
 		DACreativeTabs.init(bus);
 		DAGeasa.init(bus);
 		DAItems.init(bus);
 		DAPackets.init(bus);
+		
+		bus.addListener((DataPackRegistryEvent.NewRegistry event) ->
+		{
+			event.dataPackRegistry(BloodTier.KEY, BloodTier.DIRECT_CODEC, BloodTier.DIRECT_CODEC);
+		});
 	}
 	
 	private static DAText TEXT;

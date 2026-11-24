@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.swedz.dreadful_abominations.DAAttributes;
 import net.swedz.dreadful_abominations.DAGeasa;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
-import net.swedz.dreadful_abominations.geas.GeasTooltips;
+import net.swedz.dreadful_abominations.geas.MalumlikeTooltips;
 import net.swedz.dreadful_abominations.mixin.malum.accessor.TotemicRuneCurioItemAccessor;
 import top.theillusivec4.curios.api.CuriosApi;
 
@@ -63,11 +63,10 @@ public abstract class VampirismGeas extends GeasEffect
 	@Override
 	public void addTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
 	{
-		lines.accept(GeasTooltips.positiveEffect(DreadfulAbominations.text().geasEffect().darkVision()));
+		lines.accept(MalumlikeTooltips.positiveEffect(DreadfulAbominations.text().effect().darkVision()));
 		super.addTooltipComponents(entity, lines, flag);
-		lines.accept(GeasTooltips.positiveEffect(DreadfulAbominations.text().geasEffect().vampiricBite(this.getBiteDamage())));
-		lines.accept(GeasTooltips.negativeEffect(DreadfulAbominations.text().geasEffect().burnInSunlight()));
-		lines.accept(GeasTooltips.negativeEffect(DreadfulAbominations.text().geasEffect().onlyBloodFood()));
+		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulAbominations.text().effect().burnInSunlight()));
+		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulAbominations.text().effect().onlyBloodFood()));
 	}
 	
 	@SuppressWarnings("deprecation")
@@ -120,8 +119,6 @@ public abstract class VampirismGeas extends GeasEffect
 	}
 	
 	public abstract boolean usesDarkVision();
-	
-	public abstract float getBiteDamage();
 	
 	protected abstract float getLifeStealScale();
 	

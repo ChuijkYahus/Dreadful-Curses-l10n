@@ -1,0 +1,14 @@
+{
+  "color": 12189798,
+  "damage_additional": 8.0,
+  "food": {
+    "nutrition": 20,
+    "saturation": 20.0
+  },
+  "includes_tag": "dreadful_abominations:legendary_blooded",
+  "particles": {
+    "alpha": 0.75,
+    "color": 15712278
+  },
+  "rarity": "uncommon"
+}

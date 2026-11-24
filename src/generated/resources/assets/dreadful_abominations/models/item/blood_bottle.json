@@ -1,6 +1,9 @@
 {
   "parent": "minecraft:item/generated",
+  "loader": "dreadful_abominations:blood_tiered",
   "textures": {
-    "layer0": "dreadful_abominations:item/blood_bottle"
+    "dreadful_abominations:bestial": "dreadful_abominations:item/blood_bottle/bestial",
+    "dreadful_abominations:legendary": "dreadful_abominations:item/blood_bottle/legendary",
+    "dreadful_abominations:mortal": "dreadful_abominations:item/blood_bottle/mortal"
   }
 }

@@ -30,5 +30,5 @@ public interface DAText
 	);
 	
 	@TextSubSection(skipPath = true)
-	DAGeasEffectText geasEffect();
+	DAEffectText effect();
 }

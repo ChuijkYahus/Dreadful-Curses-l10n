@@ -1,6 +1,6 @@
 package net.swedz.dreadful_abominations.item;
 
-import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,37 +9,95 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.UseAnim;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.swedz.dreadful_abominations.DADamageTypes;
-import net.swedz.dreadful_abominations.DAItems;
-import net.swedz.dreadful_abominations.DreadfulAbominations;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import net.swedz.dreadful_abominations.DAComponents;
+import net.swedz.dreadful_abominations.component.blood.BloodTier;
 import net.swedz.dreadful_abominations.geas.vampirism.VampirismGeas;
+import team.lodestar.lodestone.handlers.screenparticle.ParticleEmitterHandler;
+import team.lodestar.lodestone.registry.common.particle.LodestoneScreenParticleTypes;
+import team.lodestar.lodestone.systems.easing.Easing;
+import team.lodestar.lodestone.systems.particle.builder.ScreenParticleBuilder;
+import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
+import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
+import team.lodestar.lodestone.systems.particle.screen.ScreenParticleHolder;
 
-@EventBusSubscriber(modid = DreadfulAbominations.ID)
-public final class BloodBottleItem extends Item
+import java.awt.Color;
+import java.util.List;
+import java.util.Optional;
+
+public final class BloodBottleItem extends Item implements ParticleEmitterHandler.ItemParticleSupplier
 {
-	private static final FoodProperties FOOD_WHEN_VAMPIRE = new FoodProperties.Builder()
-			.usingConvertsTo(Items.GLASS_BOTTLE)
-			.alwaysEdible()
-			.nutrition(5)
-			.saturationModifier(6)
-			.build();
+	private static final BloodTier.Food FALLBACK_FOOD_WHEN_VAMPIRE = new BloodTier.Food(0, 0, List.of());
 	
-	private static final FoodProperties FOOD_WHEN_NOT_VAMPIRE = new FoodProperties.Builder()
-			.usingConvertsTo(Items.GLASS_BOTTLE)
-			.alwaysEdible()
-			.effect(() -> new MobEffectInstance(MobEffects.POISON, 5 * 20, 0), 1)
-			.effect(() -> new MobEffectInstance(MobEffects.HUNGER, 30 * 20, 0), 1)
-			.effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20, 0), 1)
-			.build();
+	private static final BloodTier.Food FOOD_WHEN_NOT_VAMPIRE = new BloodTier.Food(
+			0,
+			0,
+			List.of(
+					new FoodProperties.PossibleEffect(
+							() -> new MobEffectInstance(MobEffects.POISON, 5 * 20, 0),
+							1
+					),
+					new FoodProperties.PossibleEffect(
+							() -> new MobEffectInstance(MobEffects.HUNGER, 30 * 20, 0),
+							1
+					),
+					new FoodProperties.PossibleEffect(
+							() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20, 0),
+							1
+					)
+			)
+	);
+	
+	private static FoodProperties withConvertsToBottle(BloodTier.Food food)
+	{
+		var properties = food.toProperties();
+		return new FoodProperties(
+				properties.nutrition(),
+				properties.saturation(),
+				properties.canAlwaysEat(),
+				properties.eatSeconds(),
+				Optional.of(new ItemStack(Items.GLASS_BOTTLE)),
+				properties.effects()
+		);
+	}
 	
 	public BloodBottleItem(Properties properties)
 	{
 		super(properties
 				.craftRemainder(Items.GLASS_BOTTLE));
+	}
+	
+	@Override
+	public void verifyComponentsAfterLoad(ItemStack stack)
+	{
+		var bloodTier = stack.get(DAComponents.BLOOD_TIER);
+		if(bloodTier == null)
+		{
+			var server = ServerLifecycleHooks.getCurrentServer();
+			if(server == null)
+			{
+				return;
+			}
+			bloodTier = BloodTier.getFallback(server.registryAccess());
+			if(bloodTier != null)
+			{
+				stack.set(DAComponents.BLOOD_TIER, bloodTier);
+			}
+		}
+		stack.set(DataComponents.RARITY, bloodTier.value().rarity());
+	}
+	
+	@Override
+	public String getDescriptionId(ItemStack stack)
+	{
+		var bloodTier = stack.get(DAComponents.BLOOD_TIER);
+		if(bloodTier != null)
+		{
+			return bloodTier.getKey().location().withPrefix("blood_bottle.").toLanguageKey("item");
+		}
+		return super.getDescriptionId(stack);
 	}
 	
 	@Override
@@ -51,35 +109,44 @@ public final class BloodBottleItem extends Item
 	@Override
 	public FoodProperties getFoodProperties(ItemStack stack, LivingEntity entity)
 	{
-		return VampirismGeas.isVampire(entity) ? FOOD_WHEN_VAMPIRE : FOOD_WHEN_NOT_VAMPIRE;
+		var food = FOOD_WHEN_NOT_VAMPIRE;
+		if(VampirismGeas.isVampire(entity))
+		{
+			var bloodTier = stack.get(DAComponents.BLOOD_TIER);
+			food = bloodTier != null ?
+					bloodTier.value().food() :
+					FALLBACK_FOOD_WHEN_VAMPIRE;
+		}
+		return withConvertsToBottle(food);
 	}
 	
-	@SubscribeEvent(priority = EventPriority.LOWEST)
-	private static void onBloodDrainEntity(PlayerInteractEvent.EntityInteract event)
+	@Override
+	public void spawnEarlyParticles(ScreenParticleHolder target, Level level, float partialTick, ItemStack stack, float x, float y)
 	{
-		var player = event.getEntity();
-		var stack = event.getItemStack();
-		
-		if(!player.level().isClientSide() &&
-		   stack.is(Items.GLASS_BOTTLE) &&
-		   VampirismGeas.isVampire(player) &&
-		   event.getTarget() instanceof LivingEntity target &&
-		   target.isAttackable() &&
-		   !target.skipAttackInteraction(player) &&
-		   !target.getType().is(EntityTypeTags.UNDEAD))
+		var bloodTier = stack.get(DAComponents.BLOOD_TIER);
+		if(bloodTier != null && bloodTier.value().particles().isPresent())
 		{
-			var vampirism = VampirismGeas.getVampirismOf(player);
-			var damageSource = DADamageTypes.vampiricBite(player);
-			if(target.hurt(damageSource, vampirism.getBiteDamage()))
-			{
-				stack.consume(1, player);
-				
-				var resultStack = new ItemStack(DAItems.BLOOD_BOTTLE);
-				if(!player.getInventory().add(resultStack))
-				{
-					player.drop(resultStack, false);
-				}
-			}
+			var particles = bloodTier.value().particles().get();
+			
+			var color = new Color(particles.color());
+			float alphaMultiplier = particles.alpha();
+			double yOffset = 2;
+			double xOffset = 0;
+			float scale = 1;
+			float time = level.getGameTime() + partialTick;
+			var spinDataBuilder = SpinParticleData.create(0, 1).setSpinOffset(0.025f * time % 6.28f).setEasing(Easing.EXPO_IN_OUT);
+			ScreenParticleBuilder.create(LodestoneScreenParticleTypes.STAR, target)
+					.setTransparencyData(GenericParticleData.create(0.08f * alphaMultiplier, 0f).setEasing(Easing.QUINTIC_IN).build())
+					.setScaleData(GenericParticleData.create((float) (1.5f + Math.sin(time * 0.1f) * 0.125f) * scale, 0).build())
+					.setColorData(ColorParticleData.create(color).setCoefficient(1.25f).build())
+					.setLifetime(7)
+					.setRandomOffset(0.05f)
+					.setSpinData(spinDataBuilder.build())
+					.spawnOnStack(xOffset, yOffset)
+					.setScaleData(GenericParticleData.create((float) (1.4f - Math.sin(time * 0.075f) * 0.125f) * scale, 0).build())
+					.setColorData(ColorParticleData.create(color).build())
+					.setSpinData(spinDataBuilder.setSpinOffset(0.785f - 0.01f * time % 6.28f).build())
+					.spawnOnStack(xOffset, yOffset);
 		}
 	}
 }

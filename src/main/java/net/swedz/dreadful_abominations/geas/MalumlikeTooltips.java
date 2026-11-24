@@ -4,11 +4,16 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-public final class GeasTooltips
+public final class MalumlikeTooltips
 {
 	private static String toEffectLanguageKey(ResourceLocation id)
 	{
 		return id.getNamespace() + ".effect.geas." + id.getPath();
+	}
+	
+	public static Component baseEffect(Component text)
+	{
+		return Component.literal(" ").append(text).withStyle(ChatFormatting.DARK_GREEN);
 	}
 	
 	public static Component positiveEffect(Component text)

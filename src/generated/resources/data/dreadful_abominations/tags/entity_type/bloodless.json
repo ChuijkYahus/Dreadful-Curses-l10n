@@ -2,6 +2,11 @@
   "values": [
     "#minecraft:undead",
     "minecraft:iron_golem",
-    "minecraft:snow_golem"
+    "minecraft:snow_golem",
+    "minecraft:armor_stand",
+    {
+      "id": "dummmmmmy:target_dummy",
+      "required": false
+    }
   ]
 }

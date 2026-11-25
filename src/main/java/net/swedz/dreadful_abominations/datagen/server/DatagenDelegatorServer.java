@@ -6,7 +6,6 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.swedz.dreadful_abominations.component.blood.BloodTier;
 import net.swedz.dreadful_abominations.datagen.server.provider.BloodTierDatagenProvider;
 import net.swedz.dreadful_abominations.datagen.server.provider.BloodTierTagDatagenProvider;
-import net.swedz.dreadful_abominations.datagen.server.provider.DamageTypeTagDatagenProvider;
 import net.swedz.dreadful_abominations.datagen.server.provider.EntityTypeTagDatagenProvider;
 import net.swedz.dreadful_abominations.datagen.server.provider.ItemTagDatagenProvider;
 
@@ -19,7 +18,6 @@ public final class DatagenDelegatorServer
 		event.createDatapackRegistryObjects(new RegistrySetBuilder()
 				.add(BloodTier.KEY, (context) -> new BloodTierDatagenProvider(context).run()));
 		
-		add(event, DamageTypeTagDatagenProvider::new);
 		add(event, ItemTagDatagenProvider::new);
 		add(event, EntityTypeTagDatagenProvider::new);
 		add(event, BloodTierTagDatagenProvider::new);

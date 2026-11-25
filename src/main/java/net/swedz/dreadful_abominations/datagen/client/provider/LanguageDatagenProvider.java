@@ -4,7 +4,6 @@ import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-import net.swedz.dreadful_abominations.DADamageTypes;
 import net.swedz.dreadful_abominations.DAItems;
 import net.swedz.dreadful_abominations.DAKeybinds;
 import net.swedz.dreadful_abominations.DATags;
@@ -61,10 +60,6 @@ public final class LanguageDatagenProvider extends LanguageProvider
 		this.add(DAKeybinds.CATEGORY, DreadfulAbominations.NAME);
 		
 		this.addTag(() -> DATags.Items.VAMPIRE_FOODS, "Vampire Foods");
-		
-		this.add(DADamageTypes.VAMPIRIC_BITE.location().toLanguageKey("death.attack"), "%1$s had all their blood drained");
-		this.add(DADamageTypes.VAMPIRIC_BITE.location().withSuffix(".player").toLanguageKey("death.attack"), "%1$s was devoured by %2$s");
-		this.add(DADamageTypes.VAMPIRIC_BITE.location().withSuffix(".item").toLanguageKey("death.attack"), "%1$s was devoured by %2$s using %3$s");
 		
 		this.add(DreadfulAbominations.id(DreadfulAbominations.ID).toLanguageKey("itemGroup"), DreadfulAbominations.NAME);
 	}

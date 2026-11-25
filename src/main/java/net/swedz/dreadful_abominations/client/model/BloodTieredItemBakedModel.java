@@ -84,7 +84,6 @@ public final class BloodTieredItemBakedModel implements IDynamicBakedModel
 			return UnbakedGeometryHelper.bakeElements(unbaked, (__) -> sprite, modelState);
 		}
 		
-		// TODO missing model
 		return List.of();
 	}
 	

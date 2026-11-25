@@ -4,7 +4,8 @@ import com.sammy.malum.core.handlers.GeasEffectHandler;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import net.minecraft.world.entity.LivingEntity;
 import net.swedz.dreadful_abominations.DAAttachments;
-import net.swedz.dreadful_abominations.DAGeasa;
+import net.swedz.dreadful_abominations.geas.TransformationGeas;
+import net.swedz.dreadful_abominations.geas.vampirism.VampirismGeas;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -19,14 +20,22 @@ public class RemoveGeasListenerMixin
 	)
 	private static void removeGeasEffect(
 			LivingEntity entity,
-			GeasEffectType geas,
+			GeasEffectType type,
 			CallbackInfoReturnable<Boolean> callback
 	)
 	{
-		if(callback.getReturnValue() &&
-		   geas.getHolder().is(DAGeasa.SANGUINE_CURSE.getKey()))
+		boolean removed = callback.getReturnValue();
+		if(removed)
 		{
-			entity.removeData(DAAttachments.EYES_OF_THE_NIGHT);
+			var geas = type.getDefaultInstance();
+			if(geas instanceof VampirismGeas)
+			{
+				entity.removeData(DAAttachments.EYES_OF_THE_NIGHT);
+			}
+			if(geas instanceof TransformationGeas)
+			{
+				entity.removeData(DAAttachments.TRANSFORMATION);
+			}
 		}
 	}
 }

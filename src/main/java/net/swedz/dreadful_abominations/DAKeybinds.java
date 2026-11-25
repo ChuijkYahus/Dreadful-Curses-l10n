@@ -5,13 +5,16 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.swedz.dreadful_abominations.client.EyesOfTheNightHandler;
+import net.swedz.dreadful_abominations.geas.TransformationGeas;
 import net.swedz.dreadful_abominations.geas.vampirism.VampirismGeas;
+import net.swedz.dreadful_abominations.network.packet.SetTransformationStatePacket;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.Collections;
@@ -66,6 +69,41 @@ public final class DAKeybinds
 		if(VampirismGeas.isVampire(player))
 		{
 			EyesOfTheNightHandler.toggle();
+		}
+	}
+	
+	public static final Keybind TOGGLE_TRANSFORMATION = create(
+			"toggle_transformation",
+			"Toggle Transformation",
+			(id) -> new KeyMapping(
+					id,
+					KeyConflictContext.IN_GAME,
+					InputConstants.Type.KEYSYM,
+					GLFW.GLFW_KEY_UNKNOWN,
+					CATEGORY
+			),
+			DAKeybinds::toggleTransformation
+	);
+	
+	private static void toggleTransformation()
+	{
+		var player = Minecraft.getInstance().player;
+		var geas = TransformationGeas.getTransformationOf(player);
+		if(geas != null)
+		{
+			var state = !player.hasData(DAAttachments.TRANSFORMATION);
+			if(state)
+			{
+				var entityType = geas.getTransformationEntityType();
+				var entityTypeId = BuiltInRegistries.ENTITY_TYPE.getResourceKey(entityType).orElseThrow();
+				player.setData(DAAttachments.TRANSFORMATION, entityTypeId);
+			}
+			else
+			{
+				player.removeData(DAAttachments.TRANSFORMATION);
+			}
+			geas.onTransform(player, state);
+			new SetTransformationStatePacket(state).sendToServer();
 		}
 	}
 	

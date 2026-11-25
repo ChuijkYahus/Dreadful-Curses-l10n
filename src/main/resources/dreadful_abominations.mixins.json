@@ -12,7 +12,8 @@
         "malum.BrighterGeasDistortionMixin",
         "minecraft.BloodBarMixin",
         "minecraft.DarkVisionBrightnessMixin",
-        "minecraft.GameRendererMixin"
+        "minecraft.GameRendererMixin",
+        "minecraft.PreventTransformedPlayerDecorationsRenderingMixin"
     ],
     "injectors": {
         "defaultRequire": 1

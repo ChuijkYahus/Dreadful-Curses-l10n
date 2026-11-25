@@ -7,6 +7,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
 import net.swedz.dreadful_abominations.network.packet.SetEyesOfTheNightPacket;
+import net.swedz.dreadful_abominations.network.packet.SetTransformationStatePacket;
 import net.swedz.tesseract.neoforge.packet.PacketRegistry;
 
 public final class DAPackets
@@ -21,6 +22,7 @@ public final class DAPackets
 	static
 	{
 		create("set_eyes_of_the_night", SetEyesOfTheNightPacket.class, SetEyesOfTheNightPacket.STREAM_CODEC);
+		create("set_transformation", SetTransformationStatePacket.class, SetTransformationStatePacket.STREAM_CODEC);
 	}
 	
 	private static <P extends DACustomPacket> void create(String id, Class<P> packetClass, StreamCodec<? super RegistryFriendlyByteBuf, P> packetCodec)

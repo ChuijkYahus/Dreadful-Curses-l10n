@@ -9,6 +9,7 @@ import com.sammy.malum.core.systems.spirit.type.SpiritArcanaType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.swedz.dreadful_abominations.datagen.client.provider.LanguageDatagenProvider;
+import net.swedz.dreadful_abominations.geas.vampirism.LordOfTheNightGeas;
 import net.swedz.dreadful_abominations.geas.vampirism.SanguineCurseGeas;
 
 import java.util.Collection;
@@ -26,6 +27,14 @@ public final class DAGeasa
 			"Sanguine Curse",
 			"Reject thy humanity",
 			SanguineCurseGeas::new,
+			List.of(UMBRAL_SPIRIT)
+	);
+	
+	public static final GeasHolder<GeasEffectType> LORD_OF_THE_NIGHT = register(
+			"lord_of_the_night",
+			"Lord of the Night",
+			"Reject thy humanity",
+			LordOfTheNightGeas::new,
 			List.of(UMBRAL_SPIRIT)
 	);
 	

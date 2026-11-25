@@ -57,7 +57,7 @@ public final class BloodContainerTooltipComponent implements ClientTooltipCompon
 		var bloodTierHolder = data.container().tier();
 		var bloodTier = bloodTierHolder.value();
 		return Component
-				.literal(data.container().amount() + " / " + data.container().max() + " : ")
+				.literal(data.container().amount() + " / " + data.capacity() + " : ")
 				.append(Component.translatable(bloodTierHolder.getKey().location().toLanguageKey("blood_tier")))
 				.withColor(bloodTier.color());
 	}

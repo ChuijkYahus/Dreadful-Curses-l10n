@@ -4,7 +4,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -72,11 +74,16 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 	
 	public BloodlustItem(Properties properties)
 	{
-		super(TIER, properties.stacksTo(1));
+		super(
+				TIER,
+				properties
+						.stacksTo(1)
+						.component(DAComponents.BLOOD_CONTAINER_CAPACITY, 64)
+		);
 	}
 	
 	@SubscribeEvent
-	private static void calculateCrit(CriticalHitEvent event)
+	private static void onCriticalHit(CriticalHitEvent event)
 	{
 		var player = event.getEntity();
 		var stack = player.getMainHandItem();
@@ -98,20 +105,21 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 	public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack)
 	{
 		var attributes = ItemAttributeModifiers.builder()
-				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND)
-				.add(LodestoneAttributes.MAGIC_DAMAGE, new AttributeModifier(LodestoneAttributes.BASE_MAGIC_DAMAGE, 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-				.add(LodestoneAttributes.MAGIC_DAMAGE, new AttributeModifier(LodestoneAttributes.BASE_MAGIC_DAMAGE, 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND)
-				.add(DAAttributes.LIFE_STEAL, new AttributeModifier(DAAttributes.BASE_LIFE_STEAL_ID, 0.1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(DAAttributes.LIFE_STEAL, new AttributeModifier(DAAttributes.BASE_LIFE_STEAL_ID, 0.1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, 0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
 		
-		var bloodContainer = stack.get(DAComponents.BLOOD_CONTAINER);
-		if(bloodContainer != null)
+		if(stack.has(DAComponents.BLOOD_CONTAINER_CAPACITY))
 		{
-			var bloodTier = bloodContainer.tier().value();
-			float fullness = bloodContainer.amount() / (float) bloodContainer.max();
-			double additionalDamage = bloodTier.damageAdditional() * fullness;
-			attributes.add(LodestoneAttributes.MAGIC_DAMAGE, new AttributeModifier(DreadfulAbominations.id("blood_additional_damage"), additionalDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
-			attributes.add(LodestoneAttributes.MAGIC_DAMAGE, new AttributeModifier(DreadfulAbominations.id("blood_additional_damage"), additionalDamage / 2D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND);
+			int maxBlood = stack.get(DAComponents.BLOOD_CONTAINER_CAPACITY);
+			var bloodContainer = stack.get(DAComponents.BLOOD_CONTAINER);
+			if(bloodContainer != null)
+			{
+				var bloodTier = bloodContainer.tier().value();
+				float fullness = bloodContainer.amount() / (float) maxBlood;
+				double additionalDamage = bloodTier.damageAdditional() * fullness;
+				attributes.add(LodestoneAttributes.MAGIC_DAMAGE, new AttributeModifier(DreadfulAbominations.id("blood_additional_damage"), additionalDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+			}
 		}
 		
 		return attributes.build();
@@ -135,83 +143,128 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 				.orElseGet(() -> BloodTier.getFallback(registryAccess));
 	}
 	
-	private static boolean tryInsertBlood(ItemStack stack, Holder<BloodTier> tier, int amount)
-	{
-		var bloodContainer = stack.get(DAComponents.BLOOD_CONTAINER);
-		if(bloodContainer == null)
-		{
-			stack.set(DAComponents.BLOOD_CONTAINER, new BloodContainer(tier, 64, amount));
-			return true;
-		}
-		else if(!bloodContainer.tier().is(tier.getKey()))
-		{
-			return false;
-		}
-		
-		var newBloodContainer = bloodContainer.insert(amount);
-		if(newBloodContainer == bloodContainer)
-		{
-			return false;
-		}
-		stack.set(DAComponents.BLOOD_CONTAINER, newBloodContainer);
-		return true;
-	}
-	
 	@SubscribeEvent
 	private static void onPostDamageEntity(LivingDamageEvent.Post event)
 	{
 		var target = event.getEntity();
-		if(event.getSource().getDirectEntity() instanceof LivingEntity attacker)
+		if(event.getSource().getDirectEntity() instanceof LivingEntity attacker &&
+		   event.getSource().typeHolder().is(DamageTypes.PLAYER_ATTACK))
 		{
-			var stack = attacker.getMainHandItem();
-			if(stack.is(DAItems.BLOODLUST.asItem()))
+			var mainHand = attacker.getMainHandItem();
+			if(mainHand.is(DAItems.BLOODLUST.asItem()))
 			{
 				var bloodTier = getBloodTierOf(target);
 				if(bloodTier != null)
 				{
 					int amount = Math.max(Math.round(event.getNewDamage() / 4f), 1);
-					if(!tryInsertBlood(stack, bloodTier, amount))
+					if(BloodContainer.tryInsert(mainHand, bloodTier, amount) == 0)
 					{
 						var offHandItem = attacker.getOffhandItem();
-						tryInsertBlood(offHandItem, bloodTier, amount);
+						BloodContainer.tryInsert(offHandItem, bloodTier, amount);
 					}
 				}
 			}
 		}
 	}
 	
-	@Override
-	public boolean overrideStackedOnOther(ItemStack stack, Slot slot, ClickAction action, Player player)
+	private static boolean extractFromDagger(ItemStack stackDagger, ItemStack stackBottle, SlotAccess slotBottle, Player player)
 	{
-		// TODO put blood into bottles
+		var tier = BloodContainer.getTierOf(stackDagger);
+		int extracted = BloodContainer.tryExtract(stackDagger, stackBottle.getCount());
+		if(extracted == 0)
+		{
+			return false;
+		}
+		stackBottle.shrink(extracted);
+		var bottle = new ItemStack(DAItems.BLOOD_BOTTLE, extracted);
+		bottle.set(DAComponents.BLOOD_TIER, tier);
+		if(stackBottle.isEmpty())
+		{
+			slotBottle.set(bottle);
+		}
+		else if(!player.getInventory().add(bottle))
+		{
+			player.drop(bottle, false);
+		}
+		player.playSound(SoundEvents.BOTTLE_FILL, 0.8f, 0.8f + player.level().getRandom().nextFloat() * 0.4f);
+		return true;
+	}
+	
+	private static boolean insertIntoDagger(ItemStack stackDagger, ItemStack stackBottle, SlotAccess slotBottle, Player player)
+	{
+		var tier = BloodContainer.getTierOf(stackBottle);
+		int inserted = BloodContainer.tryInsert(stackDagger, tier, stackBottle.getCount());
+		if(inserted == 0)
+		{
+			return false;
+		}
+		stackBottle.shrink(inserted);
+		var bottle = new ItemStack(Items.GLASS_BOTTLE, inserted);
+		if(stackBottle.isEmpty())
+		{
+			slotBottle.set(bottle);
+		}
+		else if(!player.getInventory().add(bottle))
+		{
+			player.drop(bottle, false);
+		}
+		player.playSound(SoundEvents.BOTTLE_EMPTY, 0.8f, 0.8f + player.level().getRandom().nextFloat() * 0.4f);
+		return true;
+	}
+	
+	private static boolean handleClickOn(ClickAction action, ItemStack stackDagger, ItemStack stackBottle, SlotAccess slotBottle, Player player)
+	{
+		if(action == ClickAction.SECONDARY)
+		{
+			if(stackBottle.is(Items.GLASS_BOTTLE))
+			{
+				return extractFromDagger(stackDagger, stackBottle, slotBottle, player);
+			}
+			else if(stackBottle.is(DAItems.BLOOD_BOTTLE.asItem()))
+			{
+				return insertIntoDagger(stackDagger, stackBottle, slotBottle, player);
+			}
+		}
 		return false;
 	}
 	
 	@Override
-	public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess access)
+	public boolean overrideStackedOnOther(ItemStack stackDagger, Slot slotBottle, ClickAction action, Player player)
 	{
-		// TODO put blood into bottles
-		return false;
+		var stackBottle = slotBottle.getItem();
+		return handleClickOn(action, stackDagger, stackBottle, SlotAccess.of(slotBottle::getItem, slotBottle::set), player);
+	}
+	
+	@Override
+	public boolean overrideOtherStackedOnMe(ItemStack stackDagger, ItemStack stackBottle, Slot slotDagger, ClickAction action, Player player, SlotAccess slotBottle)
+	{
+		return handleClickOn(action, stackDagger, stackBottle, slotBottle, player);
 	}
 	
 	@Override
 	public Optional<TooltipComponent> getTooltipImage(ItemStack stack)
 	{
-		var bloodContainer = stack.get(DAComponents.BLOOD_CONTAINER);
-		if(bloodContainer != null)
+		if(!stack.has(DAComponents.BLOOD_CONTAINER_CAPACITY))
 		{
-			return Optional.of(new BloodContainerTooltipData(bloodContainer));
+			return Optional.empty();
 		}
-		return super.getTooltipImage(stack);
+		int capacity = stack.get(DAComponents.BLOOD_CONTAINER_CAPACITY);
+		var container = stack.get(DAComponents.BLOOD_CONTAINER);
+		if(container != null)
+		{
+			return Optional.of(new BloodContainerTooltipData(container, capacity));
+		}
+		return Optional.empty();
 	}
 	
 	@Override
 	public void modifyAttributeTooltipEvent(AddAttributeTooltipsEvent event)
 	{
+		event.addTooltipLines(MalumlikeTooltips.baseEffect(DreadfulAbominations.text().effect().halfHealthCrits()));
+		
 		event.addTooltipLines(Component.empty());
 		event.addTooltipLines(Component.translatable("item.modifiers.hand").withStyle(ChatFormatting.GRAY));
 		event.addTooltipLines(MalumlikeTooltips.baseEffect(DreadfulAbominations.text().effect().increaseDamageByContainedBlood()));
-		event.addTooltipLines(MalumlikeTooltips.baseEffect(DreadfulAbominations.text().effect().halfHealthCrits()));
 	}
 	
 	@Override

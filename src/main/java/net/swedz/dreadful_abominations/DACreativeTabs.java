@@ -34,6 +34,7 @@ public final class DACreativeTabs
 									{
 										params.holders().lookupOrThrow(BloodTier.KEY)
 												.listElements()
+												.sorted(Comparator.comparing((tier) -> tier.value().damageAdditional()))
 												.map((tier) ->
 												{
 													var stack = new ItemStack(item);

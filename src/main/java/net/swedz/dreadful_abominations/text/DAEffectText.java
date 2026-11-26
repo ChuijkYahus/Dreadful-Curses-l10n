@@ -35,6 +35,9 @@ public interface DAEffectText
 	@LangKey(text = "Only blood satiates your hunger")
 	MutableComponent onlyBloodFood();
 	
+	@LangKey(text = "You are undead")
+	MutableComponent undead();
+	
 	@LangKey(text = "Absorbs blood and scales magic damage")
 	MutableComponent increaseDamageByContainedBlood();
 	

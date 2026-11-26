@@ -6,7 +6,8 @@
     "mixins": [
         "malum.RemoveGeasListenerMixin",
         "malum.accessor.TotemicRuneCurioItemAccessor",
-        "minecraft.NoFoodFromNonVampiricFoodsMixin"
+        "minecraft.NoFoodFromNonVampiricFoodsMixin",
+        "minecraft.VampiresSensitiveToSmiteMixin"
     ],
     "client": [
         "malum.BrighterGeasDistortionMixin",

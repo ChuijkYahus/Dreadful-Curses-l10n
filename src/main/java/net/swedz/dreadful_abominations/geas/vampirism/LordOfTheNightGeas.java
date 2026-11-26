@@ -2,15 +2,20 @@ package net.swedz.dreadful_abominations.geas.vampirism;
 
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
+import com.sammy.malum.core.handlers.GeasEffectHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.TooltipFlag;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.swedz.dreadful_abominations.DAAttachments;
 import net.swedz.dreadful_abominations.DAGeasa;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
@@ -19,6 +24,7 @@ import net.swedz.dreadful_abominations.geas.TransformationGeas;
 
 import java.util.function.Consumer;
 
+@EventBusSubscriber(modid = DreadfulAbominations.ID)
 public final class LordOfTheNightGeas extends VampirismGeas implements TransformationGeas
 {
 	public LordOfTheNightGeas()
@@ -55,6 +61,7 @@ public final class LordOfTheNightGeas extends VampirismGeas implements Transform
 	public void addTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
 	{
 		super.addTooltipComponents(entity, lines, flag);
+		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulAbominations.text().effect().undead()));
 		
 		lines.accept(Component.empty());
 		lines.accept(DreadfulAbominations.text().effect().whenTransformed());
@@ -103,13 +110,26 @@ public final class LordOfTheNightGeas extends VampirismGeas implements Transform
 		// TODO particles and sound
 	}
 	
+	@SubscribeEvent
+	private static void onUndeadTarget(LivingChangeTargetEvent event)
+	{
+		var attacker = event.getEntity();
+		var target = event.getNewAboutToBeSetTarget();
+		if(!attacker.level().isClientSide() &&
+		   target != null &&
+		   attacker.getType().is(EntityTypeTags.UNDEAD) &&
+		   attacker.getLastAttacker() != target &&
+		   GeasEffectHandler.hasGeasEffect(target, DAGeasa.LORD_OF_THE_NIGHT))
+		{
+			event.setCanceled(true);
+		}
+	}
+	
 	@Override
 	protected void applyAttributeModifiers(LivingEntity entity)
 	{
 		float healthPercentage = entity.getHealth() / entity.getMaxHealth();
-		
 		super.applyAttributeModifiers(entity);
-		
 		entity.setHealth(healthPercentage * entity.getMaxHealth());
 	}
 }

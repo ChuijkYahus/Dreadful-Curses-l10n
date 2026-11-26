@@ -1,4 +1,4 @@
-package net.swedz.dreadful_abominations.client.model;
+package net.swedz.dreadful_abominations.client.model.item;
 
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.ItemOverrides;

@@ -1,4 +1,4 @@
-package net.swedz.dreadful_abominations.client.model;
+package net.swedz.dreadful_abominations.client.model.item;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.RenderType;

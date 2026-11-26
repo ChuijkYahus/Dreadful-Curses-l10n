@@ -1,15 +1,14 @@
 package net.swedz.dreadful_abominations;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.util.Unit;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.Objects;
 import java.util.function.Supplier;
 
 public final class DAAttachments
@@ -25,11 +24,11 @@ public final class DAAttachments
 					.build()
 	);
 	
-	public static final Supplier<AttachmentType<ResourceKey<EntityType<?>>>> TRANSFORMATION = create(
+	public static final Supplier<AttachmentType<Unit>> TRANSFORMATION = create(
 			"transformation",
-			() -> AttachmentType.<ResourceKey<EntityType<?>>>builder(() -> null)
-					.serialize(ResourceKey.codec(Registries.ENTITY_TYPE))
-					.sync(ResourceKey.streamCodec(Registries.ENTITY_TYPE))
+			() -> AttachmentType.<Unit>builder(() -> null)
+					.serialize(Unit.CODEC)
+					.sync(ByteBufCodecs.BOOL.map((value) -> value ? Unit.INSTANCE : null, Objects::nonNull))
 					.copyOnDeath()
 					.build()
 	);

@@ -4,9 +4,9 @@ import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.player.Player;
@@ -17,8 +17,10 @@ import net.neoforged.neoforge.client.event.RenderNameTagEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import net.swedz.dreadful_abominations.DAAttachments;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
+import net.swedz.dreadful_abominations.geas.TransformationGeas;
 
 @EventBusSubscriber(modid = DreadfulAbominations.ID, value = Dist.CLIENT)
 public final class EntityTransformationRenderer
@@ -26,6 +28,17 @@ public final class EntityTransformationRenderer
 	private static final BiMap<Player, Entity> FAKE_ENTITIES = HashBiMap.create();
 	
 	private static final ResourceLocation FAKE_ENTITY_SCALE = DreadfulAbominations.id("fake_entity_scale");
+	
+	public static boolean isFake(Entity entity)
+	{
+		return FAKE_ENTITIES.containsValue(entity);
+	}
+	
+	@SubscribeEvent
+	private static void onUnload(LevelEvent.Unload event)
+	{
+		FAKE_ENTITIES.clear();
+	}
 	
 	@SubscribeEvent
 	private static void onRemoveEntity(EntityLeaveLevelEvent event)
@@ -47,20 +60,27 @@ public final class EntityTransformationRenderer
 			FAKE_ENTITIES.remove(player);
 			return;
 		}
+		var transformationGeas = TransformationGeas.getTransformationOf(player);
+		if(transformationGeas == null)
+		{
+			FAKE_ENTITIES.remove(player);
+			return;
+		}
+		var transformationEntityType = transformationGeas.getTransformationEntityType();
 		
 		event.setCanceled(true);
 		
 		var entity = FAKE_ENTITIES.get(player);
-		if(entity == null)
+		if(entity == null || entity.getType() != transformationEntityType)
 		{
-			var entityTypeId = player.getData(DAAttachments.TRANSFORMATION);
-			var type = BuiltInRegistries.ENTITY_TYPE.get(entityTypeId);
-			entity = type.create(minecraft.level);
+			entity = transformationEntityType.create(minecraft.level);
 			FAKE_ENTITIES.put(player, entity);
 		}
 		
+		entity.xOld = player.xOld;
+		entity.yOld = player.yOld;
+		entity.zOld = player.zOld;
 		entity.setPosRaw(player.getX(), player.getY(), player.getZ());
-		entity.setBoundingBox(player.getBoundingBox());
 		entity.tickCount = player.tickCount;
 		entity.setRemainingFireTicks(player.getRemainingFireTicks());
 		if(entity instanceof LivingEntity livingEntity)
@@ -74,19 +94,6 @@ public final class EntityTransformationRenderer
 		}
 		if(entity instanceof Bat bat)
 		{
-			// TODO handle scale of the bat relative to the player
-			/*var scaleAttribute = bat.getAttribute(Attributes.SCALE);
-			var scaleModifier = scaleAttribute.getModifier(FAKE_ENTITY_SCALE);
-			if(scaleModifier == null)
-			{
-				scaleModifier = new AttributeModifier(FAKE_ENTITY_SCALE, 2 * player.getScale(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-				scaleAttribute.addTransientModifier(scaleModifier);
-			}
-			else
-			{
-			
-			}*/
-			
 			if(player.onGround())
 			{
 				bat.flyAnimationState.stop();
@@ -100,17 +107,24 @@ public final class EntityTransformationRenderer
 		}
 		
 		var pose = event.getPoseStack();
-		
-		if(entity instanceof Bat bat && player.onGround())
+		pose.pushPose();
+		var playerBB = EntityType.PLAYER.getDimensions();
+		var entityBB = entity.getType().getDimensions();
+		float scale = playerBB.height() / entityBB.height() * player.getScale();
+		pose.scale(scale, scale, scale);
+		if(entity instanceof Bat bat)
 		{
-			pose.pushPose();
-			pose.translate(0, entity.getBbHeight(), 0);
-			pose.mulPose(Axis.XP.rotationDegrees(180));
-			bat.yBodyRotO = -bat.yBodyRotO;
-			bat.yBodyRot = -bat.yBodyRot;
-			bat.yHeadRotO = -bat.yHeadRotO;
-			bat.yHeadRot = -bat.yHeadRot;
+			if(player.onGround())
+			{
+				pose.translate(0, entity.getBbHeight(), 0);
+				pose.mulPose(Axis.XP.rotationDegrees(180));
+				bat.yBodyRotO = -bat.yBodyRotO;
+				bat.yBodyRot = -bat.yBodyRot;
+				bat.yHeadRotO = -bat.yHeadRotO;
+				bat.yHeadRot = -bat.yHeadRot;
+			}
 		}
+		minecraft.getEntityRenderDispatcher().setRenderShadow(false);
 		minecraft.getEntityRenderDispatcher().render(
 				entity,
 				0,
@@ -122,17 +136,15 @@ public final class EntityTransformationRenderer
 				event.getMultiBufferSource(),
 				event.getPackedLight()
 		);
-		if(entity instanceof Bat && player.onGround())
-		{
-			pose.popPose();
-		}
+		minecraft.getEntityRenderDispatcher().setRenderShadow(true);
+		pose.popPose();
 	}
 	
 	@SubscribeEvent
 	private static void onRenderNameTag(RenderNameTagEvent event)
 	{
 		if(event.getEntity() instanceof Bat entity &&
-		   FAKE_ENTITIES.containsValue(entity))
+		   isFake(entity))
 		{
 			var clientPlayer = Minecraft.getInstance().player;
 			var transformedPlayer = FAKE_ENTITIES.inverse().get(entity);

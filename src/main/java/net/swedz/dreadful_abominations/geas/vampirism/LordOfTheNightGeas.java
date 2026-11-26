@@ -24,8 +24,7 @@ public final class LordOfTheNightGeas extends VampirismGeas implements Transform
 		super.createAttributeModifiers(entity, modifiers);
 		if(entity != null && entity.hasData(DAAttachments.TRANSFORMATION))
 		{
-			// TODO this works, but 1. is included in tooltip and 2. can get messed up by other mods or commands modifying entity scale
-			this.addAttributeModifier(modifiers, Attributes.SCALE, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+			this.addHiddenAttributeModifier(modifiers, Attributes.SCALE, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
 		}
 		return modifiers;
 	}

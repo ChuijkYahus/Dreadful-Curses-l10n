@@ -1,9 +1,9 @@
 package net.swedz.dreadful_abominations.network.packet;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.Unit;
 import net.swedz.dreadful_abominations.DAAttachments;
 import net.swedz.dreadful_abominations.geas.TransformationGeas;
 import net.swedz.dreadful_abominations.network.DACustomPacket;
@@ -30,9 +30,7 @@ public record SetTransformationStatePacket(
 		{
 			if(state)
 			{
-				var entityType = geas.getTransformationEntityType();
-				var entityTypeId = BuiltInRegistries.ENTITY_TYPE.getResourceKey(entityType).orElseThrow();
-				player.setData(DAAttachments.TRANSFORMATION, entityTypeId);
+				player.setData(DAAttachments.TRANSFORMATION, Unit.INSTANCE);
 			}
 			else
 			{

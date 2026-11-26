@@ -5,8 +5,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Unit;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
@@ -94,9 +94,7 @@ public final class DAKeybinds
 			var state = !player.hasData(DAAttachments.TRANSFORMATION);
 			if(state)
 			{
-				var entityType = geas.getTransformationEntityType();
-				var entityTypeId = BuiltInRegistries.ENTITY_TYPE.getResourceKey(entityType).orElseThrow();
-				player.setData(DAAttachments.TRANSFORMATION, entityTypeId);
+				player.setData(DAAttachments.TRANSFORMATION, Unit.INSTANCE);
 			}
 			else
 			{

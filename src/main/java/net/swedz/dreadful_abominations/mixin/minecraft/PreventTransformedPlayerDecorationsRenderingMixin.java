@@ -1,46 +1,56 @@
 package net.swedz.dreadful_abominations.mixin.minecraft;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
-import net.swedz.dreadful_abominations.DAAttachments;
+import net.swedz.dreadful_abominations.client.transform.EntityTransformationRenderer;
+import org.joml.Quaternionf;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(EntityRenderDispatcher.class)
-public class PreventTransformedPlayerDecorationsRenderingMixin
+public abstract class PreventTransformedPlayerDecorationsRenderingMixin
 {
 	@Inject(
-			method = "render",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
-					shift = At.Shift.AFTER
-			),
+			method = "renderFlame",
+			at = @At("HEAD"),
 			cancellable = true
 	)
-	private <E extends Entity> void afterRender(
-			E entity,
-			double x,
-			double y,
-			double z,
-			float rotationYaw,
-			float partialTicks,
-			PoseStack poseStack,
-			MultiBufferSource buffer,
-			int packedLight,
-			CallbackInfo callback
-	)
+	private void renderFlame(PoseStack poseStack, MultiBufferSource buffer, Entity entity, Quaternionf quaternion, CallbackInfo callback)
 	{
-		if(entity instanceof Player player &&
-		   player.hasData(DAAttachments.TRANSFORMATION))
+		if(EntityTransformationRenderer.isFake(entity))
 		{
 			callback.cancel();
-			poseStack.popPose();
+		}
+	}
+	
+	@Inject(
+			method = "renderHitbox",
+			at = @At("HEAD"),
+			cancellable = true
+	)
+	private static void renderHitbox(PoseStack poseStack, VertexConsumer buffer, Entity entity, float red, float green, float blue, float alpha, CallbackInfo callback)
+	{
+		if(EntityTransformationRenderer.isFake(entity))
+		{
+			callback.cancel();
+		}
+	}
+	
+	@Inject(
+			method = "renderServerSideHitbox",
+			at = @At("HEAD"),
+			cancellable = true
+	)
+	private static void renderServerSideHitbox(PoseStack poseStack, Entity entity, MultiBufferSource bufferSource, CallbackInfo callback)
+	{
+		if(EntityTransformationRenderer.isFake(entity))
+		{
+			callback.cancel();
 		}
 	}
 }

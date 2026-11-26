@@ -33,7 +33,8 @@ public abstract class VampirismGeas extends GeasEffect
 	public static boolean isVampire(LivingEntity entity)
 	{
 		return entity != null &&
-			   GeasEffectHandler.hasGeasEffect(entity, DAGeasa.SANGUINE_CURSE);
+			   (GeasEffectHandler.hasGeasEffect(entity, DAGeasa.SANGUINE_CURSE) ||
+				GeasEffectHandler.hasGeasEffect(entity, DAGeasa.LORD_OF_THE_NIGHT));
 	}
 	
 	public static VampirismGeas getVampirismOf(LivingEntity entity)
@@ -52,6 +53,11 @@ public abstract class VampirismGeas extends GeasEffect
 		return null;
 	}
 	
+	protected final void addHiddenAttributeModifier(Multimap<Holder<Attribute>, AttributeModifier> modifiers, Holder<Attribute> attribute, double value, AttributeModifier.Operation operation)
+	{
+		modifiers.put(attribute, new AttributeModifier(this.getModifierId().withSuffix("_hidden"), value, operation));
+	}
+	
 	@Override
 	public Multimap<Holder<Attribute>, AttributeModifier> createAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers)
 	{
@@ -60,11 +66,22 @@ public abstract class VampirismGeas extends GeasEffect
 		return modifiers;
 	}
 	
+	private void addAttributeTooltipComponents(LivingEntity entity, Consumer<Component> tooltipAcceptor, TooltipFlag tooltipFlag)
+	{
+		for(var entry : this.createAttributeModifiers(entity).entries())
+		{
+			if(!entry.getValue().id().getPath().endsWith("_hidden"))
+			{
+				this.addTooltipComponent(entry, tooltipAcceptor, tooltipFlag);
+			}
+		}
+	}
+	
 	@Override
 	public void addTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
 	{
 		lines.accept(MalumlikeTooltips.positiveEffect(DreadfulAbominations.text().effect().darkVision()));
-		super.addTooltipComponents(entity, lines, flag);
+		this.addAttributeTooltipComponents(entity, lines, flag);
 		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulAbominations.text().effect().burnInSunlight()));
 		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulAbominations.text().effect().onlyBloodFood()));
 	}

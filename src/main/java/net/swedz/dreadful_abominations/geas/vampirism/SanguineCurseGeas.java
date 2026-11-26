@@ -1,5 +1,6 @@
 package net.swedz.dreadful_abominations.geas.vampirism;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.swedz.dreadful_abominations.DAGeasa;
 
 public final class SanguineCurseGeas extends VampirismGeas
@@ -25,5 +26,11 @@ public final class SanguineCurseGeas extends VampirismGeas
 	protected float getLifeFeedScale()
 	{
 		return 0.05f;
+	}
+	
+	@Override
+	protected boolean burnsInSunlight(LivingEntity entity)
+	{
+		return true;
 	}
 }

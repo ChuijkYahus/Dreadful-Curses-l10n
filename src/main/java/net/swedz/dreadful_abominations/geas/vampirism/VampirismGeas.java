@@ -53,8 +53,13 @@ public abstract class VampirismGeas extends GeasEffect
 		return null;
 	}
 	
-	protected final void addHiddenAttributeModifier(Multimap<Holder<Attribute>, AttributeModifier> modifiers, Holder<Attribute> attribute, double value, AttributeModifier.Operation operation)
+	protected final void addAttributeModifier(Multimap<Holder<Attribute>, AttributeModifier> modifiers, Holder<Attribute> attribute, double value, AttributeModifier.Operation operation, boolean hidden)
 	{
+		if(!hidden)
+		{
+			this.addAttributeModifier(modifiers, attribute, value, operation);
+			return;
+		}
 		modifiers.put(attribute, new AttributeModifier(this.getModifierId().withSuffix("_hidden"), value, operation));
 	}
 	
@@ -77,10 +82,15 @@ public abstract class VampirismGeas extends GeasEffect
 		}
 	}
 	
+	protected void addExtraTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
+	{
+	}
+	
 	@Override
 	public void addTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
 	{
 		lines.accept(MalumlikeTooltips.positiveEffect(DreadfulAbominations.text().effect().darkVision()));
+		this.addExtraTooltipComponents(entity, lines, flag);
 		this.addAttributeTooltipComponents(entity, lines, flag);
 		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulAbominations.text().effect().burnInSunlight()));
 		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulAbominations.text().effect().onlyBloodFood()));
@@ -105,7 +115,8 @@ public abstract class VampirismGeas extends GeasEffect
 	
 	private void burn(LivingEntity entity)
 	{
-		if(this.isInSun(entity))
+		if(this.burnsInSunlight(entity) &&
+		   this.isInSun(entity))
 		{
 			entity.igniteForSeconds(8);
 			
@@ -140,4 +151,6 @@ public abstract class VampirismGeas extends GeasEffect
 	protected abstract float getLifeStealScale();
 	
 	protected abstract float getLifeFeedScale();
+	
+	protected abstract boolean burnsInSunlight(LivingEntity entity);
 }

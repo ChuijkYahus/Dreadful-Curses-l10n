@@ -19,8 +19,11 @@
   "key.dreadful_abominations.toggle_transformation": "Toggle Transformation",
   "tag.item.dreadful_abominations.vampire_foods": "Vampire Foods",
   "text.effect.dreadful_abominations.burn_in_sunlight": "Natural sunlight burns your skin",
+  "text.effect.dreadful_abominations.can_transform": "You can transform into a %s %s",
   "text.effect.dreadful_abominations.dark_vision": "Your eyes see clearly in the dark %s",
   "text.effect.dreadful_abominations.half_health_crits": "Half health targets are critically hit",
   "text.effect.dreadful_abominations.increase_damage_by_contained_blood": "Absorbs blood and scales magic damage",
-  "text.effect.dreadful_abominations.only_blood_food": "Only blood satiates your hunger"
+  "text.effect.dreadful_abominations.only_blood_food": "Only blood satiates your hunger",
+  "text.effect.dreadful_abominations.protected_from_sunlight": "Protected from sunlight",
+  "text.effect.dreadful_abominations.when_transformed": "When Transformed:"
 }

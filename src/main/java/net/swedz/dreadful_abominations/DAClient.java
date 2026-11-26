@@ -1,6 +1,8 @@
 package net.swedz.dreadful_abominations;
 
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.entity.BatRenderer;
+import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -8,11 +10,13 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.swedz.dreadful_abominations.client.model.BloodTieredItemUnbakedModel;
+import net.swedz.dreadful_abominations.client.model.entity.BatItemInHandLayer;
 import net.swedz.dreadful_abominations.client.renderer.BloodTieredItemRenderer;
 import net.swedz.dreadful_abominations.client.tooltip.BloodContainerTooltipComponent;
 import net.swedz.dreadful_abominations.client.tooltip.BloodContainerTooltipData;
@@ -72,5 +76,14 @@ public final class DAClient
 	private static void registerClientTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event)
 	{
 		event.register(BloodContainerTooltipData.class, BloodContainerTooltipComponent::new);
+	}
+	
+	@SubscribeEvent
+	private static void addEntityLayers(EntityRenderersEvent.AddLayers event)
+	{
+		if(event.getRenderer(EntityType.BAT) instanceof BatRenderer renderer)
+		{
+			renderer.addLayer(new BatItemInHandLayer<>(renderer, event.getContext().getItemInHandRenderer()));
+		}
 	}
 }

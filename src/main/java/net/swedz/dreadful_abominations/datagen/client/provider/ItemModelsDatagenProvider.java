@@ -6,7 +6,7 @@ import net.neoforged.neoforge.client.model.generators.ModelProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.swedz.dreadful_abominations.DAItems;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
-import net.swedz.dreadful_abominations.client.model.BloodTieredItemUnbakedModel;
+import net.swedz.dreadful_abominations.client.model.item.BloodTieredItemUnbakedModel;
 import net.swedz.dreadful_abominations.datagen.builtin.BuiltinBloodTiers;
 import net.swedz.tesseract.neoforge.helper.model.BasicCustomLoaderBuilder;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;

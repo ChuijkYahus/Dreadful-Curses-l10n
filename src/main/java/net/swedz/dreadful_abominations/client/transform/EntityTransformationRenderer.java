@@ -7,7 +7,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
@@ -77,6 +80,13 @@ public final class EntityTransformationRenderer
 			FAKE_ENTITIES.put(player, entity);
 		}
 		
+		if(entity instanceof LivingEntity livingEntity)
+		{
+			for(var slot : EquipmentSlot.values())
+			{
+				livingEntity.setItemSlot(slot, player.getItemBySlot(slot));
+			}
+		}
 		entity.xOld = player.xOld;
 		entity.yOld = player.yOld;
 		entity.zOld = player.zOld;
@@ -91,6 +101,10 @@ public final class EntityTransformationRenderer
 			livingEntity.yHeadRot = player.yHeadRot;
 			livingEntity.deathTime = player.deathTime;
 			livingEntity.hurtTime = player.hurtTime;
+		}
+		if(entity instanceof Mob mob)
+		{
+			mob.setLeftHanded(player.getMainArm() == HumanoidArm.LEFT);
 		}
 		if(entity instanceof Bat bat)
 		{

@@ -34,7 +34,7 @@ public abstract class VampirismGeas extends GeasEffect
 	{
 		return entity != null &&
 			   (GeasEffectHandler.hasGeasEffect(entity, DAGeasa.SANGUINE_CURSE) ||
-				GeasEffectHandler.hasGeasEffect(entity, DAGeasa.LORD_OF_THE_NIGHT));
+				GeasEffectHandler.hasGeasEffect(entity, DAGeasa.UMBRAL_CURSE));
 	}
 	
 	public static VampirismGeas getVampirismOf(LivingEntity entity)

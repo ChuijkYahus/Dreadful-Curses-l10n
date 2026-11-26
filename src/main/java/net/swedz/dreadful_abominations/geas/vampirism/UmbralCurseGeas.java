@@ -25,11 +25,11 @@ import net.swedz.dreadful_abominations.geas.TransformationGeas;
 import java.util.function.Consumer;
 
 @EventBusSubscriber(modid = DreadfulAbominations.ID)
-public final class LordOfTheNightGeas extends VampirismGeas implements TransformationGeas
+public final class UmbralCurseGeas extends VampirismGeas implements TransformationGeas
 {
-	public LordOfTheNightGeas()
+	public UmbralCurseGeas()
 	{
-		super(DAGeasa.LORD_OF_THE_NIGHT.get());
+		super(DAGeasa.UMBRAL_CURSE.get());
 	}
 	
 	private Multimap<Holder<Attribute>, AttributeModifier> createTransformationAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers, boolean hidden)
@@ -119,7 +119,7 @@ public final class LordOfTheNightGeas extends VampirismGeas implements Transform
 		   target != null &&
 		   attacker.getType().is(EntityTypeTags.UNDEAD) &&
 		   attacker.getLastAttacker() != target &&
-		   GeasEffectHandler.hasGeasEffect(target, DAGeasa.LORD_OF_THE_NIGHT))
+		   GeasEffectHandler.hasGeasEffect(target, DAGeasa.UMBRAL_CURSE))
 		{
 			event.setCanceled(true);
 		}

@@ -34,7 +34,7 @@ public class VampiresSensitiveToSmiteMixin
 	{
 		if(instance.types() == BuiltInRegistries.ENTITY_TYPE.getOrCreateTag(EntityTypeTags.SENSITIVE_TO_SMITE) &&
 		   entity instanceof LivingEntity livingEntity &&
-		   GeasEffectHandler.hasGeasEffect(livingEntity, DAGeasa.LORD_OF_THE_NIGHT))
+		   GeasEffectHandler.hasGeasEffect(livingEntity, DAGeasa.UMBRAL_CURSE))
 		{
 			return true;
 		}

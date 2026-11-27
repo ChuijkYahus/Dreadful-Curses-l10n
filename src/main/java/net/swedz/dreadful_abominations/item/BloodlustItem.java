@@ -108,7 +108,7 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 		var attributes = ItemAttributeModifiers.builder()
 				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
 				.add(DAAttributes.LIFE_STEAL, new AttributeModifier(DAAttributes.BASE_LIFE_STEAL_ID, 0.1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-				.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, 0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
 		
 		if(stack.has(DAComponents.BLOOD_CONTAINER_CAPACITY))
 		{

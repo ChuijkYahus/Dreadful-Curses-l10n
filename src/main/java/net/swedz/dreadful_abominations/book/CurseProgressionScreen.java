@@ -33,17 +33,7 @@ public final class CurseProgressionScreen extends AbstractProgressionCodexScreen
 	public void setupEntries()
 	{
 		BookPage.isVoidThemed = true;
-		
-		for(var entry : CursedBookPages.values())
-		{
-			this.addEntry(
-					entry.identifier(),
-					entry.x(),
-					entry.y(),
-					entry::build
-			);
-		}
-		
+		CursedBookPages.values().forEach((entry) -> entry.build(this));
 		BookPage.isVoidThemed = false;
 	}
 	

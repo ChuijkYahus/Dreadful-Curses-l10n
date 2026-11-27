@@ -11,4 +11,6 @@ public final class DAStyles
 	
 	public static Style KEYWORD    = Style.EMPTY.applyFormats(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
 	public static Style DEBUG_INFO = Style.EMPTY.applyFormats(ChatFormatting.GRAY);
+	
+	public static Style BOOK_ENTRY_TITLE = Style.EMPTY.applyFormats(ChatFormatting.RED);
 }

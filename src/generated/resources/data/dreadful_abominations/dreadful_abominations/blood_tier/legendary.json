@@ -1,5 +1,5 @@
 {
-  "color": 12189798,
+  "color": 15103488,
   "damage_additional": 8.0,
   "food": {
     "nutrition": 20,
@@ -7,7 +7,7 @@
   },
   "particles": {
     "alpha": 0.75,
-    "color": 15712278
+    "color": 14139648
   },
   "predicate": {
     "tag": "dreadful_abominations:legendary_blooded"

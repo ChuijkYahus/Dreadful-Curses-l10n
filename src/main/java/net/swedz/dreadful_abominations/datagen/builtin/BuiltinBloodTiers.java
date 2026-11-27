@@ -74,7 +74,7 @@ public final class BuiltinBloodTiers
 			"Legendary",
 			new BloodTier(
 					Rarity.UNCOMMON,
-					0xBA0066,
+					0xE67600,
 					new BloodTier.EntityPredicate(
 							Optional.of(DATags.EntityTypes.LEGENDARY_BLOODED),
 							Optional.empty()
@@ -82,7 +82,7 @@ public final class BuiltinBloodTiers
 					8,
 					new BloodTier.Food(20, 20f, List.of()),
 					Optional.of(new BloodTier.Particles(
-							0xEFC016,
+							0xD7C100,
 							0.75f
 					))
 			)

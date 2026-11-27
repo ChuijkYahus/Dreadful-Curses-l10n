@@ -12,7 +12,7 @@ import net.swedz.tesseract.neoforge.lang.annotation.WithStyle;
 public interface DAEffectText
 {
 	@LangKey(text = "When Transformed:")
-	@WithStyle("gold")
+	@WithStyle("geas_header")
 	MutableComponent whenTransformed();
 	
 	@LangKey(text = "Your eyes see clearly in the dark %s")

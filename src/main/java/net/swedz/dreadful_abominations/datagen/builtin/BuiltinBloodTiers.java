@@ -21,6 +21,7 @@ public final class BuiltinBloodTiers
 	public static final BloodTier BESTIAL = create(
 			"bestial",
 			"Bestial",
+			"Found in animals, monsters, and the like.",
 			new BloodTier(
 					Rarity.COMMON,
 					0x480000,
@@ -37,6 +38,7 @@ public final class BuiltinBloodTiers
 	public static final BloodTier MORTAL = create(
 			"mortal",
 			"Mortal",
+			"Found in humans and villagers.",
 			new BloodTier(
 					Rarity.COMMON,
 					0xA10000,
@@ -53,6 +55,7 @@ public final class BuiltinBloodTiers
 	public static final BloodTier INNOCENT = create(
 			"innocent",
 			"Innocent",
+			"Found in your closest friends.",
 			new BloodTier(
 					Rarity.UNCOMMON,
 					0xE125DA,
@@ -72,6 +75,7 @@ public final class BuiltinBloodTiers
 	public static final BloodTier LEGENDARY = create(
 			"legendary",
 			"Legendary",
+			"Found in immensely powerful creatures.",
 			new BloodTier(
 					Rarity.UNCOMMON,
 					0xE67600,
@@ -91,6 +95,7 @@ public final class BuiltinBloodTiers
 	private static BloodTier create(
 			String name,
 			String englishName,
+			String description,
 			BloodTier tier
 	)
 	{
@@ -103,8 +108,12 @@ public final class BuiltinBloodTiers
 		);
 		
 		LanguageDatagenProvider.include(
-				DreadfulAbominations.id("blood_bottle." + name).toLanguageKey("item"),
+				DreadfulAbominations.id(name).toLanguageKey("item." + DreadfulAbominations.ID + ".blood_bottle"),
 				englishName + " Blood Bottle"
+		);
+		LanguageDatagenProvider.include(
+				DreadfulAbominations.id(name).toLanguageKey("item." + DreadfulAbominations.ID + ".blood_bottle", "description"),
+				description
 		);
 		
 		return tier;

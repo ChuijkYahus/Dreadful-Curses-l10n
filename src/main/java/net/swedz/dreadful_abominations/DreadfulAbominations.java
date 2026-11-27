@@ -1,7 +1,5 @@
 package net.swedz.dreadful_abominations;
 
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -10,6 +8,7 @@ import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.swedz.dreadful_abominations.component.blood.BloodTier;
 import net.swedz.dreadful_abominations.datagen.client.provider.LanguageDatagenProvider;
 import net.swedz.dreadful_abominations.network.DAPackets;
+import net.swedz.dreadful_abominations.text.DAStyles;
 import net.swedz.dreadful_abominations.text.DAText;
 import net.swedz.tesseract.api.Assert;
 import net.swedz.tesseract.neoforge.lang.LangManager;
@@ -60,8 +59,10 @@ public final class DreadfulAbominations
 	{
 		var instance = new LangManager(ID)
 				.builtinColorStyles()
-				.style("keyword", Style.EMPTY.applyFormats(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC))
-				.style("debug_info", Style.EMPTY.applyFormats(ChatFormatting.GRAY))
+				.style("subtext", DAStyles.SUBTEXT)
+				.style("geas_header", DAStyles.GEAS_HEADER)
+				.style("keyword", DAStyles.KEYWORD)
+				.style("debug_info", DAStyles.DEBUG_INFO)
 				
 				.builtinParsers()
 				.parser("percentage", float.class, () -> (value) -> Parser.FLOAT_PERCENTAGE.parse(value, 0))

@@ -3,6 +3,7 @@
   "loader": "dreadful_abominations:blood_tiered",
   "textures": {
     "dreadful_abominations:bestial": "dreadful_abominations:item/bloodlust/bestial",
+    "dreadful_abominations:innocent": "dreadful_abominations:item/bloodlust/innocent",
     "dreadful_abominations:legendary": "dreadful_abominations:item/bloodlust/legendary",
     "dreadful_abominations:mortal": "dreadful_abominations:item/bloodlust/mortal",
     "fallback": "dreadful_abominations:item/bloodlust"

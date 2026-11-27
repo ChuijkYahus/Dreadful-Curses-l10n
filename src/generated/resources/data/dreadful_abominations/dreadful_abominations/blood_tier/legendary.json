@@ -5,10 +5,12 @@
     "nutrition": 20,
     "saturation": 20.0
   },
-  "includes_tag": "dreadful_abominations:legendary_blooded",
   "particles": {
     "alpha": 0.75,
     "color": 15712278
+  },
+  "predicate": {
+    "tag": "dreadful_abominations:legendary_blooded"
   },
   "rarity": "uncommon"
 }

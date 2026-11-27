@@ -13,7 +13,10 @@ import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Rarity;
 import net.swedz.dreadful_abominations.DATags;
@@ -25,7 +28,7 @@ import java.util.Optional;
 public record BloodTier(
 		Rarity rarity,
 		int color,
-		Optional<TagKey<EntityType<?>>> includesTag,
+		EntityPredicate predicate,
 		float damageAdditional,
 		Food food,
 		Optional<Particles> particles
@@ -46,10 +49,10 @@ public record BloodTier(
 			.group(
 					Rarity.CODEC.fieldOf("rarity").forGetter(BloodTier::rarity),
 					Codec.INT.fieldOf("color").forGetter(BloodTier::color),
-					TagKey.codec(Registries.ENTITY_TYPE).optionalFieldOf("includes_tag").forGetter(BloodTier::includesTag),
+					EntityPredicate.CODEC.fieldOf("predicate").forGetter(BloodTier::predicate),
 					Codec.FLOAT.fieldOf("damage_additional").forGetter(BloodTier::damageAdditional),
-					Food.DIRECT_CODEC.fieldOf("food").forGetter(BloodTier::food),
-					Particles.DIRECT_CODEC.optionalFieldOf("particles").forGetter(BloodTier::particles)
+					Food.CODEC.fieldOf("food").forGetter(BloodTier::food),
+					Particles.CODEC.optionalFieldOf("particles").forGetter(BloodTier::particles)
 			)
 			.apply(instance, BloodTier::new));
 	
@@ -57,29 +60,56 @@ public record BloodTier(
 	
 	public static final StreamCodec<RegistryFriendlyByteBuf, Holder<BloodTier>> STREAM_CODEC = ByteBufCodecs.holderRegistry(KEY);
 	
+	public record EntityPredicate(
+			Optional<TagKey<EntityType<?>>> tag,
+			Optional<Boolean> friendly
+	)
+	{
+		public static final Codec<EntityPredicate> CODEC = RecordCodecBuilder.create((instance) -> instance
+				.group(
+						TagKey.codec(Registries.ENTITY_TYPE).optionalFieldOf("tag").forGetter(EntityPredicate::tag),
+						Codec.BOOL.optionalFieldOf("friendly").forGetter(EntityPredicate::friendly)
+				)
+				.apply(instance, EntityPredicate::new));
+		
+		private boolean matchesTag(Entity entity)
+		{
+			return entity.getType().is(tag.orElseThrow());
+		}
+		
+		private boolean matchesFriendly(LivingEntity attacker, Entity target)
+		{
+			return target instanceof TamableAnimal tamable &&
+				   tamable.isOwnedBy(attacker);
+		}
+		
+		public boolean matches(LivingEntity attacker, Entity target)
+		{
+			if(tag.isPresent() && !this.matchesTag(target))
+			{
+				return false;
+			}
+			if(friendly.isPresent() && !this.matchesFriendly(attacker, target))
+			{
+				return false;
+			}
+			return true;
+		}
+	}
+	
 	public record Food(
 			int nutrition,
 			float saturation,
 			List<FoodProperties.PossibleEffect> effects
 	)
 	{
-		public static final Codec<Food> DIRECT_CODEC = RecordCodecBuilder.create((instance) -> instance
+		public static final Codec<Food> CODEC = RecordCodecBuilder.create((instance) -> instance
 				.group(
 						ExtraCodecs.NON_NEGATIVE_INT.fieldOf("nutrition").forGetter(Food::nutrition),
 						Codec.FLOAT.fieldOf("saturation").forGetter(Food::saturation),
 						FoodProperties.PossibleEffect.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(Food::effects)
 				)
 				.apply(instance, Food::new));
-		
-		public static final StreamCodec<RegistryFriendlyByteBuf, Food> DIRECT_STREAM_CODEC = StreamCodec.composite(
-				ByteBufCodecs.VAR_INT,
-				Food::nutrition,
-				ByteBufCodecs.FLOAT,
-				Food::saturation,
-				FoodProperties.PossibleEffect.STREAM_CODEC.apply(ByteBufCodecs.list()),
-				Food::effects,
-				Food::new
-		);
 		
 		public FoodProperties toProperties()
 		{
@@ -99,19 +129,11 @@ public record BloodTier(
 			float alpha
 	)
 	{
-		public static final Codec<Particles> DIRECT_CODEC = RecordCodecBuilder.create((instance) -> instance
+		public static final Codec<Particles> CODEC = RecordCodecBuilder.create((instance) -> instance
 				.group(
 						Codec.INT.fieldOf("color").forGetter(Particles::color),
 						Codec.FLOAT.fieldOf("alpha").forGetter(Particles::alpha)
 				)
 				.apply(instance, Particles::new));
-		
-		public static final StreamCodec<RegistryFriendlyByteBuf, Particles> DIRECT_STREAM_CODEC = StreamCodec.composite(
-				ByteBufCodecs.VAR_INT,
-				Particles::color,
-				ByteBufCodecs.FLOAT,
-				Particles::alpha,
-				Particles::new
-		);
 	}
 }

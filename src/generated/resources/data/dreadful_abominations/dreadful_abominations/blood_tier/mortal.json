@@ -5,6 +5,8 @@
     "nutrition": 8,
     "saturation": 12.8
   },
-  "includes_tag": "dreadful_abominations:mortal_blooded",
+  "predicate": {
+    "tag": "dreadful_abominations:mortal_blooded"
+  },
   "rarity": "common"
 }

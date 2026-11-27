@@ -24,7 +24,10 @@ public final class BuiltinBloodTiers
 			new BloodTier(
 					Rarity.COMMON,
 					0x480000,
-					Optional.empty(),
+					new BloodTier.EntityPredicate(
+							Optional.empty(),
+							Optional.empty()
+					),
 					2,
 					new BloodTier.Food(4, 2.4f, List.of()),
 					Optional.empty()
@@ -37,10 +40,32 @@ public final class BuiltinBloodTiers
 			new BloodTier(
 					Rarity.COMMON,
 					0xA10000,
-					Optional.of(DATags.EntityTypes.MORTAL_BLOODED),
+					new BloodTier.EntityPredicate(
+							Optional.of(DATags.EntityTypes.MORTAL_BLOODED),
+							Optional.empty()
+					),
 					4,
 					new BloodTier.Food(8, 12.8f, List.of()),
 					Optional.empty()
+			)
+	);
+	
+	public static final BloodTier INNOCENT = create(
+			"innocent",
+			"Innocent",
+			new BloodTier(
+					Rarity.UNCOMMON,
+					0xE125DA,
+					new BloodTier.EntityPredicate(
+							Optional.empty(),
+							Optional.of(true)
+					),
+					6,
+					new BloodTier.Food(12, 12.8f, List.of()),
+					Optional.of(new BloodTier.Particles(
+							0xFFFFFF,
+							0.75f
+					))
 			)
 	);
 	
@@ -50,7 +75,10 @@ public final class BuiltinBloodTiers
 			new BloodTier(
 					Rarity.UNCOMMON,
 					0xBA0066,
-					Optional.of(DATags.EntityTypes.LEGENDARY_BLOODED),
+					new BloodTier.EntityPredicate(
+							Optional.of(DATags.EntityTypes.LEGENDARY_BLOODED),
+							Optional.empty()
+					),
 					8,
 					new BloodTier.Food(20, 20f, List.of()),
 					Optional.of(new BloodTier.Particles(

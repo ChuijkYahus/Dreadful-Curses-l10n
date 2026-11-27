@@ -39,6 +39,7 @@ public final class DACreativeTabs
 												{
 													var stack = new ItemStack(item);
 													stack.set(DAComponents.BLOOD_TIER, tier);
+													item.asItem().verifyComponentsAfterLoad(stack);
 													return stack;
 												})
 												.forEach(stream);

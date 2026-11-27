@@ -1,0 +1,16 @@
+{
+  "color": 14755290,
+  "damage_additional": 6.0,
+  "food": {
+    "nutrition": 12,
+    "saturation": 12.8
+  },
+  "particles": {
+    "alpha": 0.75,
+    "color": 16777215
+  },
+  "predicate": {
+    "friendly": true
+  },
+  "rarity": "uncommon"
+}

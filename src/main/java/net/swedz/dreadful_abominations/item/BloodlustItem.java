@@ -53,6 +53,7 @@ import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
 import team.lodestar.lodestone.systems.particle.screen.ScreenParticleHolder;
 
 import java.awt.Color;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -125,7 +126,7 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 		return attributes.build();
 	}
 	
-	private static Holder<BloodTier> getBloodTierOf(LivingEntity entity)
+	private static Holder<BloodTier> getBloodTierOf(LivingEntity attacker, LivingEntity entity)
 	{
 		if(entity.getType().is(DATags.EntityTypes.BLOODLESS))
 		{
@@ -135,10 +136,10 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 		return registryAccess.lookupOrThrow(BloodTier.KEY)
 				.listElements()
 				.map((reference) -> (Holder<BloodTier>) reference)
+				.sorted(Comparator.<Holder<BloodTier>, Float>comparing((tier) -> tier.value().damageAdditional()).reversed())
 				.filter((tier) -> tier.value()
-						.includesTag()
-						.map((tag) -> entity.getType().is(tag))
-						.orElse(false))
+						.predicate()
+						.matches(attacker, entity))
 				.findFirst()
 				.orElseGet(() -> BloodTier.getFallback(registryAccess));
 	}
@@ -153,7 +154,7 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 			var mainHand = attacker.getMainHandItem();
 			if(mainHand.is(DAItems.BLOODLUST.asItem()))
 			{
-				var bloodTier = getBloodTierOf(target);
+				var bloodTier = getBloodTierOf(attacker, target);
 				if(bloodTier != null)
 				{
 					int amount = Math.max(Math.round(event.getNewDamage() / 4f), 1);

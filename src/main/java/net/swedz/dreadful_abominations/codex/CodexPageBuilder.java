@@ -48,12 +48,23 @@ public final class CodexPageBuilder
 		datagenEntries.put(BookPage.TEXT + "." + this.identifier() + "." + index, text);
 	}
 	
-	public CodexPageBuilder headline(String headline, ItemStack item, String text)
+	public CodexPageBuilder headlineRaw(String headline, ItemStack item, String text)
+	{
+		pages = () -> List.of(new HeadlineTextItemPage(headline, text, item));
+		return this;
+	}
+	
+	public CodexPageBuilder headline(String headline, Supplier<ItemStack> item, String text)
 	{
 		this.headlineDatagen(headline, text);
 		this.textDatagen(text);
-		pages = () -> List.of(new HeadlineTextItemPage(this.identifier(), this.identifier() + "." + index, item));
+		pages = () -> List.of(new HeadlineTextItemPage(this.identifier(), this.identifier() + "." + index, item.get()));
 		return this;
+	}
+	
+	public CodexPageBuilder headline(String headline, ItemStack item, String text)
+	{
+		return this.headline(headline, () -> item, text);
 	}
 	
 	public CodexPageBuilder headline(String headline, ItemLike item, String text)

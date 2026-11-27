@@ -1,13 +1,25 @@
 package net.swedz.dreadful_abominations.book;
 
 import com.google.common.collect.Lists;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.data.loading.DatagenModLoader;
+import net.swedz.dreadful_abominations.DAComponents;
 import net.swedz.dreadful_abominations.DAGeasa;
 import net.swedz.dreadful_abominations.DAItems;
+import net.swedz.dreadful_abominations.DreadfulAbominations;
 import net.swedz.dreadful_abominations.codex.CodexEntryBuilder;
+import net.swedz.dreadful_abominations.component.blood.BloodTier;
+import net.swedz.dreadful_abominations.datagen.builtin.BuiltinBloodTiers;
 import net.swedz.dreadful_abominations.text.DAStyles;
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import static com.sammy.malum.client.screen.codex.WidgetDesignType.*;
 import static com.sammy.malum.client.screen.codex.WidgetDesignType.FillingType.*;
@@ -60,7 +72,7 @@ public final class CursedBookPages
 	
 	private static CodexEntryBuilder bloodlust()
 	{
-		return new CodexEntryBuilder
+		var builder = new CodexEntryBuilder
 				(
 						"bloodlust",
 						DAItems.BLOODLUST,
@@ -83,6 +95,67 @@ public final class CursedBookPages
 						"""
 				)
 				.end();
+		
+		// TODO recipe page
+		
+		for(var entry : bloodTiers())
+		{
+			var stack = new ItemStack(DAItems.BLOOD_BOTTLE);
+			if(entry.reference().isPresent())
+			{
+				stack.set(DAComponents.BLOOD_TIER, entry.reference().get());
+			}
+			stack.getItem().verifyComponentsAfterLoad(stack);
+			builder.addPage()
+					.headlineRaw(
+							entry.id().toLanguageKey(DreadfulAbominations.ID + ".bloodlust.blood_tier"),
+							stack,
+							entry.id().toLanguageKey(DreadfulAbominations.ID + ".bloodlust.blood_tier", "text")
+					)
+					.end();
+		}
+		
+		return builder;
+	}
+	
+	private record BloodTierEntry(
+			ResourceLocation id,
+			BloodTier tier,
+			Optional<Holder.Reference<BloodTier>> reference
+	)
+	{
+	}
+	
+	private static List<BloodTierEntry> bloodTiers()
+	{
+		Stream<BloodTierEntry> stream;
+		if(DatagenModLoader.isRunningDataGen())
+		{
+			stream = BuiltinBloodTiers.values().values().stream()
+					.map((tier) -> new BloodTierEntry(
+							DreadfulAbominations.id(BuiltinBloodTiers.lookupName(tier)),
+							tier,
+							Optional.empty()
+					));
+		}
+		else
+		{
+			var level = Minecraft.getInstance().level;
+			if(level == null)
+			{
+				return List.of();
+			}
+			stream = level.registryAccess().lookupOrThrow(BloodTier.KEY)
+					.listElements()
+					.map((reference) -> new BloodTierEntry(
+							reference.getKey().location(),
+							reference.value(),
+							Optional.of(reference)
+					));
+		}
+		return stream
+				.sorted(Comparator.comparing((entry) -> entry.tier().damageAdditional()))
+				.toList();
 	}
 	
 	public static final Supplier<CodexEntryBuilder> SANGUINE_CURSE = include(CursedBookPages::sanguineCurse);
@@ -93,7 +166,7 @@ public final class CursedBookPages
 				(
 						DAGeasa.SANGUINE_CURSE,
 						"Sanguine Curse",
-						"A path of blood",
+						"Reject thy humanity",
 						0,
 						2,
 						false
@@ -104,12 +177,16 @@ public final class CursedBookPages
 				.addPage()
 				.geas(
 						DAGeasa.SANGUINE_CURSE,
-						// TODO
 						"""
-						Vampire cool\
+						Reject your humanity.
+						-Dark Vision
+						-Steal the life of your enemies, which heals and feeds you\
 						""",
 						"""
-						Vampire evil\
+						The sun is a deadly laser.
+						-Your dark vision lacks color
+						-Natural sunlight burns
+						-Only blood satiates you\
 						"""
 				)
 				.end();
@@ -123,7 +200,7 @@ public final class CursedBookPages
 				(
 						DAGeasa.UMBRAL_CURSE,
 						"Umbral Curse",
-						"Accept your destiny",
+						"Embrace the darkness",
 						0,
 						3,
 						false
@@ -134,12 +211,17 @@ public final class CursedBookPages
 				.addPage()
 				.geas(
 						DAGeasa.UMBRAL_CURSE,
-						// TODO
 						"""
-						Vampire really cool\
+						Evolve your vampirism to its pinnacle.
+						-Improved Dark Vision
+						-Improved life steal and life feed
+						-Transform into a bat, granting flight and protection from the sun\
 						""",
 						"""
-						Vampire really evil\
+						Consequences of immortality.
+						-You are undead
+						-Your desire for blood grows ever stronger
+						-While transformed, your health is greatly reduced\
 						"""
 				)
 				.end();

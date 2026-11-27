@@ -33,7 +33,7 @@ public final class DAGeasa
 	public static final GeasHolder<GeasEffectType> UMBRAL_CURSE = register(
 			"umbral_curse",
 			"Umbral Curse",
-			"Reject thy humanity",
+			"Embrace the darkness",
 			UmbralCurseGeas::new,
 			List.of(UMBRAL_SPIRIT)
 	);

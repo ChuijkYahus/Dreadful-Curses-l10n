@@ -1,6 +1,7 @@
 package net.swedz.dreadful_abominations.datagen.builtin;
 
 import com.google.common.collect.Maps;
+import com.sammy.malum.client.screen.codex.pages.BookPage;
 import net.minecraft.world.item.Rarity;
 import net.swedz.dreadful_abominations.DATags;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
@@ -21,7 +22,10 @@ public final class BuiltinBloodTiers
 	public static final BloodTier BESTIAL = create(
 			"bestial",
 			"Bestial",
-			"Found in animals, monsters, and the like.",
+			"""
+			Mundane creatures, such as animals and monsters, bear bestial blood. This is the weakest of all bloods, \
+			only granting a small amount of strength to the dagger.\
+			""",
 			new BloodTier(
 					Rarity.COMMON,
 					0x480000,
@@ -38,7 +42,10 @@ public final class BuiltinBloodTiers
 	public static final BloodTier MORTAL = create(
 			"mortal",
 			"Mortal",
-			"Found in humans and villagers.",
+			"""
+			Sapience is a beautiful thing, though the blood yielded by such creatures is noticeably stronger than that \
+			of the common farm animal. I best be careful not to do away with my morals...\
+			""",
 			new BloodTier(
 					Rarity.COMMON,
 					0xA10000,
@@ -55,7 +62,10 @@ public final class BuiltinBloodTiers
 	public static final BloodTier INNOCENT = create(
 			"innocent",
 			"Innocent",
-			"Found in your closest friends.",
+			"""
+			Betrayal. Only the most twisted amongst us would think of doing such a thing. Though, the void does not \
+			lie... Blood of a friend slain by its most trusted ally is described to be quite powerful.\
+			""",
 			new BloodTier(
 					Rarity.UNCOMMON,
 					0xE125DA,
@@ -75,7 +85,10 @@ public final class BuiltinBloodTiers
 	public static final BloodTier LEGENDARY = create(
 			"legendary",
 			"Legendary",
-			"Found in immensely powerful creatures.",
+			"""
+			Whether it be an ancient dragon, an undead abomination, or a guardian of cities long lost to time, it is \
+			no secret that the blood of such creatures yields immense power.\
+			""",
 			new BloodTier(
 					Rarity.UNCOMMON,
 					0xE67600,
@@ -95,25 +108,32 @@ public final class BuiltinBloodTiers
 	private static BloodTier create(
 			String name,
 			String englishName,
-			String description,
+			String codexText,
 			BloodTier tier
 	)
 	{
 		VALUES.put(name, tier);
 		NAME_LOOKUP.put(tier, name);
 		
+		var id = DreadfulAbominations.id(name);
+		
 		LanguageDatagenProvider.include(
-				DreadfulAbominations.id(name).toLanguageKey("blood_tier"),
+				id.toLanguageKey("blood_tier"),
 				englishName
 		);
 		
 		LanguageDatagenProvider.include(
-				DreadfulAbominations.id(name).toLanguageKey("item." + DreadfulAbominations.ID + ".blood_bottle"),
+				id.toLanguageKey("item." + DreadfulAbominations.ID + ".blood_bottle"),
 				englishName + " Blood Bottle"
 		);
+		
 		LanguageDatagenProvider.include(
-				DreadfulAbominations.id(name).toLanguageKey("item." + DreadfulAbominations.ID + ".blood_bottle", "description"),
-				description
+				id.toLanguageKey(BookPage.HEADLINE + "." + DreadfulAbominations.ID + ".bloodlust.blood_tier"),
+				englishName + " Blood"
+		);
+		LanguageDatagenProvider.include(
+				id.toLanguageKey(BookPage.TEXT + "." + DreadfulAbominations.ID + ".bloodlust.blood_tier", "text"),
+				codexText
 		);
 		
 		return tier;

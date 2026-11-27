@@ -1,7 +1,6 @@
 package net.swedz.dreadful_abominations.item;
 
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,7 +8,6 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -17,7 +15,6 @@ import net.swedz.dreadful_abominations.DAComponents;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
 import net.swedz.dreadful_abominations.component.blood.BloodTier;
 import net.swedz.dreadful_abominations.geas.vampirism.VampirismGeas;
-import net.swedz.dreadful_abominations.text.DAStyles;
 import team.lodestar.lodestone.handlers.screenparticle.ParticleEmitterHandler;
 import team.lodestar.lodestone.registry.common.particle.LodestoneScreenParticleTypes;
 import team.lodestar.lodestone.systems.easing.Easing;
@@ -102,16 +99,6 @@ public final class BloodBottleItem extends Item implements ParticleEmitterHandle
 			return bloodTier.getKey().location().toLanguageKey("item." + DreadfulAbominations.ID + ".blood_bottle");
 		}
 		return super.getDescriptionId(stack);
-	}
-	
-	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag)
-	{
-		var bloodTier = stack.get(DAComponents.BLOOD_TIER);
-		if(bloodTier != null)
-		{
-			lines.add(Component.translatable(bloodTier.getKey().location().toLanguageKey("item." + DreadfulAbominations.ID + ".blood_bottle", "description")).withStyle(DAStyles.SUBTEXT));
-		}
 	}
 	
 	@Override

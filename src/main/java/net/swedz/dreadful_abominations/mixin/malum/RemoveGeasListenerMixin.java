@@ -11,7 +11,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(GeasEffectHandler.class)
+@Mixin(
+		value = GeasEffectHandler.class,
+		remap = false
+)
 public class RemoveGeasListenerMixin
 {
 	@Inject(

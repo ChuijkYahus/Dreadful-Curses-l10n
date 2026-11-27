@@ -6,7 +6,10 @@ import com.sammy.malum.core.systems.rite.effect.SpiritRitePotionEffect;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(TotemicRuneCurioItem.class)
+@Mixin(
+		value = TotemicRuneCurioItem.class,
+		remap = false
+)
 public interface TotemicRuneCurioItemAccessor
 {
 	@Accessor("effect")

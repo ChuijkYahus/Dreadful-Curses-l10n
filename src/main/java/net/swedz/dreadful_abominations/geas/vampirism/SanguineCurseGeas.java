@@ -3,6 +3,8 @@ package net.swedz.dreadful_abominations.geas.vampirism;
 import net.minecraft.world.entity.LivingEntity;
 import net.swedz.dreadful_abominations.DAGeasa;
 
+import java.awt.Color;
+
 public final class SanguineCurseGeas extends VampirismGeas
 {
 	public SanguineCurseGeas()
@@ -32,5 +34,29 @@ public final class SanguineCurseGeas extends VampirismGeas
 	protected boolean burnsInSunlight(LivingEntity entity)
 	{
 		return true;
+	}
+	
+	@Override
+	public Color getPrimaryColor()
+	{
+		return Color.WHITE;
+	}
+	
+	@Override
+	public Color getSecondaryColor()
+	{
+		return null;
+	}
+	
+	@Override
+	public Color getParticlesPrimaryColor()
+	{
+		return Color.RED;
+	}
+	
+	@Override
+	public Color getParticlesSecondaryColor()
+	{
+		return Color.BLACK;
 	}
 }

@@ -17,13 +17,14 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.swedz.dreadful_abominations.DAAttributes;
 import net.swedz.dreadful_abominations.DAGeasa;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
+import net.swedz.dreadful_abominations.geas.CustomColoredGeas;
 import net.swedz.dreadful_abominations.geas.MalumlikeTooltips;
 import net.swedz.dreadful_abominations.mixin.malum.accessor.TotemicRuneCurioItemAccessor;
 import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.function.Consumer;
 
-public abstract class VampirismGeas extends GeasEffect
+public abstract class VampirismGeas extends GeasEffect implements CustomColoredGeas
 {
 	public VampirismGeas(GeasEffectType type)
 	{

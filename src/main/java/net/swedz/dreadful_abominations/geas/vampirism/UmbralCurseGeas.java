@@ -22,6 +22,7 @@ import net.swedz.dreadful_abominations.DreadfulAbominations;
 import net.swedz.dreadful_abominations.geas.MalumlikeTooltips;
 import net.swedz.dreadful_abominations.geas.TransformationGeas;
 
+import java.awt.Color;
 import java.util.function.Consumer;
 
 @EventBusSubscriber(modid = DreadfulAbominations.ID)
@@ -131,5 +132,29 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 		float healthPercentage = entity.getHealth() / entity.getMaxHealth();
 		super.applyAttributeModifiers(entity);
 		entity.setHealth(healthPercentage * entity.getMaxHealth());
+	}
+	
+	@Override
+	public Color getPrimaryColor()
+	{
+		return Color.WHITE;
+	}
+	
+	@Override
+	public Color getSecondaryColor()
+	{
+		return null;
+	}
+	
+	@Override
+	public Color getParticlesPrimaryColor()
+	{
+		return Color.RED;
+	}
+	
+	@Override
+	public Color getParticlesSecondaryColor()
+	{
+		return Color.BLACK;
 	}
 }

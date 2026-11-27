@@ -4,7 +4,7 @@ import com.sammy.malum.common.item.GeasItem;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.swedz.dreadful_abominations.client.ColorGeasRenderer;
+import net.swedz.dreadful_abominations.client.MalumlikeRenderHelper;
 import net.swedz.dreadful_abominations.geas.CustomColoredGeas;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -35,7 +35,7 @@ public class CustomGeasParticlesMixin
 				var endColor = coloredGeas.getParticlesSecondaryColor();
 				if(color != null && endColor != null)
 				{
-					ColorGeasRenderer.spawnGeasItemScreenParticles(target, level, partialTick, color, endColor);
+					MalumlikeRenderHelper.spawnGeasItemScreenParticles(target, level, partialTick, color, endColor);
 				}
 				callback.cancel();
 			}
@@ -59,7 +59,7 @@ public class CustomGeasParticlesMixin
 				var endColor = coloredGeas.getParticlesSecondaryColor();
 				if(color != null && endColor != null)
 				{
-					ColorGeasRenderer.spawnSpiritShardScreenParticles(target, color, endColor);
+					MalumlikeRenderHelper.spawnSpiritShardScreenParticles(target, color, endColor);
 				}
 				callback.cancel();
 			}

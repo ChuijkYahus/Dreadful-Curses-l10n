@@ -8,6 +8,7 @@ import net.swedz.dreadful_abominations.DAItems;
 import net.swedz.dreadful_abominations.DAKeybinds;
 import net.swedz.dreadful_abominations.DATags;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
+import net.swedz.dreadful_abominations.book.CursedBookPages;
 import net.swedz.tesseract.neoforge.lang.LangInstance;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
 
@@ -37,6 +38,8 @@ public final class LanguageDatagenProvider extends LanguageProvider
 	@Override
 	protected void addTranslations()
 	{
+		CursedBookPages.loadDatagen();
+		
 		for(var entry : ENTRIES.entrySet())
 		{
 			this.add(entry.getKey(), entry.getValue());

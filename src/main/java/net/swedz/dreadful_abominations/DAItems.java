@@ -8,7 +8,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.swedz.dreadful_abominations.datagen.client.provider.ItemModelsDatagenProvider;
 import net.swedz.dreadful_abominations.item.BloodBottleItem;
 import net.swedz.dreadful_abominations.item.BloodlustItem;
+import net.swedz.dreadful_abominations.item.EncyclopediaOfCursesItem;
 import net.swedz.tesseract.neoforge.registry.SortOrder;
+import net.swedz.tesseract.neoforge.registry.common.CommonModelBuilders;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
 
 import java.util.Map;
@@ -17,6 +19,16 @@ import java.util.function.Function;
 
 public final class DAItems
 {
+	public static final ItemHolder<EncyclopediaOfCursesItem> ENCYCLOPEDIA_OF_CURSES = create
+			(
+					"encyclopedia_of_curses",
+					"Encyclopedia of Curses",
+					EncyclopediaOfCursesItem::new,
+					DASortOrder.BOOK
+			)
+			.withModelBuilder(CommonModelBuilders::generated)
+			.register();
+	
 	public static final ItemHolder<BloodBottleItem> BLOOD_BOTTLE = create
 			(
 					"blood_bottle",

@@ -3,6 +3,7 @@ package net.swedz.dreadful_abominations.client;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.sammy.malum.client.screen.codex.helper.CodexRenderHelper;
+import com.sammy.malum.visual_effects.ScreenParticleEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.Level;
 import org.joml.Vector4f;
 import org.lwjgl.opengl.GL11;
 import team.lodestar.lodestone.helpers.ColorHelper;
+import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.registry.client.LodestoneShaders;
 import team.lodestar.lodestone.registry.common.particle.LodestoneScreenParticleTypes;
 import team.lodestar.lodestone.systems.easing.Easing;
@@ -25,8 +27,8 @@ import java.awt.Color;
 
 import static net.minecraft.util.Mth.*;
 
-/// Methods are edited copies of ones in Malum's {@link CodexRenderHelper}.
-public final class ColorGeasRenderer
+/// Methods are edited copies of ones in Malum's {@link CodexRenderHelper} and {@link ScreenParticleEffects}.
+public final class MalumlikeRenderHelper
 {
 	public static void renderGeasIcon(ResourceLocation location, PoseStack stack, Color primaryColor, Color secondaryColor, float x, float y)
 	{
@@ -153,5 +155,45 @@ public final class ColorGeasRenderer
 				.setRandomOffset(0.1f)
 				.setRandomMotion(0.4f, 0.4f)
 				.spawnOnStack(0, 0);
+	}
+	
+	public static void spawnSwirlingScreenParticles(ScreenParticleHolder target, Level level, float partialTick, Color color, Color endColor)
+	{
+		var random = level.getRandom();
+		float distance = 7.5f;
+		for(int i = 0; i < 2; i++)
+		{
+			float time = (((level.getGameTime() + partialTick) * 0.05f + i * (6.28f / 2)) % 6.28f);
+			float scalar = 0.6f;
+			if(time > 1.57f && time < 4.71f)
+			{
+				scalar *= Easing.QUAD_IN.ease(Math.abs(3.14f - time) / 1.57f, 0, 1, 1);
+			}
+			double xOffset = Math.sin(time) * distance;
+			double yOffset = Math.cos(time) * distance * 0.5f;
+			float colorMultiplier = Mth.nextFloat(level.random, 0.7f, 1f);
+			color = new Color(
+					(int) (color.getRed() * colorMultiplier),
+					(int) (color.getGreen() * colorMultiplier),
+					(int) (color.getBlue() * colorMultiplier)
+			);
+			endColor = new Color(
+					(int) (endColor.getRed() * colorMultiplier),
+					(int) (endColor.getGreen() * colorMultiplier),
+					(int) (endColor.getBlue() * colorMultiplier)
+			);
+			float gameTime = level.getGameTime() + partialTick;
+			var spinParticleData = SpinParticleData.createRandomDirection(random, level.random.nextBoolean() ? 1 : -2).setSpinOffset(0.025f * gameTime % 6.28f).build();
+			ScreenParticleBuilder.create(LodestoneScreenParticleTypes.WISP, target)
+					.setScaleData(GenericParticleData.create(0, 0.1f * scalar, 0).setEasing(Easing.SINE_IN_OUT).setEasing(Easing.EXPO_OUT).build())
+					.setTransparencyData(GenericParticleData.create(0f, 0.25f, 0f).setEasing(Easing.SINE_IN_OUT).build())
+					.setColorData(ColorParticleData.create(color, endColor.darker()).setCoefficient(1.25f).build())
+					.setSpinData(spinParticleData)
+					.setLifetime(60)
+					.spawnOnStack(xOffset, yOffset)
+					.setRenderType(LodestoneScreenParticleRenderType.LUMITRANSPARENT)
+					.setScaleData(GenericParticleData.create(0.25f * scalar, RandomHelper.randomBetween(random, 0.3f, 0.4f) * scalar, 0).setEasing(Easing.SINE_IN_OUT).setEasing(Easing.EXPO_OUT).build())
+					.repeatOnStack(xOffset, yOffset, 2);
+		}
 	}
 }

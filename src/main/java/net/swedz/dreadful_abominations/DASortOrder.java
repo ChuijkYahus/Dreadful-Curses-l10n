@@ -6,6 +6,7 @@ import org.jetbrains.annotations.ApiStatus;
 @ApiStatus.NonExtendable
 public interface DASortOrder
 {
-	SortOrder GEAR      = new SortOrder(0);
-	SortOrder RESOURCES = new SortOrder(1);
+	SortOrder BOOK      = new SortOrder(0);
+	SortOrder GEAR      = new SortOrder(1);
+	SortOrder RESOURCES = new SortOrder(2);
 }

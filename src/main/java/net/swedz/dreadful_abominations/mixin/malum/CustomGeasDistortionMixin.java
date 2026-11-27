@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.sammy.malum.client.renderer.item.GeasItemRenderer;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import net.minecraft.resources.ResourceLocation;
-import net.swedz.dreadful_abominations.client.ColorGeasRenderer;
+import net.swedz.dreadful_abominations.client.MalumlikeRenderHelper;
 import net.swedz.dreadful_abominations.geas.CustomColoredGeas;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -35,7 +35,7 @@ public class CustomGeasDistortionMixin
 	{
 		if(type.getDefaultInstance() instanceof CustomColoredGeas geas)
 		{
-			ColorGeasRenderer.renderGeasIcon(texture, pose, geas.getPrimaryColor(), geas.getSecondaryColor(), x, y);
+			MalumlikeRenderHelper.renderGeasIcon(texture, pose, geas.getPrimaryColor(), geas.getSecondaryColor(), x, y);
 		}
 		else
 		{

@@ -35,6 +35,9 @@ public interface DreadfulEffectText
 	@LangKey(text = "Only blood satiates your hunger")
 	MutableComponent onlyBloodFood();
 	
+	@LangKey(text = "Your desire for blood grows ever stronger")
+	MutableComponent hungerForBloodGrows();
+	
 	@LangKey(text = "You are undead")
 	MutableComponent undead();
 	

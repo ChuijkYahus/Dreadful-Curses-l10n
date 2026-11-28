@@ -63,6 +63,7 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	{
 		super.addTooltipComponents(entity, lines, flag);
 		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulCurses.text().effect().undead()));
+		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulCurses.text().effect().hungerForBloodGrows()));
 		
 		lines.accept(Component.empty());
 		lines.accept(DreadfulCurses.text().effect().whenTransformed());
@@ -132,6 +133,15 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 		float healthPercentage = entity.getHealth() / entity.getMaxHealth();
 		super.applyAttributeModifiers(entity);
 		entity.setHealth(healthPercentage * entity.getMaxHealth());
+	}
+	
+	public static int accelerateHunger(LivingEntity entity, int foodLevel)
+	{
+		if(GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.UMBRAL_CURSE))
+		{
+			return foodLevel == 0 ? 3 : 1;
+		}
+		return 0;
 	}
 	
 	@Override

@@ -50,6 +50,7 @@
   "text.effect.dreadful_curses.can_transform": "You can transform into a %s %s",
   "text.effect.dreadful_curses.dark_vision": "Your eyes see clearly in the dark %s",
   "text.effect.dreadful_curses.half_health_crits": "Half health targets are critically hit",
+  "text.effect.dreadful_curses.hunger_for_blood_grows": "Your desire for blood grows ever stronger",
   "text.effect.dreadful_curses.increase_damage_by_contained_blood": "Absorbs blood and scales magic damage",
   "text.effect.dreadful_curses.only_blood_food": "Only blood satiates your hunger",
   "text.effect.dreadful_curses.protected_from_sunlight": "Protected from sunlight",

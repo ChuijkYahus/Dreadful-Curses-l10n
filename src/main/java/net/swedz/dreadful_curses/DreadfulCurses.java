@@ -40,6 +40,7 @@ public final class DreadfulCurses
 		DreadfulGeasa.init(bus);
 		DreadfulItems.init(bus);
 		DreadfulPackets.init(bus);
+		DreadfulParticles.init(bus);
 		
 		bus.addListener((DataPackRegistryEvent.NewRegistry event) ->
 		{

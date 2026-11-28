@@ -30,6 +30,7 @@ public final class DreadfulClient
 	public DreadfulClient(IEventBus bus, ModContainer container)
 	{
 		DreadfulKeybinds.init(bus);
+		DreadfulParticles.initClient(bus);
 	}
 	
 	@SubscribeEvent

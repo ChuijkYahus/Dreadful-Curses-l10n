@@ -1,5 +1,6 @@
 package net.swedz.dreadful_curses.network.packet;
 
+import com.sammy.malum.core.systems.geas.GeasEffect;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -35,6 +36,13 @@ public record SetTransformationStatePacket(
 			else
 			{
 				player.removeData(DreadfulAttachments.TRANSFORMATION);
+			}
+			if(geas instanceof GeasEffect effect)
+			{
+				effect.setDirty();
+				effect.updateAttributes(player);
+				player.refreshDimensions();
+				player.setBoundingBox(player.getDimensions(player.getPose()).makeBoundingBox(player.position()));
 			}
 			geas.onTransform(player, state);
 		}

@@ -2,6 +2,7 @@ package net.swedz.dreadful_curses;
 
 import com.google.common.collect.Sets;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.sammy.malum.core.systems.geas.GeasEffect;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -99,6 +100,13 @@ public final class DreadfulKeybinds
 			else
 			{
 				player.removeData(DreadfulAttachments.TRANSFORMATION);
+			}
+			if(geas instanceof GeasEffect effect)
+			{
+				effect.setDirty();
+				effect.updateAttributes(player);
+				player.refreshDimensions();
+				player.setBoundingBox(player.getDimensions(player.getPose()).makeBoundingBox(player.position()));
 			}
 			geas.onTransform(player, state);
 			new SetTransformationStatePacket(state).sendToServer();

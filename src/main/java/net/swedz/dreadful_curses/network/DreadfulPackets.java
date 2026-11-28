@@ -8,6 +8,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.network.packet.SetEyesOfTheNightPacket;
 import net.swedz.dreadful_curses.network.packet.SetTransformationStatePacket;
+import net.swedz.dreadful_curses.network.packet.TransformationEffectPacket;
 import net.swedz.tesseract.neoforge.packet.PacketRegistry;
 
 public final class DreadfulPackets
@@ -21,6 +22,7 @@ public final class DreadfulPackets
 	
 	static
 	{
+		create("transformation_effect", TransformationEffectPacket.class, TransformationEffectPacket.STREAM_CODEC);
 		create("set_eyes_of_the_night", SetEyesOfTheNightPacket.class, SetEyesOfTheNightPacket.STREAM_CODEC);
 		create("set_transformation", SetTransformationStatePacket.class, SetTransformationStatePacket.STREAM_CODEC);
 	}

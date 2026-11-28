@@ -3,6 +3,7 @@ package net.swedz.dreadful_abominations.codex;
 import com.google.common.collect.Maps;
 import com.sammy.malum.client.screen.codex.pages.BookPage;
 import com.sammy.malum.client.screen.codex.pages.recipe.SoulBindingPage;
+import com.sammy.malum.client.screen.codex.pages.recipe.SpiritInfusionPage;
 import com.sammy.malum.client.screen.codex.pages.text.GeasInfoPage;
 import com.sammy.malum.client.screen.codex.pages.text.HeadlineTextItemPage;
 import com.sammy.malum.client.screen.codex.pages.text.HeadlineTextPage;
@@ -95,6 +96,12 @@ public final class CodexPageBuilder
 				SoulBindingPage.fromGeas(geas),
 				new GeasInfoPage(geas)
 		);
+		return this;
+	}
+	
+	public CodexPageBuilder recipeSpiritInfusion(ItemLike item)
+	{
+		pages = () -> List.of(SpiritInfusionPage.fromOutput(item.asItem()));
 		return this;
 	}
 	

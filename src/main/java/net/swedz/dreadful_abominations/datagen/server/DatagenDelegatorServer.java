@@ -8,6 +8,7 @@ import net.swedz.dreadful_abominations.datagen.server.provider.BloodTierDatagenP
 import net.swedz.dreadful_abominations.datagen.server.provider.BloodTierTagDatagenProvider;
 import net.swedz.dreadful_abominations.datagen.server.provider.EntityTypeTagDatagenProvider;
 import net.swedz.dreadful_abominations.datagen.server.provider.ItemTagDatagenProvider;
+import net.swedz.dreadful_abominations.datagen.server.provider.RecipesDatagenProvider;
 
 import java.util.function.Function;
 
@@ -21,6 +22,7 @@ public final class DatagenDelegatorServer
 		add(event, ItemTagDatagenProvider::new);
 		add(event, EntityTypeTagDatagenProvider::new);
 		add(event, BloodTierTagDatagenProvider::new);
+		add(event, RecipesDatagenProvider::new);
 	}
 	
 	private static void add(GatherDataEvent event, Function<GatherDataEvent, DataProvider> providerCreator)

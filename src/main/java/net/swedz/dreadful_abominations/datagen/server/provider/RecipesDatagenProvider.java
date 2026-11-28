@@ -1,0 +1,80 @@
+package net.swedz.dreadful_abominations.datagen.server.provider;
+
+import com.sammy.malum.datagen.recipe.builder.SoulBindingRecipeBuilder;
+import com.sammy.malum.datagen.recipe.builder.SpiritInfusionRecipeBuilder;
+import com.sammy.malum.registry.common.item.MalumItems;
+import com.sammy.malum.registry.common.magic.MalumSpiritTypes;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.swedz.dreadful_abominations.DAComponents;
+import net.swedz.dreadful_abominations.DAGeasa;
+import net.swedz.dreadful_abominations.DAItems;
+import net.swedz.dreadful_abominations.component.blood.BloodTier;
+import net.swedz.dreadful_abominations.datagen.builtin.BuiltinBloodTiers;
+
+public final class RecipesDatagenProvider extends RecipeProvider
+{
+	public RecipesDatagenProvider(GatherDataEvent event)
+	{
+		super(event.getGenerator().getPackOutput(), event.getLookupProvider());
+	}
+	
+	@Override
+	protected void buildRecipes(RecipeOutput output, HolderLookup.Provider registryAccess)
+	{
+		var bloodTiers = registryAccess.lookupOrThrow(BloodTier.KEY);
+		var mortalBlood = bloodTiers.getOrThrow(BuiltinBloodTiers.getKey(BuiltinBloodTiers.MORTAL));
+		var innocentBlood = bloodTiers.getOrThrow(BuiltinBloodTiers.getKey(BuiltinBloodTiers.INNOCENT));
+		var legendaryBlood = bloodTiers.getOrThrow(BuiltinBloodTiers.getKey(BuiltinBloodTiers.LEGENDARY));
+		
+		new SpiritInfusionRecipeBuilder
+				(
+						Items.IRON_SWORD,
+						1,
+						DAItems.BLOODLUST.asItem(),
+						1
+				)
+				.addSpirit(MalumSpiritTypes.SACRED_SPIRIT, 16)
+				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 16)
+				.addSpirit(MalumSpiritTypes.AQUEOUS_SPIRIT, 8)
+				.addExtraItem(MalumItems.REFINED_SOULSTONE.get(), 16)
+				.addExtraItem(MalumItems.LIVING_FLESH.get(), 4)
+				.addExtraItem(MalumItems.HALLOWED_GOLD_INGOT.get(), 2)
+				.save(output);
+		
+		new SoulBindingRecipeBuilder
+				(
+						MalumItems.IMITATION_FLESH.get(),
+						16,
+						DAGeasa.SANGUINE_CURSE
+				)
+				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 32)
+				.addSpirit(MalumSpiritTypes.ARCANE_SPIRIT, 32)
+				.addExtraItem(MalumItems.IMITATION_HEART.get(), 8)
+				.addExtraItem(MalumItems.CURSED_SAPBALL.get(), 8)
+				.addExtraItem(new SizedIngredient(DataComponentIngredient.of(false, DAComponents.BLOOD_TIER, mortalBlood, DAItems.BLOOD_BOTTLE), 16))
+				.save(output);
+		
+		new SoulBindingRecipeBuilder
+				(
+						MalumItems.IMITATION_FLESH.get(),
+						64,
+						DAGeasa.UMBRAL_CURSE
+				)
+				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 64)
+				.addSpirit(MalumSpiritTypes.ARCANE_SPIRIT, 64)
+				.addSpirit(MalumSpiritTypes.ELDRITCH_SPIRIT, 64)
+				.addExtraItem(MalumItems.IMITATION_HEART.get(), 32)
+				.addExtraItem(MalumItems.CURSED_SAPBALL.get(), 32)
+				.addExtraItem(MalumItems.MALIGNANT_PEWTER_NUGGET.get(), 64)
+				.addExtraItem(MalumItems.VOID_SALTS.get(), 64)
+				.addExtraItem(new SizedIngredient(DataComponentIngredient.of(false, DAComponents.BLOOD_TIER, innocentBlood, DAItems.BLOOD_BOTTLE), 32))
+				.addExtraItem(new SizedIngredient(DataComponentIngredient.of(false, DAComponents.BLOOD_TIER, legendaryBlood, DAItems.BLOOD_BOTTLE), 16))
+				.save(output);
+	}
+}

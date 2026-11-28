@@ -2,6 +2,7 @@ package net.swedz.dreadful_abominations.datagen.builtin;
 
 import com.google.common.collect.Maps;
 import com.sammy.malum.client.screen.codex.pages.BookPage;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Rarity;
 import net.swedz.dreadful_abominations.DATags;
 import net.swedz.dreadful_abominations.DreadfulAbominations;
@@ -147,5 +148,10 @@ public final class BuiltinBloodTiers
 	public static String lookupName(BloodTier tier)
 	{
 		return NAME_LOOKUP.get(tier);
+	}
+	
+	public static ResourceKey<BloodTier> getKey(BloodTier tier)
+	{
+		return ResourceKey.create(BloodTier.KEY, DreadfulAbominations.id(lookupName(tier)));
 	}
 }

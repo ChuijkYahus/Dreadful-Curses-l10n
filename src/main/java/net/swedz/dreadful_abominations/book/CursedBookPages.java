@@ -94,9 +94,11 @@ public final class CursedBookPages
 						quality of the blood definitely has an effect on its strength as well.\
 						"""
 				)
+				.end()
+				
+				.addPage()
+				.recipeSpiritInfusion(DAItems.BLOODLUST)
 				.end();
-		
-		// TODO recipe page
 		
 		for(var entry : bloodTiers())
 		{

@@ -1,6 +1,6 @@
 [
     {
-        "attribute": "dreadful_abominations:life_steal",
+        "attribute": "dreadful_curses:life_steal",
         "texture": "wayward_attributes:icon/lifesteal"
     }
 ]

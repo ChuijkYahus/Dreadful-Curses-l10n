@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "dreadful_curses:blood_tiered",
+  "textures": {
+    "dreadful_curses:bestial": "dreadful_curses:item/bloodlust/bestial",
+    "dreadful_curses:innocent": "dreadful_curses:item/bloodlust/innocent",
+    "dreadful_curses:legendary": "dreadful_curses:item/bloodlust/legendary",
+    "dreadful_curses:mortal": "dreadful_curses:item/bloodlust/mortal",
+    "fallback": "dreadful_curses:item/bloodlust"
+  }
+}

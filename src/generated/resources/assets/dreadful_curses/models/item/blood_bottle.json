@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "loader": "dreadful_curses:blood_tiered",
+  "textures": {
+    "dreadful_curses:bestial": "dreadful_curses:item/blood_bottle/bestial",
+    "dreadful_curses:innocent": "dreadful_curses:item/blood_bottle/innocent",
+    "dreadful_curses:legendary": "dreadful_curses:item/blood_bottle/legendary",
+    "dreadful_curses:mortal": "dreadful_curses:item/blood_bottle/mortal"
+  }
+}

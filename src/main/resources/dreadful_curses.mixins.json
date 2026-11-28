@@ -1,0 +1,23 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "net.swedz.dreadful_curses.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "malum.CustomGeasParticlesMixin",
+        "malum.RemoveGeasListenerMixin",
+        "malum.accessor.TotemicRuneCurioItemAccessor",
+        "minecraft.NoFoodFromNonVampiricFoodsMixin",
+        "minecraft.VampiresSensitiveToSmiteMixin"
+    ],
+    "client": [
+        "malum.CustomGeasDistortionMixin",
+        "minecraft.BloodBarMixin",
+        "minecraft.DarkVisionBrightnessMixin",
+        "minecraft.GameRendererMixin",
+        "minecraft.PreventTransformedPlayerDecorationsRenderingMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

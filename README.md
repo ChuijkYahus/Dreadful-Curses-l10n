@@ -1,3 +1,3 @@
-# Malum: Dreadful Abominations
+# Malum: Dreadful Curses
 
-Form evil pacts, that in some ways manifest as curses, all in a desperate attempt for power.
+Bestow curses upon yourself all in a desperate attempt for power.

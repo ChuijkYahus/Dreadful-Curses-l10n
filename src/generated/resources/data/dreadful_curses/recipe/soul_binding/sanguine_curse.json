@@ -1,0 +1,36 @@
+{
+  "type": "malum:soul_binding",
+  "extraInputs": [
+    {
+      "count": 8,
+      "item": "malum:imitation_heart"
+    },
+    {
+      "count": 8,
+      "item": "malum:cursed_sapball"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "dreadful_curses:blood_tier": "dreadful_curses:mortal"
+      },
+      "count": 16,
+      "items": "dreadful_curses:blood_bottle"
+    }
+  ],
+  "input": {
+    "count": 16,
+    "item": "malum:imitation_flesh"
+  },
+  "result": "dreadful_curses:sanguine_curse",
+  "spirits": [
+    {
+      "type": "malum:wicked",
+      "count": 32
+    },
+    {
+      "type": "malum:arcane",
+      "count": 32
+    }
+  ]
+}

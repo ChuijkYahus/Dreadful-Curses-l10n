@@ -11,7 +11,7 @@
         "malum.GeasAddMixin",
         "malum.GeasForswearMixin",
         "malum.GeasRemoveMixin",
-        "malum.GeasRequirementTooltipMixin",
+        "malum.GeasTooltipMixin",
         "malum.accessor.TotemicRuneCurioItemAccessor",
         "minecraft.AccelerateHungerMixin",
         "minecraft.NoFoodFromNonVampiricFoodsMixin",

@@ -16,6 +16,13 @@ public interface DreadfulEffectText
 	@WithStyle("geas_header")
 	MutableComponent whenTransformed();
 	
+	@LangKey(text = "When Forsworn:")
+	@WithStyle("geas_header")
+	MutableComponent whenForsworn();
+	
+	@LangKey(text = "Lingers on your soul")
+	MutableComponent lingersOnYourSoul();
+	
 	@LangKey(text = "Your eyes see clearly in the dark %s")
 	MutableComponent darkVision(
 			@Parsed("boxed.keybind") String keybind

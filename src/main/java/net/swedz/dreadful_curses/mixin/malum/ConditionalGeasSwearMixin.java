@@ -31,7 +31,7 @@ public class ConditionalGeasSwearMixin
 			),
 			cancellable = true
 	)
-	private void canHasGeas(
+	private void tryAddGeasEffect(
 			LivingEntity entity,
 			GeasEffectType geasType,
 			CallbackInfoReturnable<Boolean> callback
@@ -42,27 +42,12 @@ public class ConditionalGeasSwearMixin
 			if(!geasEffect.canSwear(entity))
 			{
 				callback.setReturnValue(false);
+				return;
 			}
-		}
-	}
-	
-	@Inject(
-			method = "tryAddGeasEffect",
-			at = @At(
-					value = "INVOKE",
-					target = "Lcom/sammy/malum/common/data/attachment/soul_data/GeasSoulData;addGeasEffect(Lcom/sammy/malum/core/systems/geas/GeasEffectType;)Z"
-			)
-	)
-	private void beforeSwear(
-			LivingEntity entity,
-			GeasEffectType geasType,
-			CallbackInfoReturnable<Boolean> callback
-	)
-	{
-		if(!geasEffectTypes.contains(geasType) &&
-		   geasType.getDefaultInstance() instanceof ConditionalGeas geasEffect)
-		{
-			geasEffect.beforeSwear(entity);
+			if(!geasEffectTypes.contains(geasType))
+			{
+				geasEffect.beforeSwear(entity);
+			}
 		}
 	}
 }

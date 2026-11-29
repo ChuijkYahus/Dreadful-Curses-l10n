@@ -4,7 +4,7 @@
     ],
     "passes": [
         {
-            "name": "dreadful_abominations:dark_vision",
+            "name": "dreadful_curses:dark_vision",
             "intarget": "minecraft:main",
             "outtarget": "final"
         },

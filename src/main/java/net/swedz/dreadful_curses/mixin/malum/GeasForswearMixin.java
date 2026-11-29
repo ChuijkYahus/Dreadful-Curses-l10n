@@ -7,8 +7,9 @@ import com.sammy.malum.common.block.curiosities.soul_brazier.SoulBrazierBlockEnt
 import com.sammy.malum.common.recipe.SoulBindingRecipe;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
+import net.swedz.dreadful_curses.DreadfulTags;
 import net.swedz.dreadful_curses.effect.LingeringCurseEffect;
-import net.swedz.dreadful_curses.geas.CurseGeasEffect;
+import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,7 +22,7 @@ import java.util.List;
 		value = SoulBrazierBlockEntity.class,
 		remap = false
 )
-public class RemoveCurseMixin
+public class GeasForswearMixin
 {
 	@Shadow
 	public SoulBindingRecipe recipe;
@@ -43,10 +44,19 @@ public class RemoveCurseMixin
 			@Local(name = "success") boolean success
 	)
 	{
-		if(success &&
-		   recipe.result.getDefaultInstance() instanceof CurseGeasEffect)
+		if(success)
 		{
-			LingeringCurseEffect.curse(target);
+			var geas = recipe.result.getDefaultInstance();
+			
+			if(geas instanceof ExtendedGeasEffect extendedGeas)
+			{
+				extendedGeas.afterForswear(target);
+			}
+			
+			if(geas.type.is(DreadfulTags.Geasa.IS_CURSE))
+			{
+				LingeringCurseEffect.curse(target);
+			}
 		}
 	}
 }

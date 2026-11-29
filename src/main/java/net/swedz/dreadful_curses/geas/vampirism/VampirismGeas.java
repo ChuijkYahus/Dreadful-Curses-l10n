@@ -17,9 +17,8 @@ import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulAttributes;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
-import net.swedz.dreadful_curses.geas.ConditionalGeas;
-import net.swedz.dreadful_curses.geas.CurseGeasEffect;
 import net.swedz.dreadful_curses.geas.CustomColoredGeas;
+import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
 import net.swedz.dreadful_curses.geas.MalumlikeTooltips;
 import net.swedz.dreadful_curses.mixin.malum.accessor.TotemicRuneCurioItemAccessor;
 import top.theillusivec4.curios.api.CuriosApi;
@@ -27,7 +26,7 @@ import top.theillusivec4.curios.api.CuriosApi;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
 import java.util.function.Consumer;
 
-public abstract class VampirismGeas extends CurseGeasEffect implements CustomColoredGeas, ConditionalGeas
+public abstract class VampirismGeas extends ExtendedGeasEffect implements CustomColoredGeas
 {
 	public static boolean isVampire(LivingEntity entity)
 	{
@@ -43,12 +42,20 @@ public abstract class VampirismGeas extends CurseGeasEffect implements CustomCol
 	
 	@OverridingMethodsMustInvokeSuper
 	@Override
-	public void afterForswear(LivingEntity entity)
+	public void remove(LivingEntity entity)
 	{
+		super.remove(entity);
+		
 		entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
 	}
 	
-	protected final void addAttributeModifier(Multimap<Holder<Attribute>, AttributeModifier> modifiers, Holder<Attribute> attribute, double value, AttributeModifier.Operation operation, boolean hidden)
+	protected final void addAttributeModifier(
+			Multimap<Holder<Attribute>, AttributeModifier> modifiers,
+			Holder<Attribute> attribute,
+			double value,
+			AttributeModifier.Operation operation,
+			boolean hidden
+	)
 	{
 		if(!hidden)
 		{
@@ -59,14 +66,21 @@ public abstract class VampirismGeas extends CurseGeasEffect implements CustomCol
 	}
 	
 	@Override
-	public Multimap<Holder<Attribute>, AttributeModifier> createAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers)
+	public Multimap<Holder<Attribute>, AttributeModifier> createAttributeModifiers(
+			LivingEntity entity,
+			Multimap<Holder<Attribute>, AttributeModifier> modifiers
+	)
 	{
 		this.addAttributeModifier(modifiers, DreadfulAttributes.LIFE_STEAL, this.getLifeStealScale(), AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(modifiers, DreadfulAttributes.LIFE_FEED, this.getLifeFeedScale(), AttributeModifier.Operation.ADD_VALUE);
 		return modifiers;
 	}
 	
-	private void addAttributeTooltipComponents(LivingEntity entity, Consumer<Component> tooltipAcceptor, TooltipFlag tooltipFlag)
+	private void addAttributeTooltipComponents(
+			LivingEntity entity,
+			Consumer<Component> tooltipAcceptor,
+			TooltipFlag tooltipFlag
+	)
 	{
 		for(var entry : this.createAttributeModifiers(entity).entries())
 		{
@@ -77,12 +91,20 @@ public abstract class VampirismGeas extends CurseGeasEffect implements CustomCol
 		}
 	}
 	
-	protected void addExtraTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
+	protected void addExtraTooltipComponents(
+			LivingEntity entity,
+			Consumer<Component> lines,
+			TooltipFlag flag
+	)
 	{
 	}
 	
 	@Override
-	public void addTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
+	public void addTooltipComponents(
+			LivingEntity entity,
+			Consumer<Component> lines,
+			TooltipFlag flag
+	)
 	{
 		lines.accept(MalumlikeTooltips.positiveEffect(DreadfulCurses.text().effect().darkVision()));
 		this.addExtraTooltipComponents(entity, lines, flag);
@@ -132,7 +154,10 @@ public abstract class VampirismGeas extends CurseGeasEffect implements CustomCol
 	}
 	
 	@Override
-	public void update(EntityTickEvent.Pre event, LivingEntity entity)
+	public void update(
+			EntityTickEvent.Pre event,
+			LivingEntity entity
+	)
 	{
 		if(entity.level().isClientSide())
 		{

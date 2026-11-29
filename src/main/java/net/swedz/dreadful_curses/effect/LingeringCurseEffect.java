@@ -36,7 +36,7 @@ public final class LingeringCurseEffect extends MobEffect
 				LodestoneAttributes.MAGIC_RESISTANCE,
 				DreadfulCurses.id("effect.lingering_curse.magic_resistance"),
 				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,
-				(amp) -> (amp + 1) * -0.1f
+				debuff
 		);
 		
 		this.addAttributeModifier(

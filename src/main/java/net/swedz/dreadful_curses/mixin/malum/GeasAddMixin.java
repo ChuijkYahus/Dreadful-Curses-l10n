@@ -3,7 +3,7 @@ package net.swedz.dreadful_curses.mixin.malum;
 import com.sammy.malum.common.data.attachment.soul_data.GeasSoulData;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import net.minecraft.world.entity.LivingEntity;
-import net.swedz.dreadful_curses.geas.ConditionalGeas;
+import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -17,7 +17,7 @@ import java.util.List;
 		value = GeasSoulData.class,
 		remap = false
 )
-public class ConditionalGeasSwearMixin
+public class GeasAddMixin
 {
 	@Shadow
 	@Final
@@ -37,7 +37,7 @@ public class ConditionalGeasSwearMixin
 			CallbackInfoReturnable<Boolean> callback
 	)
 	{
-		if(geasType.getDefaultInstance() instanceof ConditionalGeas geasEffect)
+		if(geasType.getDefaultInstance() instanceof ExtendedGeasEffect geasEffect)
 		{
 			if(!geasEffect.canSwear(entity))
 			{
@@ -46,7 +46,7 @@ public class ConditionalGeasSwearMixin
 			}
 			if(!geasEffectTypes.contains(geasType))
 			{
-				geasEffect.beforeSwear(entity);
+				geasEffect.add(entity);
 			}
 		}
 	}

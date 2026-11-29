@@ -64,7 +64,7 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	}
 	
 	@Override
-	public void beforeSwear(LivingEntity entity)
+	public void add(LivingEntity entity)
 	{
 		GeasEffectHandler.removeGeasEffect(entity, DreadfulGeasa.SANGUINE_CURSE.get());
 	}

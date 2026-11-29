@@ -6,7 +6,7 @@ import com.sammy.malum.common.item.GeasItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
-import net.swedz.dreadful_curses.geas.ConditionalGeas;
+import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -18,7 +18,7 @@ import java.util.function.Consumer;
 		value = GeasItem.class,
 		remap = false
 )
-public class ConditionalGeasRequirementTooltipMixin
+public class GeasRequirementTooltipMixin
 {
 	@Inject(
 			method = "lambda$addGeasTooltip$3",
@@ -35,7 +35,7 @@ public class ConditionalGeasRequirementTooltipMixin
 			@Local(name = "tooltipConsumer") Consumer<Component> tooltipConsumer
 	)
 	{
-		if(component.geasEffectType().getDefaultInstance() instanceof ConditionalGeas geas)
+		if(component.geasEffectType().getDefaultInstance() instanceof ExtendedGeasEffect geas)
 		{
 			geas.appendRequirementTooltip(tooltipConsumer);
 		}

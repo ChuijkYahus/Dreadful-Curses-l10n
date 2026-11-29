@@ -3,7 +3,7 @@ package net.swedz.dreadful_curses.mixin.malum;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import net.minecraft.world.entity.LivingEntity;
-import net.swedz.dreadful_curses.geas.ConditionalGeas;
+import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 		value = GeasEffectHandler.class,
 		remap = false
 )
-public class ConditionalGeasForswearMixin
+public class GeasRemoveMixin
 {
 	@Inject(
 			method = "removeGeasEffect",
@@ -28,9 +28,9 @@ public class ConditionalGeasForswearMixin
 		boolean removed = callback.getReturnValue();
 		if(removed)
 		{
-			if(geasType.getDefaultInstance() instanceof ConditionalGeas geasEffect)
+			if(geasType.getDefaultInstance() instanceof ExtendedGeasEffect geasEffect)
 			{
-				geasEffect.afterForswear(entity);
+				geasEffect.remove(entity);
 			}
 		}
 	}

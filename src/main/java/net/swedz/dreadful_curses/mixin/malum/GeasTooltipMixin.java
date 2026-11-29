@@ -9,7 +9,6 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulTags;
 import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
-import net.swedz.dreadful_curses.geas.MalumlikeTooltips;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -63,8 +62,8 @@ public class GeasTooltipMixin
 		if(component.geasEffectType().is(DreadfulTags.Geasa.IS_CURSE))
 		{
 			tooltipConsumer.accept(Component.empty());
-			tooltipConsumer.accept(DreadfulCurses.text().effect().whenForsworn());
-			tooltipConsumer.accept(MalumlikeTooltips.negativeEffect(DreadfulCurses.text().effect().lingersOnYourSoul()));
+			tooltipConsumer.accept(DreadfulCurses.text().effect().when().forsworn());
+			tooltipConsumer.accept(DreadfulCurses.text().effect().negative().lingersOnYourSoul());
 		}
 	}
 }

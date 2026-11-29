@@ -26,7 +26,6 @@ import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
 import net.swedz.dreadful_curses.DreadfulParticles;
-import net.swedz.dreadful_curses.geas.MalumlikeTooltips;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.registry.common.particle.LodestoneParticleTypes;
@@ -60,7 +59,7 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	public void appendRequirementTooltip(Consumer<Component> lines)
 	{
 		lines.accept(Component.empty());
-		lines.accept(DreadfulCurses.text().effect().requiresGeas(DreadfulGeasa.SANGUINE_CURSE.get()));
+		lines.accept(DreadfulCurses.text().supersedesGeas(DreadfulGeasa.SANGUINE_CURSE.get()));
 	}
 	
 	@Override
@@ -91,19 +90,19 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	@Override
 	protected void addExtraTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
 	{
-		lines.accept(MalumlikeTooltips.positiveEffect(DreadfulCurses.text().effect().canTransform(this.getTransformationEntityType())));
+		lines.accept(DreadfulCurses.text().effect().positive().canTransform(this.getTransformationEntityType()));
 	}
 	
 	@Override
 	public void addTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
 	{
 		super.addTooltipComponents(entity, lines, flag);
-		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulCurses.text().effect().undead()));
-		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulCurses.text().effect().hungerForBloodGrows()));
+		lines.accept(DreadfulCurses.text().effect().negative().undead());
+		lines.accept(DreadfulCurses.text().effect().negative().hungerForBloodGrows());
 		
 		lines.accept(Component.empty());
-		lines.accept(DreadfulCurses.text().effect().whenTransformed());
-		lines.accept(MalumlikeTooltips.positiveEffect(DreadfulCurses.text().effect().protectedFromSunlight()));
+		lines.accept(DreadfulCurses.text().effect().when().transformed());
+		lines.accept(DreadfulCurses.text().effect().positive().protectedFromSunlight());
 		for(var entry : this.createTransformationAttributeModifiers(entity, LinkedHashMultimap.create(), false).entries())
 		{
 			this.addTooltipComponent(entry, lines, flag);

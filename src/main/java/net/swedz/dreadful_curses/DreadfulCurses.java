@@ -1,7 +1,9 @@
 package net.swedz.dreadful_curses;
 
 import com.sammy.malum.core.systems.geas.GeasEffectType;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -65,7 +67,10 @@ public final class DreadfulCurses
 				.builtinColorStyles()
 				.style("subtext", DreadfulStyles.SUBTEXT)
 				.style("geas_header", DreadfulStyles.GEAS_HEADER)
-				.style("geas_requirement", DreadfulStyles.GEAS_REQUIREMENT)
+				.style("geas_supersedes", DreadfulStyles.GEAS_SUPERSEDES)
+				.style("geas_effect.base", Style.EMPTY.applyFormat(ChatFormatting.DARK_GREEN))
+				.style("geas_effect.positive", Style.EMPTY.applyFormat(ChatFormatting.BLUE))
+				.style("geas_effect.negative", Style.EMPTY.applyFormat(ChatFormatting.RED))
 				.style("keyword", DreadfulStyles.KEYWORD)
 				.style("debug_info", DreadfulStyles.DEBUG_INFO)
 				

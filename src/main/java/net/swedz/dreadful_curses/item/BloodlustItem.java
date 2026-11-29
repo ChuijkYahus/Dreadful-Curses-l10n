@@ -1,6 +1,5 @@
 package net.swedz.dreadful_curses.item;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -40,7 +39,6 @@ import net.swedz.dreadful_curses.DreadfulTags;
 import net.swedz.dreadful_curses.client.tooltip.BloodContainerTooltipData;
 import net.swedz.dreadful_curses.component.blood.BloodContainer;
 import net.swedz.dreadful_curses.component.blood.BloodTier;
-import net.swedz.dreadful_curses.geas.MalumlikeTooltips;
 import team.lodestar.lodestone.handlers.ItemEventHandler;
 import team.lodestar.lodestone.handlers.screenparticle.ParticleEmitterHandler;
 import team.lodestar.lodestone.registry.common.LodestoneAttributes;
@@ -261,11 +259,11 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 	@Override
 	public void modifyAttributeTooltipEvent(AddAttributeTooltipsEvent event)
 	{
-		event.addTooltipLines(MalumlikeTooltips.baseEffect(DreadfulCurses.text().effect().halfHealthCrits()));
+		event.addTooltipLines(DreadfulCurses.text().effect().base().halfHealthCrits());
 		
 		event.addTooltipLines(Component.empty());
-		event.addTooltipLines(Component.translatable("item.modifiers.hand").withStyle(ChatFormatting.GRAY));
-		event.addTooltipLines(MalumlikeTooltips.baseEffect(DreadfulCurses.text().effect().increaseDamageByContainedBlood()));
+		event.addTooltipLines(DreadfulCurses.text().effect().when().held());
+		event.addTooltipLines(DreadfulCurses.text().effect().base().increaseDamageByContainedBlood());
 	}
 	
 	@Override

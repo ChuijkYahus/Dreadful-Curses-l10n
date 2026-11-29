@@ -6,9 +6,9 @@ import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulTags;
 import net.swedz.dreadful_curses.component.blood.BloodTier;
 import net.swedz.dreadful_curses.datagen.builtin.BuiltinBloodTiers;
-import net.swedz.tesseract.neoforge.helper.datagen.DynamicRegistryTagDatagenProvider;
+import net.swedz.tesseract.neoforge.helper.datagen.DynamicRegistryTagDataProvider;
 
-public final class BloodTierTagDatagenProvider extends DynamicRegistryTagDatagenProvider<BloodTier>
+public final class BloodTierTagDatagenProvider extends DynamicRegistryTagDataProvider<BloodTier>
 {
 	public BloodTierTagDatagenProvider(GatherDataEvent event)
 	{

@@ -1,6 +1,8 @@
 package net.swedz.dreadful_curses.text;
 
+import com.sammy.malum.core.systems.geas.GeasEffectType;
 import net.minecraft.network.chat.MutableComponent;
+import net.swedz.dreadful_curses.text.effect.DreadfulEffectText;
 import net.swedz.tesseract.neoforge.lang.annotation.LangKey;
 import net.swedz.tesseract.neoforge.lang.annotation.Parsed;
 import net.swedz.tesseract.neoforge.lang.annotation.ParsedDecimal;
@@ -29,6 +31,12 @@ public interface DreadfulText
 			@ParsedDecimal(1) float value
 	);
 	
-	@TextSubSection(skipPath = true)
+	@LangKey(text = "Supersedes %s")
+	@WithStyle("geas_supersedes")
+	MutableComponent supersedesGeas(
+			GeasEffectType geasType
+	);
+	
+	@TextSubSection
 	DreadfulEffectText effect();
 }

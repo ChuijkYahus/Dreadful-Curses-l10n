@@ -19,7 +19,6 @@ import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
 import net.swedz.dreadful_curses.geas.CustomColoredGeas;
 import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
-import net.swedz.dreadful_curses.geas.MalumlikeTooltips;
 import net.swedz.dreadful_curses.mixin.malum.accessor.TotemicRuneCurioItemAccessor;
 import top.theillusivec4.curios.api.CuriosApi;
 
@@ -106,11 +105,11 @@ public abstract class VampirismGeas extends ExtendedGeasEffect implements Custom
 			TooltipFlag flag
 	)
 	{
-		lines.accept(MalumlikeTooltips.positiveEffect(DreadfulCurses.text().effect().darkVision()));
+		lines.accept(DreadfulCurses.text().effect().positive().darkVision());
 		this.addExtraTooltipComponents(entity, lines, flag);
 		this.addAttributeTooltipComponents(entity, lines, flag);
-		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulCurses.text().effect().burnInSunlight()));
-		lines.accept(MalumlikeTooltips.negativeEffect(DreadfulCurses.text().effect().onlyBloodFood()));
+		lines.accept(DreadfulCurses.text().effect().negative().burnInSunlight());
+		lines.accept(DreadfulCurses.text().effect().negative().onlyBloodFood());
 	}
 	
 	@SuppressWarnings("deprecation")

@@ -7,8 +7,8 @@ public final class DreadfulStyles
 {
 	public static Style SUBTEXT = Style.EMPTY.applyFormats(ChatFormatting.GRAY, ChatFormatting.ITALIC);
 	
-	public static Style GEAS_HEADER      = Style.EMPTY.applyFormats(ChatFormatting.GOLD);
-	public static Style GEAS_REQUIREMENT = Style.EMPTY.applyFormats(ChatFormatting.RED, ChatFormatting.ITALIC);
+	public static Style GEAS_HEADER     = Style.EMPTY.applyFormats(ChatFormatting.GOLD);
+	public static Style GEAS_SUPERSEDES = Style.EMPTY.applyFormats(ChatFormatting.RED, ChatFormatting.ITALIC);
 	
 	public static Style KEYWORD    = Style.EMPTY.applyFormats(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
 	public static Style DEBUG_INFO = Style.EMPTY.applyFormats(ChatFormatting.GRAY);

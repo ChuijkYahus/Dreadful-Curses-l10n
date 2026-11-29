@@ -2,7 +2,6 @@ package net.swedz.dreadful_curses.geas.vampirism;
 
 import com.google.common.collect.Multimap;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
-import com.sammy.malum.core.systems.geas.GeasEffect;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import com.sammy.malum.registry.common.item.MalumItems;
 import net.minecraft.core.BlockPos;
@@ -19,25 +18,34 @@ import net.swedz.dreadful_curses.DreadfulAttributes;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
 import net.swedz.dreadful_curses.geas.ConditionalGeas;
+import net.swedz.dreadful_curses.geas.CurseGeasEffect;
 import net.swedz.dreadful_curses.geas.CustomColoredGeas;
 import net.swedz.dreadful_curses.geas.MalumlikeTooltips;
 import net.swedz.dreadful_curses.mixin.malum.accessor.TotemicRuneCurioItemAccessor;
 import top.theillusivec4.curios.api.CuriosApi;
 
+import javax.annotation.OverridingMethodsMustInvokeSuper;
 import java.util.function.Consumer;
 
-public abstract class VampirismGeas extends GeasEffect implements CustomColoredGeas, ConditionalGeas
+public abstract class VampirismGeas extends CurseGeasEffect implements CustomColoredGeas, ConditionalGeas
 {
-	public VampirismGeas(GeasEffectType type)
-	{
-		super(type);
-	}
-	
 	public static boolean isVampire(LivingEntity entity)
 	{
 		return entity != null &&
 			   (GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.SANGUINE_CURSE) ||
 				GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.UMBRAL_CURSE));
+	}
+	
+	public VampirismGeas(GeasEffectType type)
+	{
+		super(type);
+	}
+	
+	@OverridingMethodsMustInvokeSuper
+	@Override
+	public void afterForswear(LivingEntity entity)
+	{
+		entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
 	}
 	
 	protected final void addAttributeModifier(Multimap<Holder<Attribute>, AttributeModifier> modifiers, Holder<Attribute> attribute, double value, AttributeModifier.Operation operation, boolean hidden)
@@ -131,12 +139,6 @@ public abstract class VampirismGeas extends GeasEffect implements CustomColoredG
 			return;
 		}
 		this.burn(entity);
-	}
-	
-	@Override
-	public void afterForswear(LivingEntity entity)
-	{
-		entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
 	}
 	
 	public abstract boolean usesDarkVision();

@@ -41,6 +41,7 @@ public final class DreadfulCurses
 		DreadfulCreativeTabs.init(bus);
 		DreadfulGeasa.init(bus);
 		DreadfulItems.init(bus);
+		DreadfulMobEffects.init(bus);
 		DreadfulPackets.init(bus);
 		DreadfulParticles.init(bus);
 		

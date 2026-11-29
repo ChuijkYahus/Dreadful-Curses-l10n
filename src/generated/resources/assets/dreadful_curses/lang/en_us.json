@@ -54,6 +54,7 @@
   "text.effect.dreadful_curses.increase_damage_by_contained_blood": "Absorbs blood and scales magic damage",
   "text.effect.dreadful_curses.only_blood_food": "Only blood satiates your hunger",
   "text.effect.dreadful_curses.protected_from_sunlight": "Protected from sunlight",
+  "text.effect.dreadful_curses.requires_geas": "Requires %s",
   "text.effect.dreadful_curses.undead": "You are undead",
   "text.effect.dreadful_curses.when_transformed": "When Transformed:"
 }

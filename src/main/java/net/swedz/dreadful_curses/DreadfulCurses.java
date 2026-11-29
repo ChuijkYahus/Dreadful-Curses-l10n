@@ -1,5 +1,7 @@
 package net.swedz.dreadful_curses;
 
+import com.sammy.malum.core.systems.geas.GeasEffectType;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -62,10 +64,12 @@ public final class DreadfulCurses
 				.builtinColorStyles()
 				.style("subtext", DreadfulStyles.SUBTEXT)
 				.style("geas_header", DreadfulStyles.GEAS_HEADER)
+				.style("geas_requirement", DreadfulStyles.GEAS_REQUIREMENT)
 				.style("keyword", DreadfulStyles.KEYWORD)
 				.style("debug_info", DreadfulStyles.DEBUG_INFO)
 				
 				.builtinParsers()
+				.parser(GeasEffectType.class, () -> (value) -> Component.translatable(value.getLangKey()))
 				.parser("percentage", float.class, () -> (value) -> Parser.FLOAT_PERCENTAGE.parse(value, 0))
 				.parser("boxed.keybind", String.class, () -> (key) -> text().boxedKeybind(key))
 				.parser("boxed.debug_info", float.class, () -> (value) -> text().boxedDebugInfo(value))

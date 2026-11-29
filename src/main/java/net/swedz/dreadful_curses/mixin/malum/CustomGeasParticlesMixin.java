@@ -23,7 +23,15 @@ public class CustomGeasParticlesMixin
 			at = @At("HEAD"),
 			cancellable = true
 	)
-	private void spawnEarlyParticles(ScreenParticleHolder target, Level level, float partialTick, ItemStack stack, float x, float y, CallbackInfo callback)
+	private void spawnEarlyParticles(
+			ScreenParticleHolder target,
+			Level level,
+			float partialTick,
+			ItemStack stack,
+			float x,
+			float y,
+			CallbackInfo callback
+	)
 	{
 		var component = GeasEffectHandler.getStoredGeasEffect(stack);
 		if(component.isPresent())
@@ -47,7 +55,15 @@ public class CustomGeasParticlesMixin
 			at = @At("HEAD"),
 			cancellable = true
 	)
-	private void spawnLateParticles(ScreenParticleHolder target, Level level, float partialTick, ItemStack stack, float x, float y, CallbackInfo callback)
+	private void spawnLateParticles(
+			ScreenParticleHolder target,
+			Level level,
+			float partialTick,
+			ItemStack stack,
+			float x,
+			float y,
+			CallbackInfo callback
+	)
 	{
 		var component = GeasEffectHandler.getStoredGeasEffect(stack);
 		if(component.isPresent())

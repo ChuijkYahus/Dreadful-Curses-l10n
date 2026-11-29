@@ -4,6 +4,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.LivingEntity;
+import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 import net.swedz.dreadful_curses.network.DreadfulCustomPacket;
 import net.swedz.tesseract.neoforge.packet.PacketContext;
@@ -32,7 +33,7 @@ public record TransformationEffectPacket(
 		
 		if(entity instanceof LivingEntity livingEntity)
 		{
-			var geas = TransformationGeas.getTransformationOf(livingEntity);
+			var geas = CursedGeasHelper.getGeasOf(livingEntity, TransformationGeas.class);
 			if(geas != null)
 			{
 				geas.onTransformEffect(livingEntity, state);

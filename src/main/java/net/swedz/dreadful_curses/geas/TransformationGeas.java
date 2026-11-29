@@ -1,12 +1,12 @@
 package net.swedz.dreadful_curses.geas;
 
-import com.sammy.malum.core.handlers.GeasEffectHandler;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.network.packet.TransformationEffectPacket;
 
-public interface TransformationGeas
+public interface TransformationGeas extends ConditionalGeas
 {
 	EntityType<?> getTransformationEntityType();
 	
@@ -33,19 +33,9 @@ public interface TransformationGeas
 	{
 	}
 	
-	static TransformationGeas getTransformationOf(LivingEntity entity)
+	@Override
+	default void afterForswear(LivingEntity entity)
 	{
-		if(entity == null)
-		{
-			return null;
-		}
-		for(var geas : GeasEffectHandler.getGeasEffects(entity))
-		{
-			if(geas instanceof TransformationGeas transformationGeas)
-			{
-				return transformationGeas;
-			}
-		}
-		return null;
+		entity.removeData(DreadfulAttachments.TRANSFORMATION);
 	}
 }

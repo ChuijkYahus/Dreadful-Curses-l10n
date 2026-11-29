@@ -13,6 +13,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.swedz.dreadful_curses.client.EyesOfTheNightHandler;
+import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 import net.swedz.dreadful_curses.geas.vampirism.VampirismGeas;
 import net.swedz.dreadful_curses.network.packet.SetTransformationStatePacket;
@@ -89,7 +90,7 @@ public final class DreadfulKeybinds
 	private static void toggleTransformation()
 	{
 		var player = Minecraft.getInstance().player;
-		var geas = TransformationGeas.getTransformationOf(player);
+		var geas = CursedGeasHelper.getGeasOf(player, TransformationGeas.class);
 		if(geas != null)
 		{
 			var state = !player.hasData(DreadfulAttachments.TRANSFORMATION);

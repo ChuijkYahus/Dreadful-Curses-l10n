@@ -4,8 +4,10 @@
     "package": "net.swedz.dreadful_curses.mixin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
+        "malum.ConditionalGeasForswearMixin",
+        "malum.ConditionalGeasRequirementTooltipMixin",
+        "malum.ConditionalGeasSwearMixin",
         "malum.CustomGeasParticlesMixin",
-        "malum.RemoveGeasListenerMixin",
         "malum.accessor.TotemicRuneCurioItemAccessor",
         "minecraft.AccelerateHungerMixin",
         "minecraft.NoFoodFromNonVampiricFoodsMixin",

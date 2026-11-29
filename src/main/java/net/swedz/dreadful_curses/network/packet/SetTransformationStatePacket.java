@@ -6,6 +6,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Unit;
 import net.swedz.dreadful_curses.DreadfulAttachments;
+import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 import net.swedz.dreadful_curses.network.DreadfulCustomPacket;
 import net.swedz.tesseract.neoforge.packet.PacketContext;
@@ -26,7 +27,7 @@ public record SetTransformationStatePacket(
 		context.assertServerbound();
 		
 		var player = context.getPlayer();
-		var geas = TransformationGeas.getTransformationOf(player);
+		var geas = CursedGeasHelper.getGeasOf(player, TransformationGeas.class);
 		if(geas != null)
 		{
 			if(state)

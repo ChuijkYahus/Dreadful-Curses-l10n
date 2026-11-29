@@ -50,6 +50,25 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 		super(DreadfulGeasa.UMBRAL_CURSE.get());
 	}
 	
+	@Override
+	public boolean canSwear(LivingEntity entity)
+	{
+		return GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.SANGUINE_CURSE);
+	}
+	
+	@Override
+	public void appendRequirementTooltip(Consumer<Component> lines)
+	{
+		lines.accept(Component.empty());
+		lines.accept(DreadfulCurses.text().effect().requiresGeas(DreadfulGeasa.SANGUINE_CURSE.get()));
+	}
+	
+	@Override
+	public void beforeSwear(LivingEntity entity)
+	{
+		GeasEffectHandler.removeGeasEffect(entity, DreadfulGeasa.SANGUINE_CURSE.get());
+	}
+	
 	private Multimap<Holder<Attribute>, AttributeModifier> createTransformationAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers, boolean hidden)
 	{
 		this.addAttributeModifier(modifiers, NeoForgeMod.CREATIVE_FLIGHT, 1, AttributeModifier.Operation.ADD_VALUE, hidden);

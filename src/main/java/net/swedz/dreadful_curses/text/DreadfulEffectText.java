@@ -1,5 +1,6 @@
 package net.swedz.dreadful_curses.text;
 
+import com.sammy.malum.core.systems.geas.GeasEffectType;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.EntityType;
 import net.swedz.dreadful_curses.DreadfulKeybinds;
@@ -58,4 +59,10 @@ public interface DreadfulEffectText
 		var id = DreadfulKeybinds.TOGGLE_TRANSFORMATION.id();
 		return this.canTransform(entityType, id.getNamespace() + "." + id.getPath());
 	}
+	
+	@LangKey(text = "Requires %s")
+	@WithStyle("geas_requirement")
+	MutableComponent requiresGeas(
+			GeasEffectType geasType
+	);
 }

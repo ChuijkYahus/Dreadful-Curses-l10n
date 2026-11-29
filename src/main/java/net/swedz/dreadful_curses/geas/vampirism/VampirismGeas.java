@@ -14,9 +14,11 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulAttributes;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
+import net.swedz.dreadful_curses.geas.ConditionalGeas;
 import net.swedz.dreadful_curses.geas.CustomColoredGeas;
 import net.swedz.dreadful_curses.geas.MalumlikeTooltips;
 import net.swedz.dreadful_curses.mixin.malum.accessor.TotemicRuneCurioItemAccessor;
@@ -24,7 +26,7 @@ import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.function.Consumer;
 
-public abstract class VampirismGeas extends GeasEffect implements CustomColoredGeas
+public abstract class VampirismGeas extends GeasEffect implements CustomColoredGeas, ConditionalGeas
 {
 	public VampirismGeas(GeasEffectType type)
 	{
@@ -36,22 +38,6 @@ public abstract class VampirismGeas extends GeasEffect implements CustomColoredG
 		return entity != null &&
 			   (GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.SANGUINE_CURSE) ||
 				GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.UMBRAL_CURSE));
-	}
-	
-	public static VampirismGeas getVampirismOf(LivingEntity entity)
-	{
-		if(entity == null)
-		{
-			return null;
-		}
-		for(var geas : GeasEffectHandler.getGeasEffects(entity))
-		{
-			if(geas instanceof VampirismGeas vampirismGeas)
-			{
-				return vampirismGeas;
-			}
-		}
-		return null;
 	}
 	
 	protected final void addAttributeModifier(Multimap<Holder<Attribute>, AttributeModifier> modifiers, Holder<Attribute> attribute, double value, AttributeModifier.Operation operation, boolean hidden)
@@ -145,6 +131,12 @@ public abstract class VampirismGeas extends GeasEffect implements CustomColoredG
 			return;
 		}
 		this.burn(entity);
+	}
+	
+	@Override
+	public void afterForswear(LivingEntity entity)
+	{
+		entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
 	}
 	
 	public abstract boolean usesDarkVision();

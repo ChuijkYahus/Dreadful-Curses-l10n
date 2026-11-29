@@ -10,6 +10,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.client.shader.DarkVisionPostProcessor;
+import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import net.swedz.dreadful_curses.geas.vampirism.VampirismGeas;
 import net.swedz.dreadful_curses.network.packet.SetEyesOfTheNightPacket;
 
@@ -76,7 +77,7 @@ public final class EyesOfTheNightHandler
 			return;
 		}
 		
-		var vampirism = VampirismGeas.getVampirismOf(player);
+		var vampirism = CursedGeasHelper.getGeasOf(player, VampirismGeas.class);
 		if(vampirism == null)
 		{
 			ENABLED = null;

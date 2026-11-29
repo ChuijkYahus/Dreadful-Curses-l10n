@@ -3,9 +3,7 @@ package net.swedz.dreadful_curses.mixin.malum;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import net.minecraft.world.entity.LivingEntity;
-import net.swedz.dreadful_curses.DreadfulAttachments;
-import net.swedz.dreadful_curses.geas.TransformationGeas;
-import net.swedz.dreadful_curses.geas.vampirism.VampirismGeas;
+import net.swedz.dreadful_curses.geas.ConditionalGeas;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -15,29 +13,24 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 		value = GeasEffectHandler.class,
 		remap = false
 )
-public class RemoveGeasListenerMixin
+public class ConditionalGeasForswearMixin
 {
 	@Inject(
 			method = "removeGeasEffect",
-			at = @At("TAIL")
+			at = @At("RETURN")
 	)
 	private static void removeGeasEffect(
 			LivingEntity entity,
-			GeasEffectType type,
+			GeasEffectType geasType,
 			CallbackInfoReturnable<Boolean> callback
 	)
 	{
 		boolean removed = callback.getReturnValue();
 		if(removed)
 		{
-			var geas = type.getDefaultInstance();
-			if(geas instanceof VampirismGeas)
+			if(geasType.getDefaultInstance() instanceof ConditionalGeas geasEffect)
 			{
-				entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
-			}
-			if(geas instanceof TransformationGeas)
-			{
-				entity.removeData(DreadfulAttachments.TRANSFORMATION);
+				geasEffect.afterForswear(entity);
 			}
 		}
 	}

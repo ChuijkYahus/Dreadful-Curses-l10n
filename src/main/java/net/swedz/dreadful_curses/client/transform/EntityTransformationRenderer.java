@@ -23,6 +23,7 @@ import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulCurses;
+import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 
 @EventBusSubscriber(modid = DreadfulCurses.ID, value = Dist.CLIENT)
@@ -63,7 +64,7 @@ public final class EntityTransformationRenderer
 			FAKE_ENTITIES.remove(player);
 			return;
 		}
-		var transformationGeas = TransformationGeas.getTransformationOf(player);
+		var transformationGeas = CursedGeasHelper.getGeasOf(player, TransformationGeas.class);
 		if(transformationGeas == null)
 		{
 			FAKE_ENTITIES.remove(player);

@@ -1,4 +1,7 @@
 {
+  "remove": [
+    "#minecraft:zombies"
+  ],
   "values": [
     "#minecraft:undead",
     "minecraft:iron_golem",

@@ -22,6 +22,7 @@ public final class EntityTypeTagDatagenProvider extends EntityTypeTagsProvider
 	{
 		this.tag(DreadfulTags.EntityTypes.BLOODLESS)
 				.addTag(EntityTypeTags.UNDEAD)
+				.remove(EntityTypeTags.ZOMBIES)
 				.add(EntityType.IRON_GOLEM)
 				.add(EntityType.SNOW_GOLEM)
 				.add(EntityType.ARMOR_STAND)

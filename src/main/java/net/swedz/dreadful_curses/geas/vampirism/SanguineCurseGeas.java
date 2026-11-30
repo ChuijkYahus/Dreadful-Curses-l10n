@@ -1,8 +1,9 @@
 package net.swedz.dreadful_curses.geas.vampirism;
 
-import com.sammy.malum.core.handlers.GeasEffectHandler;
+import com.sammy.malum.core.systems.geas.GeasEffectType;
 import net.minecraft.world.entity.LivingEntity;
 import net.swedz.dreadful_curses.DreadfulGeasa;
+import net.swedz.dreadful_curses.DreadfulTags;
 
 import java.awt.Color;
 
@@ -14,9 +15,9 @@ public final class SanguineCurseGeas extends VampirismGeas
 	}
 	
 	@Override
-	public boolean canSwear(LivingEntity entity)
+	public boolean isCompatibleWith(GeasEffectType other)
 	{
-		return !GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.UMBRAL_CURSE);
+		return !other.is(DreadfulTags.Geasa.IS_CURSE);
 	}
 	
 	@Override

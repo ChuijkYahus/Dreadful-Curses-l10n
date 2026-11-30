@@ -3,6 +3,7 @@ package net.swedz.dreadful_curses.geas.vampirism;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
+import com.sammy.malum.core.systems.geas.GeasEffectType;
 import com.sammy.malum.registry.common.MalumSoundEvents;
 import com.sammy.malum.visual_effects.SpiritLightSpecs;
 import net.minecraft.core.Holder;
@@ -26,6 +27,7 @@ import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
 import net.swedz.dreadful_curses.DreadfulParticles;
+import net.swedz.dreadful_curses.DreadfulTags;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.registry.common.particle.LodestoneParticleTypes;
@@ -47,6 +49,13 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	public UmbralCurseGeas()
 	{
 		super(DreadfulGeasa.UMBRAL_CURSE.get());
+	}
+	
+	@Override
+	public boolean isCompatibleWith(GeasEffectType other)
+	{
+		return !other.is(DreadfulTags.Geasa.IS_CURSE) ||
+			   other == DreadfulGeasa.SANGUINE_CURSE.get();
 	}
 	
 	@Override

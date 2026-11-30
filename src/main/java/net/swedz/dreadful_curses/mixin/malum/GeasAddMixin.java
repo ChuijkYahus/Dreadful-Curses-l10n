@@ -44,6 +44,14 @@ public class GeasAddMixin
 				callback.setReturnValue(false);
 				return;
 			}
+			for(var other : geasEffectTypes)
+			{
+				if(!geasEffect.isCompatibleWith(other))
+				{
+					callback.setReturnValue(false);
+					return;
+				}
+			}
 			if(!geasEffectTypes.contains(geasType))
 			{
 				geasEffect.add(entity);

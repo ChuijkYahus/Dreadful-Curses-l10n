@@ -16,6 +16,11 @@ public abstract class ExtendedGeasEffect extends GeasEffect
 		super(type);
 	}
 	
+	public boolean isCompatibleWith(GeasEffectType other)
+	{
+		return true;
+	}
+	
 	public boolean canSwear(LivingEntity entity)
 	{
 		return true;

@@ -1,0 +1,39 @@
+package net.swedz.dreadful_curses.datagen.server.provider;
+
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
+import net.minecraft.world.effect.MobEffect;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.swedz.dreadful_curses.DreadfulCurses;
+import net.swedz.dreadful_curses.DreadfulMobEffects;
+import net.swedz.dreadful_curses.DreadfulTags;
+
+public final class MobEffectTagDatagenProvider extends IntrinsicHolderTagsProvider<MobEffect>
+{
+	public MobEffectTagDatagenProvider(GatherDataEvent event)
+	{
+		super(
+				event.getGenerator().getPackOutput(),
+				Registries.MOB_EFFECT,
+				event.getLookupProvider(),
+				(effect) -> BuiltInRegistries.MOB_EFFECT.getResourceKey(effect).orElseThrow(),
+				DreadfulCurses.ID,
+				event.getExistingFileHelper()
+		);
+	}
+	
+	@Override
+	protected void addTags(HolderLookup.Provider provider)
+	{
+		this.tag(DreadfulTags.MobEffects.PERSISTS_ON_DEATH)
+				.add(DreadfulMobEffects.LINGERING_CURSE.get());
+	}
+	
+	@Override
+	public String getName()
+	{
+		return this.getClass().getSimpleName();
+	}
+}

@@ -3,11 +3,13 @@ package net.swedz.dreadful_curses;
 import com.mojang.serialization.Codec;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.Unit;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
@@ -33,7 +35,16 @@ public final class DreadfulAttachments
 					.build()
 	);
 	
-	private static <T> Supplier<AttachmentType<T>> create(String name, Supplier<AttachmentType<T>> supplier)
+	public static final Supplier<AttachmentType<List<MobEffectInstance>>> PERSISTED_MOB_EFFECTS = create(
+			"persisted_mob_effects",
+			() -> AttachmentType.<List<MobEffectInstance>>builder(() -> null)
+					.build()
+	);
+	
+	private static <T> Supplier<AttachmentType<T>> create(
+			String name,
+			Supplier<AttachmentType<T>> supplier
+	)
 	{
 		return REGISTRY.register(name, supplier);
 	}

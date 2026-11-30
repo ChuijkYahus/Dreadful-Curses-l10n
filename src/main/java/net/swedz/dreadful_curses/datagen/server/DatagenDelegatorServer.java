@@ -9,6 +9,7 @@ import net.swedz.dreadful_curses.datagen.server.provider.BloodTierTagDatagenProv
 import net.swedz.dreadful_curses.datagen.server.provider.EntityTypeTagDatagenProvider;
 import net.swedz.dreadful_curses.datagen.server.provider.GeasaTagDatagenProvider;
 import net.swedz.dreadful_curses.datagen.server.provider.ItemTagDatagenProvider;
+import net.swedz.dreadful_curses.datagen.server.provider.MobEffectTagDatagenProvider;
 import net.swedz.dreadful_curses.datagen.server.provider.RecipesDatagenProvider;
 
 import java.util.function.Function;
@@ -22,6 +23,7 @@ public final class DatagenDelegatorServer
 		
 		add(event, ItemTagDatagenProvider::new);
 		add(event, EntityTypeTagDatagenProvider::new);
+		add(event, MobEffectTagDatagenProvider::new);
 		add(event, BloodTierTagDatagenProvider::new);
 		add(event, GeasaTagDatagenProvider::new);
 		add(event, RecipesDatagenProvider::new);

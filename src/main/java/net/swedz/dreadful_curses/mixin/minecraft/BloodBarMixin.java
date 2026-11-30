@@ -69,20 +69,31 @@ public class BloodBarMixin
 	{
 		if(isVampire.get())
 		{
-			// TODO hunger
 			// TODO appleskin support? we could potentially skip having to do that if we never give saturation and just
 			//      increase amount of nutrition given
-			if(original == FOOD_EMPTY_HUNGER_SPRITE || original == FOOD_EMPTY_SPRITE)
+			if(original == FOOD_EMPTY_SPRITE)
 			{
 				return DreadfulCurses.id("hud/vampirism_food_empty");
 			}
-			else if(original == FOOD_HALF_HUNGER_SPRITE || original == FOOD_HALF_SPRITE)
+			else if(original == FOOD_EMPTY_HUNGER_SPRITE)
+			{
+				return DreadfulCurses.id("hud/vampirism_food_empty_hunger");
+			}
+			else if(original == FOOD_HALF_SPRITE)
 			{
 				return DreadfulCurses.id("hud/vampirism_food_half");
 			}
-			else if(original == FOOD_FULL_HUNGER_SPRITE || original == FOOD_FULL_SPRITE)
+			else if(original == FOOD_HALF_HUNGER_SPRITE)
+			{
+				return DreadfulCurses.id("hud/vampirism_food_half_hunger");
+			}
+			else if(original == FOOD_FULL_SPRITE)
 			{
 				return DreadfulCurses.id("hud/vampirism_food_full");
+			}
+			else if(original == FOOD_FULL_HUNGER_SPRITE)
+			{
+				return DreadfulCurses.id("hud/vampirism_food_full_hunger");
 			}
 		}
 		return original;

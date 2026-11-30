@@ -32,6 +32,8 @@ public final class EntityTypeTagDatagenProvider extends EntityTypeTagsProvider
 				.add(EntityType.ELDER_GUARDIAN)
 				.add(EntityType.BLAZE)
 				.add(EntityType.BREEZE)
+				.add(EntityType.SLIME)
+				.add(EntityType.MAGMA_CUBE)
 				.addOptional(ResourceLocation.fromNamespaceAndPath("dummmmmmy", "target_dummy"));
 		
 		this.tag(DreadfulTags.EntityTypes.MORTAL_BLOODED)

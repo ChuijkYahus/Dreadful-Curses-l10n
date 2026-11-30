@@ -42,7 +42,7 @@ public final class DreadfulAttributes
 			ResourceLocation baseId
 	)
 	{
-		var descriptionId = DreadfulCurses.id(name).toLanguageKey("attribute.name.generic");
+		var descriptionId = DreadfulCurses.id(name).toLanguageKey("attribute.name");
 		LanguageDatagenProvider.include(descriptionId, englishName);
 		return REGISTRY.register(
 				name,

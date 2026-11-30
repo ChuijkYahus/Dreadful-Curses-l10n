@@ -11,6 +11,8 @@
     "minecraft:allay",
     "minecraft:guardian",
     "minecraft:elder_guardian",
+    "minecraft:blaze",
+    "minecraft:breeze",
     {
       "id": "dummmmmmy:target_dummy",
       "required": false

@@ -51,9 +51,9 @@ public final class CursedBookPages
 						"Encyclopedia of Curses",
 						"""
 						Upon the revelation of geasa, the question has always lingered in the back of my mind: what \
-						may take place if one imbues oneself with a curse? This book appears to have my answers. These \
-						curses come with an overwhelming sense of dread that I can't quite shake off. Perhaps I should \
-						exercise caution before bestowing one upon myself...\
+						may take place if one deliberately imbues oneself with a curse? This book appears to have my \
+						answers. These curses come with an overwhelming sense of dread that I can't quite shake off. \
+						Perhaps I should exercise caution before bestowing one upon myself...\
 						"""
 				)
 				.end()
@@ -61,8 +61,10 @@ public final class CursedBookPages
 				.addPage()
 				.text(
 						"""
-						That being said, these curses do not seem to be so powerful that I cannot forswear them like \
-						any other geas. Doing so will not be without penalties however, temporary though they may be.\
+						Curses weigh heavy on one's soul. As such, an individual may only have one active at any \
+						given point in time. That being said, these curses do not seem to be so powerful that I \
+						cannot forswear them like any other geas. Doing so will not be without penalties however, \
+						temporary though they may be.\
 						"""
 				)
 				.end();

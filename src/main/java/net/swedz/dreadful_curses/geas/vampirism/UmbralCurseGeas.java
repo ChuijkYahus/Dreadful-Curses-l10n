@@ -189,9 +189,9 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 		
 		level.playSound(entity, entity.blockPosition(), MalumSoundEvents.BERSERKER_WRATH.get(), SoundSource.PLAYERS, 1, 1);
 		
-		for(int index = 0; index < 5; index++)
+		for(int index = 0; index < 10; index++)
 		{
-			level.playSound(entity, entity.blockPosition(), SoundEvents.BAT_AMBIENT, SoundSource.PLAYERS, random.nextFloat() * 0.5f, random.nextFloat());
+			level.playSound(entity, entity.blockPosition(), SoundEvents.BAT_AMBIENT, SoundSource.PLAYERS, random.nextFloat() * 0.5f, random.nextFloat() + 0.25f);
 		}
 		
 		var entityVelocity = new Vec3(

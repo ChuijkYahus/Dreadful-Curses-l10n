@@ -9,6 +9,8 @@
     "minecraft:armor_stand",
     "minecraft:vex",
     "minecraft:allay",
+    "minecraft:guardian",
+    "minecraft:elder_guardian",
     {
       "id": "dummmmmmy:target_dummy",
       "required": false

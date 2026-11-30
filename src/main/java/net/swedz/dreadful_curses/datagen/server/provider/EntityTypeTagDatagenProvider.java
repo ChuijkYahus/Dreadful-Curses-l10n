@@ -25,6 +25,8 @@ public final class EntityTypeTagDatagenProvider extends EntityTypeTagsProvider
 				.add(EntityType.IRON_GOLEM)
 				.add(EntityType.SNOW_GOLEM)
 				.add(EntityType.ARMOR_STAND)
+				.add(EntityType.VEX)
+				.add(EntityType.ALLAY)
 				.addOptional(ResourceLocation.fromNamespaceAndPath("dummmmmmy", "target_dummy"));
 		
 		this.tag(DreadfulTags.EntityTypes.MORTAL_BLOODED)

@@ -9,6 +9,7 @@ import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 import net.swedz.dreadful_curses.network.DreadfulCustomPacket;
+import net.swedz.tesseract.neoforge.cooldown.PlayerCooldowns;
 import net.swedz.tesseract.neoforge.packet.PacketContext;
 
 public record SetTransformationStatePacket(
@@ -30,6 +31,10 @@ public record SetTransformationStatePacket(
 		var geas = CursedGeasHelper.getGeasOf(player, TransformationGeas.class);
 		if(geas != null)
 		{
+			if(PlayerCooldowns.isOnCooldown(player, TransformationGeas.COOLDOWN_KEY))
+			{
+				return;
+			}
 			if(state)
 			{
 				player.setData(DreadfulAttachments.TRANSFORMATION, Unit.INSTANCE);
@@ -38,6 +43,7 @@ public record SetTransformationStatePacket(
 			{
 				player.removeData(DreadfulAttachments.TRANSFORMATION);
 			}
+			PlayerCooldowns.add(player, TransformationGeas.COOLDOWN_KEY, geas.getTransformationCooldown());
 			if(geas instanceof GeasEffect effect)
 			{
 				effect.setDirty();

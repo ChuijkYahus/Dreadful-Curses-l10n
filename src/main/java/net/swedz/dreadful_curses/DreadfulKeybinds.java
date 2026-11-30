@@ -17,6 +17,7 @@ import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 import net.swedz.dreadful_curses.geas.vampirism.VampirismGeas;
 import net.swedz.dreadful_curses.network.packet.SetTransformationStatePacket;
+import net.swedz.tesseract.neoforge.cooldown.PlayerCooldowns;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.Collections;
@@ -93,6 +94,10 @@ public final class DreadfulKeybinds
 		var geas = CursedGeasHelper.getGeasOf(player, TransformationGeas.class);
 		if(geas != null)
 		{
+			if(PlayerCooldowns.isOnCooldown(player, TransformationGeas.COOLDOWN_KEY))
+			{
+				return;
+			}
 			var state = !player.hasData(DreadfulAttachments.TRANSFORMATION);
 			if(state)
 			{
@@ -102,6 +107,7 @@ public final class DreadfulKeybinds
 			{
 				player.removeData(DreadfulAttachments.TRANSFORMATION);
 			}
+			PlayerCooldowns.add(player, TransformationGeas.COOLDOWN_KEY, geas.getTransformationCooldown());
 			if(geas instanceof GeasEffect effect)
 			{
 				effect.setDirty();

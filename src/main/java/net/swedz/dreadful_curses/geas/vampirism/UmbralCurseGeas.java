@@ -155,6 +155,12 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	}
 	
 	@Override
+	public long getTransformationCooldown()
+	{
+		return 20;
+	}
+	
+	@Override
 	public void onTransform(LivingEntity entity, boolean state)
 	{
 		TransformationGeas.super.onTransform(entity, state);

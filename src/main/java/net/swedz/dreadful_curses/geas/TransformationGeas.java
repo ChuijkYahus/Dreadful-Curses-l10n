@@ -1,13 +1,19 @@
 package net.swedz.dreadful_curses.geas;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.network.packet.TransformationEffectPacket;
 
 public interface TransformationGeas
 {
+	ResourceLocation COOLDOWN_KEY = DreadfulCurses.id("transformation_cooldown");
+	
 	EntityType<?> getTransformationEntityType();
+	
+	long getTransformationCooldown();
 	
 	default void onTransform(LivingEntity entity, boolean state)
 	{

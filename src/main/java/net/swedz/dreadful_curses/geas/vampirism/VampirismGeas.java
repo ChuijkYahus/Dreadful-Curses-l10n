@@ -6,24 +6,18 @@ import com.sammy.malum.core.systems.geas.GeasEffectType;
 import com.sammy.malum.registry.common.item.MalumItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulAttributes;
-import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
 import net.swedz.dreadful_curses.geas.CustomColoredGeas;
 import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
 import net.swedz.dreadful_curses.mixin.malum.accessor.TotemicRuneCurioItemAccessor;
 import top.theillusivec4.curios.api.CuriosApi;
-
-import javax.annotation.OverridingMethodsMustInvokeSuper;
-import java.util.function.Consumer;
 
 public abstract class VampirismGeas extends ExtendedGeasEffect implements CustomColoredGeas
 {
@@ -39,12 +33,9 @@ public abstract class VampirismGeas extends ExtendedGeasEffect implements Custom
 		super(type);
 	}
 	
-	@OverridingMethodsMustInvokeSuper
 	@Override
-	public void remove(LivingEntity entity)
+	public void afterRemove(LivingEntity entity)
 	{
-		super.remove(entity);
-		
 		entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
 	}
 	
@@ -73,43 +64,6 @@ public abstract class VampirismGeas extends ExtendedGeasEffect implements Custom
 		this.addAttributeModifier(modifiers, DreadfulAttributes.LIFE_STEAL, this.getLifeStealScale(), AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(modifiers, DreadfulAttributes.LIFE_FEED, this.getLifeFeedScale(), AttributeModifier.Operation.ADD_VALUE);
 		return modifiers;
-	}
-	
-	private void addAttributeTooltipComponents(
-			LivingEntity entity,
-			Consumer<Component> tooltipAcceptor,
-			TooltipFlag tooltipFlag
-	)
-	{
-		for(var entry : this.createAttributeModifiers(entity).entries())
-		{
-			if(!entry.getValue().id().getPath().endsWith("_hidden"))
-			{
-				this.addTooltipComponent(entry, tooltipAcceptor, tooltipFlag);
-			}
-		}
-	}
-	
-	protected void addExtraTooltipComponents(
-			LivingEntity entity,
-			Consumer<Component> lines,
-			TooltipFlag flag
-	)
-	{
-	}
-	
-	@Override
-	public void addTooltipComponents(
-			LivingEntity entity,
-			Consumer<Component> lines,
-			TooltipFlag flag
-	)
-	{
-		lines.accept(DreadfulCurses.text().effect().positive().darkVision());
-		this.addExtraTooltipComponents(entity, lines, flag);
-		this.addAttributeTooltipComponents(entity, lines, flag);
-		lines.accept(DreadfulCurses.text().effect().negative().burnInSunlight());
-		lines.accept(DreadfulCurses.text().effect().negative().onlyBloodFood());
 	}
 	
 	@SuppressWarnings("deprecation")

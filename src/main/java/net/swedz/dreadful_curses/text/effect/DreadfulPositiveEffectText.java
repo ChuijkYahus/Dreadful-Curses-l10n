@@ -23,6 +23,28 @@ public interface DreadfulPositiveEffectText
 	
 	interface Inner
 	{
+		@LangKey(text = "Your eyes see colorlessly in the dark %s")
+		MutableComponent darkVision(
+				@Parsed("boxed.keybind") String keybind
+		);
+		
+		default MutableComponent darkVision()
+		{
+			var id = DreadfulKeybinds.TOGGLE_EYES_OF_THE_NIGHT.id();
+			return this.darkVision(id.getNamespace() + "." + id.getPath());
+		}
+		
+		@LangKey(text = "Your eyes see clearly in the dark %s")
+		MutableComponent darkVisionImproved(
+				@Parsed("boxed.keybind") String keybind
+		);
+		
+		default MutableComponent darkVisionImproved()
+		{
+			var id = DreadfulKeybinds.TOGGLE_EYES_OF_THE_NIGHT.id();
+			return this.darkVisionImproved(id.getNamespace() + "." + id.getPath());
+		}
+		
 		@LangKey(text = "You can transform into a %s %s")
 		MutableComponent canTransform(
 				EntityType<?> entityType,
@@ -35,29 +57,23 @@ public interface DreadfulPositiveEffectText
 			return this.canTransform(entityType, id.getNamespace() + "." + id.getPath());
 		}
 		
-		@LangKey(text = "Your eyes see clearly in the dark %s")
-		MutableComponent darkVision(
-				@Parsed("boxed.keybind") String keybind
-		);
-		
-		default MutableComponent darkVision()
-		{
-			var id = DreadfulKeybinds.TOGGLE_EYES_OF_THE_NIGHT.id();
-			return this.darkVision(id.getNamespace() + "." + id.getPath());
-		}
-		
 		@LangKey(text = "Protected from sunlight")
 		MutableComponent protectedFromSunlight();
-	}
-	
-	default MutableComponent canTransform(EntityType<?> entityType)
-	{
-		return this.line(this.inner().canTransform(entityType));
 	}
 	
 	default MutableComponent darkVision()
 	{
 		return this.line(this.inner().darkVision());
+	}
+	
+	default MutableComponent darkVisionImproved()
+	{
+		return this.line(this.inner().darkVisionImproved());
+	}
+	
+	default MutableComponent canTransform(EntityType<?> entityType)
+	{
+		return this.line(this.inner().canTransform(entityType));
 	}
 	
 	default MutableComponent protectedFromSunlight()

@@ -1,17 +1,39 @@
 package net.swedz.dreadful_curses.geas.vampirism;
 
 import com.sammy.malum.core.systems.geas.GeasEffectType;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.item.TooltipFlag;
+import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
 import net.swedz.dreadful_curses.DreadfulTags;
 
 import java.awt.Color;
+import java.util.function.Consumer;
 
 public final class SanguineCurseGeas extends VampirismGeas
 {
 	public SanguineCurseGeas()
 	{
 		super(DreadfulGeasa.SANGUINE_CURSE.get());
+	}
+	
+	@Override
+	public void addTooltipComponents(
+			LivingEntity entity,
+			Consumer<Component> lines,
+			TooltipFlag flag
+	)
+	{
+		this.addAttributeTooltipComponents(lines, flag, Attribute.Sentiment.NEUTRAL);
+		
+		lines.accept(DreadfulCurses.text().effect().positive().darkVision());
+		this.addAttributeTooltipComponents(lines, flag, Attribute.Sentiment.POSITIVE);
+		
+		lines.accept(DreadfulCurses.text().effect().negative().burnInSunlight());
+		lines.accept(DreadfulCurses.text().effect().negative().onlyBloodFood());
+		this.addAttributeTooltipComponents(lines, flag, Attribute.Sentiment.NEGATIVE);
 	}
 	
 	@Override

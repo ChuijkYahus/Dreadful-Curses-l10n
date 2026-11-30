@@ -39,7 +39,7 @@ public class GeasTooltipMixin
 	{
 		if(component.geasEffectType().getDefaultInstance() instanceof ExtendedGeasEffect geas)
 		{
-			geas.appendRequirementTooltip(tooltipConsumer);
+			geas.addEarlyTooltipComponent(tooltipConsumer);
 		}
 	}
 	
@@ -64,6 +64,10 @@ public class GeasTooltipMixin
 			tooltipConsumer.accept(Component.empty());
 			tooltipConsumer.accept(DreadfulCurses.text().effect().when().forsworn());
 			tooltipConsumer.accept(DreadfulCurses.text().effect().negative().lingersOnYourSoul());
+		}
+		if(component.geasEffectType().getDefaultInstance() instanceof ExtendedGeasEffect geas)
+		{
+			geas.addLateTooltipComponent(tooltipConsumer);
 		}
 	}
 }

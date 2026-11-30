@@ -54,7 +54,7 @@ public class GeasAddMixin
 			}
 			if(!geasEffectTypes.contains(geasType))
 			{
-				geasEffect.add(entity);
+				geasEffect.beforeAdd(entity);
 			}
 		}
 	}

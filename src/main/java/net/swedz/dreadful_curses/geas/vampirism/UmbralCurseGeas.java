@@ -52,6 +52,41 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	}
 	
 	@Override
+	public void addEarlyTooltipComponent(Consumer<Component> lines)
+	{
+		lines.accept(Component.empty());
+		lines.accept(DreadfulCurses.text().supersedesGeas(DreadfulGeasa.SANGUINE_CURSE.get()));
+	}
+	
+	@Override
+	public void addTooltipComponents(
+			LivingEntity entity,
+			Consumer<Component> lines,
+			TooltipFlag flag
+	)
+	{
+		this.addAttributeTooltipComponents(lines, flag, Attribute.Sentiment.NEUTRAL);
+		
+		lines.accept(DreadfulCurses.text().effect().positive().darkVisionImproved());
+		lines.accept(DreadfulCurses.text().effect().positive().canTransform(this.getTransformationEntityType()));
+		this.addAttributeTooltipComponents(lines, flag, Attribute.Sentiment.POSITIVE);
+		
+		lines.accept(DreadfulCurses.text().effect().negative().burnInSunlight());
+		lines.accept(DreadfulCurses.text().effect().negative().onlyBloodFood());
+		lines.accept(DreadfulCurses.text().effect().negative().undead());
+		lines.accept(DreadfulCurses.text().effect().negative().hungerForBloodGrows());
+		this.addAttributeTooltipComponents(lines, flag, Attribute.Sentiment.NEGATIVE);
+		
+		lines.accept(Component.empty());
+		lines.accept(DreadfulCurses.text().effect().when().transformed());
+		lines.accept(DreadfulCurses.text().effect().positive().protectedFromSunlight());
+		for(var entry : this.createTransformationAttributeModifiers(entity, LinkedHashMultimap.create()).entries())
+		{
+			this.addTooltipComponent(entry, lines, flag);
+		}
+	}
+	
+	@Override
 	public boolean isCompatibleWith(GeasEffectType other)
 	{
 		return !other.is(DreadfulTags.Geasa.IS_CURSE) ||
@@ -65,23 +100,16 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	}
 	
 	@Override
-	public void appendRequirementTooltip(Consumer<Component> lines)
-	{
-		lines.accept(Component.empty());
-		lines.accept(DreadfulCurses.text().supersedesGeas(DreadfulGeasa.SANGUINE_CURSE.get()));
-	}
-	
-	@Override
-	public void add(LivingEntity entity)
+	public void beforeAdd(LivingEntity entity)
 	{
 		GeasEffectHandler.removeGeasEffect(entity, DreadfulGeasa.SANGUINE_CURSE.get());
 	}
 	
-	private Multimap<Holder<Attribute>, AttributeModifier> createTransformationAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers, boolean hidden)
+	private Multimap<Holder<Attribute>, AttributeModifier> createTransformationAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers)
 	{
-		this.addAttributeModifier(modifiers, NeoForgeMod.CREATIVE_FLIGHT, 1, AttributeModifier.Operation.ADD_VALUE, hidden);
-		this.addAttributeModifier(modifiers, Attributes.SCALE, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, hidden);
-		this.addAttributeModifier(modifiers, Attributes.MAX_HEALTH, -0.7, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, hidden);
+		this.addAttributeModifier(modifiers, NeoForgeMod.CREATIVE_FLIGHT, 1, AttributeModifier.Operation.ADD_VALUE);
+		this.addAttributeModifier(modifiers, Attributes.SCALE, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+		this.addAttributeModifier(modifiers, Attributes.MAX_HEALTH, -0.7, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		return modifiers;
 	}
 	
@@ -91,31 +119,9 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 		super.createAttributeModifiers(entity, modifiers);
 		if(entity != null && entity.hasData(DreadfulAttachments.TRANSFORMATION))
 		{
-			this.createTransformationAttributeModifiers(entity, modifiers, true);
+			this.createTransformationAttributeModifiers(entity, modifiers);
 		}
 		return modifiers;
-	}
-	
-	@Override
-	protected void addExtraTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
-	{
-		lines.accept(DreadfulCurses.text().effect().positive().canTransform(this.getTransformationEntityType()));
-	}
-	
-	@Override
-	public void addTooltipComponents(LivingEntity entity, Consumer<Component> lines, TooltipFlag flag)
-	{
-		super.addTooltipComponents(entity, lines, flag);
-		lines.accept(DreadfulCurses.text().effect().negative().undead());
-		lines.accept(DreadfulCurses.text().effect().negative().hungerForBloodGrows());
-		
-		lines.accept(Component.empty());
-		lines.accept(DreadfulCurses.text().effect().when().transformed());
-		lines.accept(DreadfulCurses.text().effect().positive().protectedFromSunlight());
-		for(var entry : this.createTransformationAttributeModifiers(entity, LinkedHashMultimap.create(), false).entries())
-		{
-			this.addTooltipComponent(entry, lines, flag);
-		}
 	}
 	
 	@Override

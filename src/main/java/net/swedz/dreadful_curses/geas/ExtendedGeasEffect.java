@@ -4,9 +4,9 @@ import com.sammy.malum.core.systems.geas.GeasEffect;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
-import net.swedz.dreadful_curses.DreadfulAttachments;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.item.TooltipFlag;
 
-import javax.annotation.OverridingMethodsMustInvokeSuper;
 import java.util.function.Consumer;
 
 public abstract class ExtendedGeasEffect extends GeasEffect
@@ -26,21 +26,37 @@ public abstract class ExtendedGeasEffect extends GeasEffect
 		return true;
 	}
 	
-	public void appendRequirementTooltip(Consumer<Component> lines)
+	protected final void addAttributeTooltipComponents(
+			Consumer<Component> lines,
+			TooltipFlag flag,
+			Attribute.Sentiment sentiment
+	)
 	{
-	}
-	
-	public void add(LivingEntity entity)
-	{
-	}
-	
-	@OverridingMethodsMustInvokeSuper
-	public void remove(LivingEntity entity)
-	{
-		if(this instanceof TransformationGeas geas)
+		for(var entry : this.createAttributeModifiers(null).entries())
 		{
-			entity.removeData(DreadfulAttachments.TRANSFORMATION);
+			var attribute = entry.getKey().value();
+			if(attribute.sentiment != sentiment)
+			{
+				continue;
+			}
+			this.addTooltipComponent(entry, lines, flag);
 		}
+	}
+	
+	public void addEarlyTooltipComponent(Consumer<Component> lines)
+	{
+	}
+	
+	public void addLateTooltipComponent(Consumer<Component> lines)
+	{
+	}
+	
+	public void beforeAdd(LivingEntity entity)
+	{
+	}
+	
+	public void afterRemove(LivingEntity entity)
+	{
 	}
 	
 	public void afterForswear(LivingEntity entity)

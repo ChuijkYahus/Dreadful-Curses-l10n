@@ -13,5 +13,6 @@ public final class DreadfulStyles
 	public static Style KEYWORD    = Style.EMPTY.applyFormats(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
 	public static Style DEBUG_INFO = Style.EMPTY.applyFormats(ChatFormatting.GRAY);
 	
-	public static Style BOOK_ENTRY_TITLE = Style.EMPTY.applyFormats(ChatFormatting.RED);
+	public static Style BOOK_ENTRY_TITLE_EVIL = Style.EMPTY.applyFormats(ChatFormatting.RED);
+	public static Style BOOK_ENTRY_TITLE_GOOD = Style.EMPTY.applyFormats(ChatFormatting.AQUA);
 }

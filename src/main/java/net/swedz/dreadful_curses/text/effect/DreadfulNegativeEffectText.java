@@ -20,6 +20,9 @@ public interface DreadfulNegativeEffectText
 	
 	interface Inner
 	{
+		@LangKey(text = "Hurting innocents brings you guilt")
+		MutableComponent hurtingInnocentsBringsYouGuilt();
+		
 		@LangKey(text = "Natural sunlight burns your skin")
 		MutableComponent burnInSunlight();
 		
@@ -34,6 +37,11 @@ public interface DreadfulNegativeEffectText
 		
 		@LangKey(text = "Lingers on your soul")
 		MutableComponent lingersOnYourSoul();
+	}
+	
+	default MutableComponent hurtingInnocentsBringsYouGuilt()
+	{
+		return this.line(this.inner().hurtingInnocentsBringsYouGuilt());
 	}
 	
 	default MutableComponent burnInSunlight()

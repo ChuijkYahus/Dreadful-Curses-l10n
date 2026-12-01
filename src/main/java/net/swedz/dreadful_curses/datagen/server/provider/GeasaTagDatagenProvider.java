@@ -29,5 +29,9 @@ public final class GeasaTagDatagenProvider extends IntrinsicHolderTagsProvider<G
 		this.tag(DreadfulTags.Geasa.IS_CURSE)
 				.add(DreadfulGeasa.SANGUINE_CURSE.get())
 				.add(DreadfulGeasa.UMBRAL_CURSE.get());
+		
+		this.tag(DreadfulTags.Geasa.INCOMPATIBLE_WITH_CURSES)
+				.addTag(DreadfulTags.Geasa.IS_CURSE)
+				.add(DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER.get());
 	}
 }

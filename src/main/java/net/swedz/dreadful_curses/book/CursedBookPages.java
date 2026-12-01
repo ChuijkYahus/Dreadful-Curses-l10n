@@ -43,7 +43,7 @@ public final class CursedBookPages
 						0,
 						true
 				)
-				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_EVIL)
 				.design(GRAND, WITHERED, DARK)
 				
 				.addPage()
@@ -70,6 +70,39 @@ public final class CursedBookPages
 				.end();
 	}
 	
+	public static final Supplier<CodexEntryBuilder> OATH_OF_THE_MONSTER_HUNTER = include(CursedBookPages::oathOfTheMonsterHunter);
+	
+	private static CodexEntryBuilder oathOfTheMonsterHunter()
+	{
+		return new CodexEntryBuilder
+				(
+						DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER,
+						"Oath of the Monster Hunter",
+						"Expunge evil from the world",
+						0,
+						-2,
+						false
+				)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_GOOD)
+				.design(GILDED, RUNEWOOD, PAPER)
+				
+				.addPage()
+				.geas(
+						DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER,
+						"""
+						Destroy all evil.
+						- Killing monsters brings you joy
+						- Monsters struggle to track you\
+						""",
+						"""
+						Practice what you preach.
+						- Hurting innocents brings you guilt
+						- Decreased scythe proficiency\
+						"""
+				)
+				.end();
+	}
+	
 	public static final Supplier<CodexEntryBuilder> BLOODLUST = include(CursedBookPages::bloodlust);
 	
 	private static CodexEntryBuilder bloodlust()
@@ -84,7 +117,7 @@ public final class CursedBookPages
 						2,
 						false
 				)
-				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_EVIL)
 				.design(SMALL, WITHERED, DARK)
 				
 				.addPage()
@@ -175,7 +208,7 @@ public final class CursedBookPages
 						2,
 						false
 				)
-				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_EVIL)
 				.design(DEFAULT, WITHERED, DARK)
 				
 				.addPage()
@@ -209,7 +242,7 @@ public final class CursedBookPages
 						3,
 						false
 				)
-				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_EVIL)
 				.design(GILDED, WITHERED, DARK)
 				
 				.addPage()

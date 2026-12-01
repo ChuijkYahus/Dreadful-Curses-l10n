@@ -74,7 +74,7 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	@Override
 	public boolean isCompatibleWith(GeasEffectType other)
 	{
-		return !other.is(DreadfulTags.Geasa.IS_CURSE) ||
+		return !other.is(DreadfulTags.Geasa.INCOMPATIBLE_WITH_CURSES) ||
 			   other == DreadfulGeasa.SANGUINE_CURSE.get();
 	}
 	

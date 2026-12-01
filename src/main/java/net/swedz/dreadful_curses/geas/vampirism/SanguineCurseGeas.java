@@ -39,7 +39,7 @@ public final class SanguineCurseGeas extends VampirismGeas
 	@Override
 	public boolean isCompatibleWith(GeasEffectType other)
 	{
-		return !other.is(DreadfulTags.Geasa.IS_CURSE);
+		return !other.is(DreadfulTags.Geasa.INCOMPATIBLE_WITH_CURSES);
 	}
 	
 	@Override

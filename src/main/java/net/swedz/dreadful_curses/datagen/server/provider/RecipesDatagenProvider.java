@@ -49,6 +49,19 @@ public final class RecipesDatagenProvider extends RecipeProvider
 		
 		new SoulBindingRecipeBuilder
 				(
+						MalumItems.SOUL_STAINED_STEEL_PLATING.get(),
+						8,
+						DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER
+				)
+				.addSpirit(MalumSpiritTypes.SACRED_SPIRIT, 32)
+				.addSpirit(MalumSpiritTypes.EARTHEN_SPIRIT, 32)
+				.addSpirit(MalumSpiritTypes.INFERNAL_SPIRIT, 32)
+				.addExtraItem(MalumItems.HALLOWED_GOLD_INGOT.get(), 16)
+				.addExtraItem(MalumItems.CTHONIC_GOLD.get(), 8)
+				.save(output);
+		
+		new SoulBindingRecipeBuilder
+				(
 						MalumItems.IMITATION_FLESH.get(),
 						16,
 						DreadfulGeasa.SANGUINE_CURSE

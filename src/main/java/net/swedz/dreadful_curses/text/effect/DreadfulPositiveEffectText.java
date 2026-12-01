@@ -3,9 +3,10 @@ package net.swedz.dreadful_curses.text.effect;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.EntityType;
+import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulKeybinds;
 import net.swedz.tesseract.neoforge.lang.annotation.LangKey;
-import net.swedz.tesseract.neoforge.lang.annotation.Parsed;
+import net.swedz.tesseract.neoforge.lang.annotation.PlaceholderKey;
 import net.swedz.tesseract.neoforge.lang.annotation.TextSubSection;
 import net.swedz.tesseract.neoforge.lang.annotation.WithStyle;
 
@@ -23,42 +24,47 @@ public interface DreadfulPositiveEffectText
 	
 	interface Inner
 	{
-		@LangKey(text = "Your eyes see colorlessly in the dark %s")
-		MutableComponent darkVision(
-				@Parsed("boxed.keybind") String keybind
-		);
+		@LangKey(text = "Slaying monsters brings you joy")
+		MutableComponent slayingMonstersBringsJoy();
 		
-		default MutableComponent darkVision()
+		@LangKey(text = "Monsters struggle to track you")
+		MutableComponent monstersStruggleToTrackYou();
+		
+		@PlaceholderKey("dark_vision_keybind")
+		default MutableComponent darkVisionKeybind()
 		{
 			var id = DreadfulKeybinds.TOGGLE_EYES_OF_THE_NIGHT.id();
-			return this.darkVision(id.getNamespace() + "." + id.getPath());
+			return DreadfulCurses.text().boxedKeybind(id.toLanguageKey());
 		}
 		
-		@LangKey(text = "Your eyes see clearly in the dark %s")
-		MutableComponent darkVisionImproved(
-				@Parsed("boxed.keybind") String keybind
-		);
+		@LangKey(text = "Your eyes see colorlessly in the dark <dark_vision_keybind>")
+		MutableComponent darkVision();
 		
-		default MutableComponent darkVisionImproved()
-		{
-			var id = DreadfulKeybinds.TOGGLE_EYES_OF_THE_NIGHT.id();
-			return this.darkVisionImproved(id.getNamespace() + "." + id.getPath());
-		}
+		@LangKey(text = "Your eyes see clearly in the dark <dark_vision_keybind>")
+		MutableComponent darkVisionImproved();
 		
-		@LangKey(text = "You can transform into a %s %s")
-		MutableComponent canTransform(
-				EntityType<?> entityType,
-				@Parsed("boxed.keybind") String keybind
-		);
-		
-		default MutableComponent canTransform(EntityType<?> entityType)
+		@PlaceholderKey("transformation_keybind")
+		default MutableComponent transformationKeybind()
 		{
 			var id = DreadfulKeybinds.TOGGLE_TRANSFORMATION.id();
-			return this.canTransform(entityType, id.getNamespace() + "." + id.getPath());
+			return DreadfulCurses.text().boxedKeybind(id.toLanguageKey());
 		}
+		
+		@LangKey(text = "You can transform into a %s <transformation_keybind>")
+		MutableComponent canTransform(EntityType<?> entityType);
 		
 		@LangKey(text = "Protected from sunlight")
 		MutableComponent protectedFromSunlight();
+	}
+	
+	default MutableComponent slayingMonstersBringsJoy()
+	{
+		return this.line(this.inner().slayingMonstersBringsJoy());
+	}
+	
+	default MutableComponent monstersStruggleToTrackYou()
+	{
+		return this.line(this.inner().monstersStruggleToTrackYou());
 	}
 	
 	default MutableComponent darkVision()

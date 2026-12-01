@@ -45,7 +45,8 @@ public final class DreadfulTags
 	
 	public interface Geasa
 	{
-		TagKey<GeasEffectType> IS_CURSE = create("is_curse");
+		TagKey<GeasEffectType> IS_CURSE                 = create("is_curse");
+		TagKey<GeasEffectType> INCOMPATIBLE_WITH_CURSES = create("incompatible_with_curses");
 		
 		private static TagKey<GeasEffectType> create(String path)
 		{

@@ -1,0 +1,32 @@
+{
+  "type": "malum:soul_binding",
+  "extraInputs": [
+    {
+      "count": 16,
+      "item": "malum:hallowed_gold_ingot"
+    },
+    {
+      "count": 8,
+      "item": "malum:cthonic_gold"
+    }
+  ],
+  "input": {
+    "count": 8,
+    "item": "malum:soul_stained_steel_plating"
+  },
+  "result": "dreadful_curses:oath_of_the_monster_hunter",
+  "spirits": [
+    {
+      "type": "malum:sacred",
+      "count": 32
+    },
+    {
+      "type": "malum:earthen",
+      "count": 32
+    },
+    {
+      "type": "malum:infernal",
+      "count": 32
+    }
+  ]
+}

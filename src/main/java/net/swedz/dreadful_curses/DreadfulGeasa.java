@@ -9,6 +9,7 @@ import com.sammy.malum.core.systems.spirit.type.SpiritArcanaType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.swedz.dreadful_curses.datagen.client.provider.LanguageDatagenProvider;
+import net.swedz.dreadful_curses.geas.monsterhunter.MonsterHunterOathGeas;
 import net.swedz.dreadful_curses.geas.vampirism.SanguineCurseGeas;
 import net.swedz.dreadful_curses.geas.vampirism.UmbralCurseGeas;
 
@@ -21,6 +22,14 @@ import static com.sammy.malum.registry.common.magic.MalumSpiritTypes.*;
 public final class DreadfulGeasa
 {
 	private static final DeferredGeasTypes REGISTRY = DeferredGeasTypes.create(DreadfulCurses.ID);
+	
+	public static final GeasHolder<GeasEffectType> OATH_OF_THE_MONSTER_HUNTER = register(
+			"oath_of_the_monster_hunter",
+			"Oath of the Monster Hunter",
+			"Expunge evil from the world",
+			MonsterHunterOathGeas::new,
+			List.of(AERIAL_SPIRIT, ARCANE_SPIRIT)
+	);
 	
 	public static final GeasHolder<GeasEffectType> SANGUINE_CURSE = register(
 			"sanguine_curse",

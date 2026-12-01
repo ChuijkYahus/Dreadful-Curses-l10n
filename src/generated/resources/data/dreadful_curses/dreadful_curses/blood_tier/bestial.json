@@ -2,8 +2,8 @@
   "color": 4718592,
   "damage_additional": 2.0,
   "food": {
-    "nutrition": 4,
-    "saturation": 2.4
+    "nutrition": 3,
+    "saturation": 1.8
   },
   "predicate": {},
   "rarity": "common"

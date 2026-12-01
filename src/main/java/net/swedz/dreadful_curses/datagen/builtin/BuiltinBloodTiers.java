@@ -35,7 +35,7 @@ public final class BuiltinBloodTiers
 							Optional.empty()
 					),
 					2,
-					new BloodTier.Food(4, 2.4f, List.of()),
+					new BloodTier.Food(3, 1.8f, List.of()),
 					Optional.empty()
 			)
 	);

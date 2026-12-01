@@ -157,7 +157,7 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 	}
 	
 	@SubscribeEvent(priority = EventPriority.LOWEST)
-	private static void onPostDamageEntity(LivingDamageEvent.Pre event)
+	private static void onPreDamageEntity(LivingDamageEvent.Pre event)
 	{
 		var target = event.getEntity();
 		if(isSuitableForBlood(event.getSource()))

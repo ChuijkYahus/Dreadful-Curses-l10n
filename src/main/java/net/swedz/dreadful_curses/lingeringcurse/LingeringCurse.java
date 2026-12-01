@@ -97,6 +97,10 @@ public final class LingeringCurse
 						player.setData(DreadfulAttachments.LINGERING_CURSE, curseLevel);
 					}
 				}
+				else
+				{
+					player.removeData(DreadfulAttachments.LINGERING_CURSE);
+				}
 			}
 			
 			if(player.hasData(DreadfulAttachments.CURRENT_HALLUCINATION))

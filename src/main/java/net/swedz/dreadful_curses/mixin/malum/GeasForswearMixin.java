@@ -8,8 +8,8 @@ import com.sammy.malum.common.recipe.SoulBindingRecipe;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.swedz.dreadful_curses.DreadfulTags;
-import net.swedz.dreadful_curses.effect.LingeringCurseEffect;
 import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
+import net.swedz.dreadful_curses.lingeringcurse.LingeringCurse;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -55,7 +55,7 @@ public class GeasForswearMixin
 			
 			if(geas.type.is(DreadfulTags.Geasa.IS_CURSE))
 			{
-				LingeringCurseEffect.curse(target);
+				LingeringCurse.curse(target, 30);
 			}
 		}
 	}

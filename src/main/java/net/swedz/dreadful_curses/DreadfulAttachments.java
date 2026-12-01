@@ -1,6 +1,7 @@
 package net.swedz.dreadful_curses;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.Unit;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -8,9 +9,11 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.swedz.dreadful_curses.lingeringcurse.hallucination.Hallucination;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.function.Supplier;
 
 public final class DreadfulAttachments
@@ -35,9 +38,30 @@ public final class DreadfulAttachments
 					.build()
 	);
 	
-	public static final Supplier<AttachmentType<List<MobEffectInstance>>> PERSISTED_MOB_EFFECTS = create(
+	public static final Supplier<AttachmentType<List<MobEffectInstance>>> PERSISTED_MOB_EFFECTS = createNoSync(
 			"persisted_mob_effects",
-			() -> AttachmentType.<List<MobEffectInstance>>builder(() -> null)
+			() -> null
+	);
+	
+	public static final Supplier<AttachmentType<Integer>> LINGERING_CURSE = create(
+			"lingering_curse",
+			() -> AttachmentType.builder(() -> 0)
+					.serialize(Codec.INT)
+					.sync(ByteBufCodecs.VAR_INT)
+					.copyOnDeath()
+					.build()
+	);
+	
+	public static final Supplier<AttachmentType<Hallucination>> CURRENT_HALLUCINATION = createNoSync(
+			"current_hallucination",
+			() -> null
+	);
+	
+	public static final Supplier<AttachmentType<UUID>> HALLUCINATED_BY = create(
+			"hallucinated_by",
+			() -> AttachmentType.<UUID>builder(() -> null)
+					.serialize(UUIDUtil.CODEC)
+					.sync(UUIDUtil.STREAM_CODEC)
 					.build()
 	);
 	
@@ -47,6 +71,17 @@ public final class DreadfulAttachments
 	)
 	{
 		return REGISTRY.register(name, supplier);
+	}
+	
+	private static <T> Supplier<AttachmentType<T>> createNoSync(
+			String name,
+			Supplier<T> defaultSupplier
+	)
+	{
+		return create(
+				name,
+				() -> AttachmentType.builder(defaultSupplier).build()
+		);
 	}
 	
 	public static void init(IEventBus bus)

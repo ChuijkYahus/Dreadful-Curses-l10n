@@ -35,7 +35,20 @@ public abstract class ExtendedGeasEffect extends GeasEffect
 		for(var entry : this.createAttributeModifiers(null).entries())
 		{
 			var attribute = entry.getKey().value();
-			if(attribute.sentiment != sentiment)
+			var trueSentiment = attribute.sentiment;
+			boolean isPositive = entry.getValue().amount() > 0;
+			if(!isPositive)
+			{
+				if(attribute.sentiment == Attribute.Sentiment.POSITIVE)
+				{
+					trueSentiment = Attribute.Sentiment.NEGATIVE;
+				}
+				else if(attribute.sentiment == Attribute.Sentiment.NEGATIVE)
+				{
+					trueSentiment = Attribute.Sentiment.POSITIVE;
+				}
+			}
+			if(trueSentiment != sentiment)
 			{
 				continue;
 			}

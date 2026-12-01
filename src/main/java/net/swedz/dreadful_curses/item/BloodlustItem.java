@@ -33,6 +33,7 @@ import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.SimpleTier;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulAttributes;
@@ -166,9 +167,29 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 			var bloodTier = getBloodTierOf(attacker, target);
 			if(bloodTier != null)
 			{
-				float amount = Math.min(event.getNewDamage(), target.getHealth());
 				float total = target.getData(DreadfulAttachments.BLOOD_ACCUMULATED);
+				float amount = Math.min(event.getNewDamage(), target.getHealth());
 				target.setData(DreadfulAttachments.BLOOD_ACCUMULATED, total + amount);
+			}
+		}
+	}
+	
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	private static void onHealEntity(LivingHealEvent event)
+	{
+		var target = event.getEntity();
+		if(target.hasData(DreadfulAttachments.BLOOD_ACCUMULATED))
+		{
+			float total = target.getData(DreadfulAttachments.BLOOD_ACCUMULATED);
+			float amount = event.getAmount();
+			float newTotal = total - amount;
+			if(newTotal <= 0)
+			{
+				target.removeData(DreadfulAttachments.BLOOD_ACCUMULATED);
+			}
+			else
+			{
+				target.setData(DreadfulAttachments.BLOOD_ACCUMULATED, newTotal);
 			}
 		}
 	}

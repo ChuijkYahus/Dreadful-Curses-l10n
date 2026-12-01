@@ -50,7 +50,7 @@ public final class RecipesDatagenProvider extends RecipeProvider
 		new SoulBindingRecipeBuilder
 				(
 						MalumItems.SOUL_STAINED_STEEL_PLATING.get(),
-						8,
+						4,
 						DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER
 				)
 				.addSpirit(MalumSpiritTypes.SACRED_SPIRIT, 32)

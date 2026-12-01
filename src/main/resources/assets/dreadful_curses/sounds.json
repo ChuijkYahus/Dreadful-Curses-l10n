@@ -45,5 +45,10 @@
             }
         ],
         "subtitle": "subtitles.dreadful_curses.lingering_curse.levitation"
+    },
+    "john_chungus": {
+        "sounds": [
+            "dreadful_curses:john_chungus"
+        ]
     }
 }

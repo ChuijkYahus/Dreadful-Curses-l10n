@@ -4,14 +4,12 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.Unit;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.swedz.dreadful_curses.lingeringcurse.hallucination.Hallucination;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -19,6 +17,11 @@ import java.util.function.Supplier;
 public final class DreadfulAttachments
 {
 	private static final DeferredRegister<AttachmentType<?>> REGISTRY = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, DreadfulCurses.ID);
+	
+	public static final Supplier<AttachmentType<Float>> BLOOD_ACCUMULATED = createNoSync(
+			"blood_accumulated",
+			() -> 0f
+	);
 	
 	public static final Supplier<AttachmentType<Boolean>> EYES_OF_THE_NIGHT = create(
 			"eyes_of_the_night",
@@ -36,11 +39,6 @@ public final class DreadfulAttachments
 					.sync(ByteBufCodecs.BOOL.map((value) -> value ? Unit.INSTANCE : null, Objects::nonNull))
 					.copyOnDeath()
 					.build()
-	);
-	
-	public static final Supplier<AttachmentType<List<MobEffectInstance>>> PERSISTED_MOB_EFFECTS = createNoSync(
-			"persisted_mob_effects",
-			() -> null
 	);
 	
 	public static final Supplier<AttachmentType<Integer>> LINGERING_CURSE = create(

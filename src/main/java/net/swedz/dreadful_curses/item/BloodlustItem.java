@@ -5,6 +5,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -24,13 +25,16 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.AddAttributeTooltipsEvent;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.SimpleTier;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
+import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulAttributes;
 import net.swedz.dreadful_curses.DreadfulComponents;
 import net.swedz.dreadful_curses.DreadfulCurses;
@@ -124,7 +128,10 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 		return attributes.build();
 	}
 	
-	private static Holder<BloodTier> getBloodTierOf(LivingEntity attacker, LivingEntity entity)
+	private static Holder<BloodTier> getBloodTierOf(
+			LivingEntity attacker,
+			LivingEntity entity
+	)
 	{
 		if(entity.getType().is(DreadfulTags.EntityTypes.BLOODLESS))
 		{
@@ -142,31 +149,59 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 				.orElseGet(() -> BloodTier.getFallback(registryAccess));
 	}
 	
-	@SubscribeEvent
-	private static void onPostDamageEntity(LivingDamageEvent.Post event)
+	private static boolean isSuitableForBlood(DamageSource damageSource)
+	{
+		return damageSource.getDirectEntity() instanceof LivingEntity attacker &&
+			   damageSource.typeHolder().is(DamageTypes.PLAYER_ATTACK) &&
+			   attacker.getMainHandItem().is(DreadfulItems.BLOODLUST.asItem());
+	}
+	
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	private static void onPostDamageEntity(LivingDamageEvent.Pre event)
 	{
 		var target = event.getEntity();
-		if(event.getSource().getDirectEntity() instanceof LivingEntity attacker &&
-		   event.getSource().typeHolder().is(DamageTypes.PLAYER_ATTACK))
+		if(isSuitableForBlood(event.getSource()))
 		{
-			var mainHand = attacker.getMainHandItem();
-			if(mainHand.is(DreadfulItems.BLOODLUST.asItem()))
+			var attacker = (LivingEntity) event.getSource().getDirectEntity();
+			var bloodTier = getBloodTierOf(attacker, target);
+			if(bloodTier != null)
 			{
-				var bloodTier = getBloodTierOf(attacker, target);
-				if(bloodTier != null)
+				float amount = Math.min(event.getNewDamage(), target.getHealth());
+				float total = target.getData(DreadfulAttachments.BLOOD_ACCUMULATED);
+				target.setData(DreadfulAttachments.BLOOD_ACCUMULATED, total + amount);
+			}
+		}
+	}
+	
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	private static void onKillEntity(LivingDeathEvent event)
+	{
+		var target = event.getEntity();
+		if(target.hasData(DreadfulAttachments.BLOOD_ACCUMULATED) &&
+		   isSuitableForBlood(event.getSource()))
+		{
+			var attacker = (LivingEntity) event.getSource().getDirectEntity();
+			var bloodTier = getBloodTierOf(attacker, target);
+			if(bloodTier != null)
+			{
+				var mainHand = attacker.getMainHandItem();
+				float damage = target.getData(DreadfulAttachments.BLOOD_ACCUMULATED);
+				int amount = Math.max(Math.round(damage / 5f), 1);
+				if(BloodContainer.tryInsert(mainHand, bloodTier, amount) == 0)
 				{
-					int amount = Math.max(Math.round(event.getNewDamage() / 4f), 1);
-					if(BloodContainer.tryInsert(mainHand, bloodTier, amount) == 0)
-					{
-						var offHandItem = attacker.getOffhandItem();
-						BloodContainer.tryInsert(offHandItem, bloodTier, amount);
-					}
+					var offHandItem = attacker.getOffhandItem();
+					BloodContainer.tryInsert(offHandItem, bloodTier, amount);
 				}
 			}
 		}
 	}
 	
-	private static boolean extractFromDagger(ItemStack stackDagger, ItemStack stackBottle, SlotAccess slotBottle, Player player)
+	private static boolean extractFromDagger(
+			ItemStack stackDagger,
+			ItemStack stackBottle,
+			SlotAccess slotBottle,
+			Player player
+	)
 	{
 		var tier = BloodContainer.getTierOf(stackDagger);
 		int extracted = BloodContainer.tryExtract(stackDagger, stackBottle.getCount());
@@ -189,7 +224,12 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 		return true;
 	}
 	
-	private static boolean insertIntoDagger(ItemStack stackDagger, ItemStack stackBottle, SlotAccess slotBottle, Player player)
+	private static boolean insertIntoDagger(
+			ItemStack stackDagger,
+			ItemStack stackBottle,
+			SlotAccess slotBottle,
+			Player player
+	)
 	{
 		var tier = BloodContainer.getTierOf(stackBottle);
 		int inserted = BloodContainer.tryInsert(stackDagger, tier, stackBottle.getCount());
@@ -211,7 +251,13 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 		return true;
 	}
 	
-	private static boolean handleClickOn(ClickAction action, ItemStack stackDagger, ItemStack stackBottle, SlotAccess slotBottle, Player player)
+	private static boolean handleClickOn(
+			ClickAction action,
+			ItemStack stackDagger,
+			ItemStack stackBottle,
+			SlotAccess slotBottle,
+			Player player
+	)
 	{
 		if(action == ClickAction.SECONDARY)
 		{
@@ -228,14 +274,26 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 	}
 	
 	@Override
-	public boolean overrideStackedOnOther(ItemStack stackDagger, Slot slotBottle, ClickAction action, Player player)
+	public boolean overrideStackedOnOther(
+			ItemStack stackDagger,
+			Slot slotBottle,
+			ClickAction action,
+			Player player
+	)
 	{
 		var stackBottle = slotBottle.getItem();
 		return handleClickOn(action, stackDagger, stackBottle, SlotAccess.of(slotBottle::getItem, slotBottle::set), player);
 	}
 	
 	@Override
-	public boolean overrideOtherStackedOnMe(ItemStack stackDagger, ItemStack stackBottle, Slot slotDagger, ClickAction action, Player player, SlotAccess slotBottle)
+	public boolean overrideOtherStackedOnMe(
+			ItemStack stackDagger,
+			ItemStack stackBottle,
+			Slot slotDagger,
+			ClickAction action,
+			Player player,
+			SlotAccess slotBottle
+	)
 	{
 		return handleClickOn(action, stackDagger, stackBottle, slotBottle, player);
 	}
@@ -267,7 +325,14 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 	}
 	
 	@Override
-	public void spawnEarlyParticles(ScreenParticleHolder target, Level level, float partialTick, ItemStack stack, float x, float y)
+	public void spawnEarlyParticles(
+			ScreenParticleHolder target,
+			Level level,
+			float partialTick,
+			ItemStack stack,
+			float x,
+			float y
+	)
 	{
 		var bloodContainer = stack.get(DreadfulComponents.BLOOD_CONTAINER);
 		if(bloodContainer == null)
@@ -302,25 +367,41 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 	}
 	
 	@Override
-	public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player)
+	public boolean canAttackBlock(
+			BlockState state,
+			Level level,
+			BlockPos pos,
+			Player player
+	)
 	{
 		return !player.isCreative();
 	}
 	
 	@Override
-	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker)
+	public boolean hurtEnemy(
+			ItemStack stack,
+			LivingEntity target,
+			LivingEntity attacker
+	)
 	{
 		return true;
 	}
 	
 	@Override
-	public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker)
+	public void postHurtEnemy(
+			ItemStack stack,
+			LivingEntity target,
+			LivingEntity attacker
+	)
 	{
 		stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
 	}
 	
 	@Override
-	public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility)
+	public boolean canPerformAction(
+			ItemStack stack,
+			ItemAbility itemAbility
+	)
 	{
 		return ABILITIES.contains(itemAbility);
 	}

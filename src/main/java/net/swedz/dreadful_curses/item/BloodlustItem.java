@@ -150,18 +150,31 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 				.orElseGet(() -> BloodTier.getFallback(registryAccess));
 	}
 	
-	private static boolean isSuitableForBlood(DamageSource damageSource)
+	private static boolean isSuitableForBlood(
+			DamageSource damageSource,
+			boolean physicalOnly
+	)
 	{
-		return damageSource.getDirectEntity() instanceof LivingEntity attacker &&
-			   damageSource.typeHolder().is(DamageTypes.PLAYER_ATTACK) &&
-			   attacker.getMainHandItem().is(DreadfulItems.BLOODLUST.asItem());
+		if(!(damageSource.getDirectEntity() instanceof LivingEntity attacker))
+		{
+			return false;
+		}
+		if(!attacker.getMainHandItem().is(DreadfulItems.BLOODLUST.asItem()))
+		{
+			return false;
+		}
+		var damageType = damageSource.typeHolder();
+		boolean isPlayerAttack = damageType.is(DamageTypes.PLAYER_ATTACK);
+		boolean isMagic = damageType.is(DamageTypes.MAGIC);
+		return physicalOnly ? isPlayerAttack : (isPlayerAttack || isMagic);
 	}
+	
 	
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	private static void onPreDamageEntity(LivingDamageEvent.Pre event)
 	{
 		var target = event.getEntity();
-		if(isSuitableForBlood(event.getSource()))
+		if(isSuitableForBlood(event.getSource(), false))
 		{
 			var attacker = (LivingEntity) event.getSource().getDirectEntity();
 			var bloodTier = getBloodTierOf(attacker, target);
@@ -199,7 +212,7 @@ public final class BloodlustItem extends TieredItem implements ParticleEmitterHa
 	{
 		var target = event.getEntity();
 		if(target.hasData(DreadfulAttachments.BLOOD_ACCUMULATED) &&
-		   isSuitableForBlood(event.getSource()))
+		   isSuitableForBlood(event.getSource(), true))
 		{
 			var attacker = (LivingEntity) event.getSource().getDirectEntity();
 			var bloodTier = getBloodTierOf(attacker, target);

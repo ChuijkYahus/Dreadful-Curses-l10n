@@ -2,6 +2,10 @@ package net.swedz.dreadful_curses.geas;
 
 import com.google.common.collect.Lists;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
+import net.minecraft.core.Holder;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Enemy;
@@ -72,5 +76,39 @@ public final class CursedGeasHelper
 			}
 		}
 		return null;
+	}
+	
+	public static void bestowEffect(
+			LivingEntity entity,
+			Holder<MobEffect> effect,
+			int duration,
+			int maxDuration,
+			int maxAmplifier,
+			boolean increment
+	)
+	{
+		int amplifier = 0;
+		if(entity.hasEffect(effect))
+		{
+			var instance = entity.getEffect(effect);
+			if(increment)
+			{
+				duration += instance.getDuration();
+				duration = Mth.clamp(duration, 0, maxDuration);
+				amplifier = instance.getAmplifier() + 1;
+				amplifier = Mth.clamp(amplifier, 0, maxAmplifier);
+			}
+			else
+			{
+				amplifier = instance.getAmplifier();
+			}
+		}
+		entity.addEffect(new MobEffectInstance(
+				effect,
+				duration,
+				amplifier,
+				true,
+				true
+		));
 	}
 }

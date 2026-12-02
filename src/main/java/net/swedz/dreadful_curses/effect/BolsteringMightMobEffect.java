@@ -2,25 +2,29 @@ package net.swedz.dreadful_curses.effect;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulMobEffects;
+import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import team.lodestar.lodestone.registry.common.LodestoneAttributes;
 
 public final class BolsteringMightMobEffect extends MobEffect
 {
-	public static void grantBolsteringMight(LivingEntity entity)
+	public static void bestow(
+			LivingEntity entity,
+			boolean increment
+	)
 	{
-		entity.addEffect(new MobEffectInstance(
+		CursedGeasHelper.bestowEffect(
+				entity,
 				DreadfulMobEffects.BOLSTERING_MIGHT,
 				30 * 20,
-				0,
-				true,
-				true
-		));
+				10 * 60 * 20,
+				4,
+				increment
+		);
 	}
 	
 	public BolsteringMightMobEffect()

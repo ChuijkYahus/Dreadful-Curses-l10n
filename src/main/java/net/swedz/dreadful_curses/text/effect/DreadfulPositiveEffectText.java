@@ -24,7 +24,7 @@ public interface DreadfulPositiveEffectText
 	
 	interface Inner
 	{
-		@LangKey(text = "Fighting monsters grants you Bolstering Might")
+		@LangKey(text = "Fighting monsters grants Bolstering Might")
 		MutableComponent fightingMonstersGrantsBolsteringMight();
 		
 		@LangKey(text = "Monsters struggle to track you")

@@ -13,16 +13,14 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulAttributes;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
@@ -86,16 +84,6 @@ public final class MonsterHunterOathGeas extends ExtendedGeasEffect implements C
 		}
 	}
 	
-	@SubscribeEvent(priority = EventPriority.LOWEST)
-	public static void onMobTarget(LivingChangeTargetEvent event)
-	{
-		if(event.getNewAboutToBeSetTarget() instanceof Player player &&
-		   !player.level().isClientSide())
-		{
-			player.getData(DreadfulAttachments.PROVOKED_BY).add(event.getEntity().getUUID());
-		}
-	}
-	
 	@SubscribeEvent
 	private static void onFinishUsing(LivingEntityUseItemEvent.Finish event)
 	{
@@ -106,18 +94,7 @@ public final class MonsterHunterOathGeas extends ExtendedGeasEffect implements C
 		   item.is(DreadfulTags.Items.CURSED) &&
 		   GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER))
 		{
-			GuiltMobEffect.bestowGuilt(entity, true);
-		}
-	}
-	
-	private static void trackThatVictimWasProvoked(
-			LivingEntity victim,
-			LivingEntity attacker
-	)
-	{
-		if(victim instanceof Player)
-		{
-			victim.getData(DreadfulAttachments.PROVOKED_BY).add(attacker.getUUID());
+			GuiltMobEffect.bestow(entity, true);
 		}
 	}
 	
@@ -132,22 +109,46 @@ public final class MonsterHunterOathGeas extends ExtendedGeasEffect implements C
 			weapon = projectileItem.getItem();
 		}
 		if(weapon != null &&
-		   weapon.is(DreadfulTags.Items.CURSED) &&
-		   GeasEffectHandler.hasGeasEffect(attacker, DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER))
+		   weapon.is(DreadfulTags.Items.CURSED))
 		{
-			GuiltMobEffect.bestowGuilt(attacker, true);
+			GuiltMobEffect.bestow(attacker, true);
 		}
 	}
 	
-	private static void handleAttackingMonsters(
+	private static boolean isInnocent(LivingEntity victim)
+	{
+		if(!(victim instanceof Player) &&
+		   isReallyLiving(victim) &&
+		   !CursedGeasHelper.isMonstrous(victim))
+		{
+			boolean isAggressive = victim instanceof Mob mob &&
+								   mob.getTarget() != null;
+			return !isAggressive;
+		}
+		return false;
+	}
+	
+	private static void bestowGuiltIfInnocent(
 			LivingEntity attacker,
-			LivingEntity victim
+			LivingEntity victim,
+			boolean increment
 	)
 	{
-		if(CursedGeasHelper.isMonstrous(victim) &&
-		   GeasEffectHandler.hasGeasEffect(attacker, DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER))
+		if(isInnocent(victim))
 		{
-			BolsteringMightMobEffect.grantBolsteringMight(attacker);
+			GuiltMobEffect.bestow(attacker, increment);
+		}
+	}
+	
+	private static void bestowBolsteringMightIfMonstrous(
+			LivingEntity attacker,
+			LivingEntity victim,
+			boolean increment
+	)
+	{
+		if(CursedGeasHelper.isMonstrous(victim))
+		{
+			BolsteringMightMobEffect.bestow(attacker, increment);
 		}
 	}
 	
@@ -187,62 +188,39 @@ public final class MonsterHunterOathGeas extends ExtendedGeasEffect implements C
 		return false;
 	}
 	
-	private static void handleAttackingInnocentCreatures(
-			LivingEntity attacker,
-			LivingEntity victim
+	@Override
+	public void finalizedOutgoingDamageEvent(
+			LivingDamageEvent.Post event,
+			LivingEntity __,
+			LivingEntity victim,
+			ItemStack stack
 	)
 	{
-		if(attacker instanceof Player &&
-		   isReallyLiving(victim) &&
-		   !CursedGeasHelper.isMonstrous(victim))
-		{
-			var provokedBy = attacker.getData(DreadfulAttachments.PROVOKED_BY);
-			
-			boolean isTargetingAttacker = victim instanceof Mob mob &&
-										  mob.getTarget() == attacker;
-			boolean wasProvoked = provokedBy.contains(victim.getUUID());
-			
-			if(!wasProvoked)
-			{
-				if(isTargetingAttacker)
-				{
-					provokedBy.add(victim.getUUID());
-					return;
-				}
-				
-				if(GeasEffectHandler.hasGeasEffect(attacker, DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER))
-				{
-					var guiltCausedBy = attacker.getData(DreadfulAttachments.GUILT_CAUSED_BY);
-					boolean increment = guiltCausedBy.add(victim.getUUID());
-					GuiltMobEffect.bestowGuilt(attacker, increment);
-				}
-			}
-		}
-	}
-	
-	@SubscribeEvent
-	public static void onIncomingDamage(LivingIncomingDamageEvent event)
-	{
-		var victim = event.getEntity();
 		if(victim.level().isClientSide() ||
 		   !(event.getSource().getEntity() instanceof LivingEntity attacker))
 		{
 			return;
 		}
-		trackThatVictimWasProvoked(victim, attacker);
 		handleAttackingWithCursedItems(attacker, event.getSource());
-		handleAttackingMonsters(attacker, victim);
-		handleAttackingInnocentCreatures(attacker, victim);
+		bestowBolsteringMightIfMonstrous(attacker, victim, false);
+		bestowGuiltIfInnocent(attacker, victim, false);
 	}
 	
-	@SubscribeEvent
-	public static void onLivingDeath(LivingDeathEvent event)
+	@Override
+	public void outgoingDeathEvent(
+			LivingDeathEvent event,
+			LivingEntity __,
+			LivingEntity victim,
+			ItemStack stack
+	)
 	{
-		if(event.getEntity() instanceof Player player &&
-		   !player.level().isClientSide())
+		if(victim.level().isClientSide() ||
+		   !(event.getSource().getEntity() instanceof LivingEntity attacker))
 		{
-			player.getData(DreadfulAttachments.PROVOKED_BY).clear();
+			return;
 		}
+		bestowBolsteringMightIfMonstrous(attacker, victim, true);
+		bestowGuiltIfInnocent(attacker, victim, true);
 	}
 	
 	@Override

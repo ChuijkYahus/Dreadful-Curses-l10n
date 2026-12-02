@@ -78,7 +78,7 @@ public final class CursedBookPages
 				(
 						DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER,
 						"Oath of the Monster Hunter",
-						"Expunge evil from the world",
+						"To expunge all evil from the world",
 						0,
 						-2,
 						false

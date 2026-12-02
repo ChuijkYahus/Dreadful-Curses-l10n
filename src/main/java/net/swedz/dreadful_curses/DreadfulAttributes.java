@@ -7,7 +7,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.swedz.dreadful_curses.attribute.BaseZeroPercentageRangedAttribute;
+import net.swedz.dreadful_curses.attribute.PercentageRangedAttribute;
 import net.swedz.dreadful_curses.datagen.client.provider.LanguageDatagenProvider;
 
 public final class DreadfulAttributes
@@ -19,6 +19,8 @@ public final class DreadfulAttributes
 	public static final DeferredHolder<Attribute, Attribute> LIFE_STEAL = register(
 			"life_steal",
 			"Life Steal",
+			Attribute.Sentiment.POSITIVE,
+			0,
 			0,
 			2,
 			BASE_LIFE_STEAL_ID
@@ -29,14 +31,30 @@ public final class DreadfulAttributes
 	public static final DeferredHolder<Attribute, Attribute> LIFE_FEED = register(
 			"life_feed",
 			"Life Feed",
+			Attribute.Sentiment.POSITIVE,
+			0,
 			0,
 			2,
 			BASE_LIFE_FEED_ID
 	);
 	
+	public static final ResourceLocation BASE_NEGATIVE_EFFECT_DURATION_ID = DreadfulCurses.id("base_negative_effect_duration");
+	
+	public static final DeferredHolder<Attribute, Attribute> NEGATIVE_EFFECT_DURATION = register(
+			"negative_effect_duration",
+			"Negative Effect Duration",
+			Attribute.Sentiment.NEGATIVE,
+			1,
+			0,
+			1024,
+			BASE_NEGATIVE_EFFECT_DURATION_ID
+	);
+	
 	private static DeferredHolder<Attribute, Attribute> register(
 			String name,
 			String englishName,
+			Attribute.Sentiment sentiment,
+			double baseValue,
 			double minValue,
 			double maxValue,
 			ResourceLocation baseId
@@ -46,7 +64,8 @@ public final class DreadfulAttributes
 		LanguageDatagenProvider.include(descriptionId, englishName);
 		return REGISTRY.register(
 				name,
-				() -> new BaseZeroPercentageRangedAttribute(descriptionId, minValue, maxValue, baseId)
+				() -> new PercentageRangedAttribute(descriptionId, baseValue, minValue, maxValue, baseId)
+						.setSentiment(sentiment)
 						.setSyncable(true)
 		);
 	}

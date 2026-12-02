@@ -1,5 +1,6 @@
 package net.swedz.dreadful_curses;
 
+import com.google.common.collect.Sets;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -11,6 +12,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.swedz.dreadful_curses.lingeringcurse.hallucination.Hallucination;
 
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Supplier;
 
@@ -61,6 +63,16 @@ public final class DreadfulAttachments
 					.serialize(UUIDUtil.CODEC)
 					.sync(UUIDUtil.STREAM_CODEC)
 					.build()
+	);
+	
+	public static final Supplier<AttachmentType<Set<UUID>>> PROVOKED_BY = createNoSync(
+			"provoked_by",
+			Sets::newHashSet
+	);
+	
+	public static final Supplier<AttachmentType<Set<UUID>>> GUILT_CAUSED_BY = createNoSync(
+			"guilt_caused_by",
+			Sets::newHashSet
 	);
 	
 	private static <T> Supplier<AttachmentType<T>> create(

@@ -26,9 +26,9 @@ public final class DreadfulGeasa
 	public static final GeasHolder<GeasEffectType> OATH_OF_THE_MONSTER_HUNTER = register(
 			"oath_of_the_monster_hunter",
 			"Oath of the Monster Hunter",
-			"Expunge evil from the world",
+			"To expunge all evil from the world",
 			MonsterHunterOathGeas::new,
-			List.of(AERIAL_SPIRIT, ARCANE_SPIRIT)
+			List.of(INFERNAL_SPIRIT, AERIAL_SPIRIT)
 	);
 	
 	public static final GeasHolder<GeasEffectType> SANGUINE_CURSE = register(

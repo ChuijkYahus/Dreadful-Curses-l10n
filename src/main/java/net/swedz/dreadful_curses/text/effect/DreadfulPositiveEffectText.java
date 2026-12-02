@@ -24,8 +24,8 @@ public interface DreadfulPositiveEffectText
 	
 	interface Inner
 	{
-		@LangKey(text = "Slaying monsters brings you joy")
-		MutableComponent slayingMonstersBringsJoy();
+		@LangKey(text = "Fighting monsters grants you Bolstering Might")
+		MutableComponent fightingMonstersGrantsBolsteringMight();
 		
 		@LangKey(text = "Monsters struggle to track you")
 		MutableComponent monstersStruggleToTrackYou();
@@ -57,9 +57,9 @@ public interface DreadfulPositiveEffectText
 		MutableComponent protectedFromSunlight();
 	}
 	
-	default MutableComponent slayingMonstersBringsJoy()
+	default MutableComponent fightingMonstersGrantsBolsteringMight()
 	{
-		return this.line(this.inner().slayingMonstersBringsJoy());
+		return this.line(this.inner().fightingMonstersGrantsBolsteringMight());
 	}
 	
 	default MutableComponent monstersStruggleToTrackYou()

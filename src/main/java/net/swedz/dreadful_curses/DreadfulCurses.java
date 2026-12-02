@@ -43,9 +43,10 @@ public final class DreadfulCurses
 		DreadfulCreativeTabs.init(bus);
 		DreadfulGeasa.init(bus);
 		DreadfulItems.init(bus);
-		DreadfulPackets.init(bus);
+		DreadfulMobEffects.init(bus);
 		DreadfulParticles.init(bus);
 		DreadfulSounds.init(bus);
+		DreadfulPackets.init(bus);
 		
 		bus.addListener((DataPackRegistryEvent.NewRegistry event) ->
 		{

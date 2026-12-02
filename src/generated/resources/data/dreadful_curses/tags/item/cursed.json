@@ -1,0 +1,9 @@
+{
+  "values": [
+    "dreadful_curses:bloodlust",
+    {
+      "id": "#c:tools/scythe",
+      "required": false
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import com.sammy.malum.core.systems.geas.GeasEffectType;
 import com.sammy.malum.registry.common.magic.MalumGeasEffectTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.swedz.dreadful_curses.component.blood.BloodTier;
@@ -13,6 +14,7 @@ public final class DreadfulTags
 	public interface Items
 	{
 		TagKey<Item> VAMPIRE_FOODS = create("vampire_foods");
+		TagKey<Item> CURSED        = create("cursed");
 		
 		private static TagKey<Item> create(String path)
 		{
@@ -27,9 +29,22 @@ public final class DreadfulTags
 		TagKey<EntityType<?>> MORTAL_BLOODED    = create("mortal_blooded");
 		TagKey<EntityType<?>> LEGENDARY_BLOODED = create("legendary_blooded");
 		
+		TagKey<EntityType<?>> LIVING     = create("living");
+		TagKey<EntityType<?>> NOT_LIVING = create("not_living");
+		
 		private static TagKey<EntityType<?>> create(String path)
 		{
 			return TagKey.create(Registries.ENTITY_TYPE, DreadfulCurses.id(path));
+		}
+	}
+	
+	public interface MobEffects
+	{
+		TagKey<MobEffect> BYPASSES_NEGATIVE_EFFECT_DURATION_ATTRIBUTE = create("bypasses_negative_effect_duration_attribute");
+		
+		private static TagKey<MobEffect> create(String path)
+		{
+			return TagKey.create(Registries.MOB_EFFECT, DreadfulCurses.id(path));
 		}
 	}
 	

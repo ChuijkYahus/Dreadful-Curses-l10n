@@ -7,18 +7,19 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.item.TooltipFlag;
 
-public final class BaseZeroPercentageRangedAttribute extends RangedAttribute
+public final class PercentageRangedAttribute extends RangedAttribute
 {
 	private final ResourceLocation baseId;
 	
-	public BaseZeroPercentageRangedAttribute(
+	public PercentageRangedAttribute(
 			String descriptionId,
+			double base,
 			double min,
 			double max,
 			ResourceLocation baseId
 	)
 	{
-		super(descriptionId, 0, min, max);
+		super(descriptionId, base, min, max);
 		this.baseId = baseId;
 	}
 	

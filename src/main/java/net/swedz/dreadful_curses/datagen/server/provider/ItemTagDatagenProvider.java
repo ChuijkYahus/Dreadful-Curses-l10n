@@ -1,5 +1,6 @@
 package net.swedz.dreadful_curses.datagen.server.provider;
 
+import com.sammy.malum.registry.common.MalumTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.TagKey;
@@ -7,6 +8,7 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulItems;
+import net.swedz.dreadful_curses.DreadfulTags;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
 
 import java.util.Comparator;
@@ -29,6 +31,9 @@ public final class ItemTagDatagenProvider extends ItemTagsProvider
 				this.tag(tag).add(item.asItem());
 			}
 		}
+		
+		this.tag(DreadfulTags.Items.CURSED)
+				.addOptionalTag(MalumTags.ItemTags.SCYTHES_COMMON);
 	}
 	
 	@Override

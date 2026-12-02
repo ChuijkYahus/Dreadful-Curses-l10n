@@ -47,7 +47,7 @@ public final class DreadfulItems
 					BloodlustItem::new,
 					DreadfulSortOrder.GEAR
 			)
-			.tag(ItemTags.SWORDS)
+			.tag(ItemTags.SWORDS, DreadfulTags.Items.CURSED)
 			.withModel(ItemModelsDatagenProvider::bloodTieredHandheld)
 			.register();
 	

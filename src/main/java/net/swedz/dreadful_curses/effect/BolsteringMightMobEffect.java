@@ -1,0 +1,72 @@
+package net.swedz.dreadful_curses.effect;
+
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.swedz.dreadful_curses.DreadfulCurses;
+import net.swedz.dreadful_curses.DreadfulMobEffects;
+import team.lodestar.lodestone.registry.common.LodestoneAttributes;
+
+public final class BolsteringMightMobEffect extends MobEffect
+{
+	public static void grantBolsteringMight(LivingEntity entity)
+	{
+		entity.addEffect(new MobEffectInstance(
+				DreadfulMobEffects.BOLSTERING_MIGHT,
+				30 * 20,
+				0,
+				true,
+				true
+		));
+	}
+	
+	public BolsteringMightMobEffect()
+	{
+		super(MobEffectCategory.BENEFICIAL, 0xFFC858);
+		
+		this.addAttributeModifier(
+				Attributes.ATTACK_DAMAGE,
+				DreadfulCurses.id("effect.bolstering_might.attack_damage"),
+				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,
+				this::curve
+		);
+		
+		this.addAttributeModifier(
+				LodestoneAttributes.MAGIC_DAMAGE,
+				DreadfulCurses.id("effect.bolstering_might.magic_damage"),
+				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,
+				this::curve
+		);
+	}
+	
+	private double curve(int amplifier)
+	{
+		return (amplifier + 1) * 0.1f;
+	}
+	
+	@Override
+	public boolean applyEffectTick(
+			LivingEntity entity,
+			int amplifier
+	)
+	{
+		if(entity.getHealth() < entity.getMaxHealth())
+		{
+			entity.heal(1);
+		}
+		return true;
+	}
+	
+	@Override
+	public boolean shouldApplyEffectTickThisTick(
+			int duration,
+			int amplifier
+	)
+	{
+		int interval = 25 >> amplifier;
+		return interval == 0 || duration % interval == 0;
+	}
+}

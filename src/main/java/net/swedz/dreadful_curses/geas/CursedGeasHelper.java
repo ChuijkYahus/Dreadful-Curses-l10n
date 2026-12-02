@@ -9,7 +9,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Enemy;
-import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulTags;
 
 import java.util.List;
@@ -18,10 +17,6 @@ public final class CursedGeasHelper
 {
 	public static boolean isCursed(LivingEntity entity)
 	{
-		if(entity.hasData(DreadfulAttachments.LINGERING_CURSE))
-		{
-			return true;
-		}
 		for(var geas : GeasEffectHandler.getGeasEffects(entity))
 		{
 			if(geas.type.is(DreadfulTags.Geasa.IS_CURSE))

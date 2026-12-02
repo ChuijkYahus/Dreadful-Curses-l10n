@@ -9,6 +9,7 @@ import net.swedz.dreadful_curses.datagen.client.provider.ItemModelsDatagenProvid
 import net.swedz.dreadful_curses.item.BloodBottleItem;
 import net.swedz.dreadful_curses.item.BloodlustItem;
 import net.swedz.dreadful_curses.item.EncyclopediaOfCursesItem;
+import net.swedz.dreadful_curses.item.hunterslantern.HuntersLanternItem;
 import net.swedz.tesseract.neoforge.registry.SortOrder;
 import net.swedz.tesseract.neoforge.registry.common.CommonModelBuilders;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
@@ -49,6 +50,16 @@ public final class DreadfulItems
 			)
 			.tag(ItemTags.SWORDS, DreadfulTags.Items.CURSED)
 			.withModel(ItemModelsDatagenProvider::bloodTieredHandheld)
+			.register();
+	
+	public static final ItemHolder<HuntersLanternItem> HUNTERS_LANTERN = create
+			(
+					"hunters_lantern",
+					"Hunter's Lantern",
+					HuntersLanternItem::new,
+					DreadfulSortOrder.GEAR
+			)
+			.withModelBuilder(CommonModelBuilders::generated)
 			.register();
 	
 	public static Set<ItemHolder> values()

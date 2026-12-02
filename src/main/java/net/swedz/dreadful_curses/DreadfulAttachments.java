@@ -8,6 +8,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.swedz.dreadful_curses.item.hunterslantern.DelayedReveal;
 import net.swedz.dreadful_curses.lingeringcurse.hallucination.Hallucination;
 
 import java.util.Objects;
@@ -60,6 +61,18 @@ public final class DreadfulAttachments
 			() -> AttachmentType.<UUID>builder(() -> null)
 					.serialize(UUIDUtil.CODEC)
 					.sync(UUIDUtil.STREAM_CODEC)
+					.build()
+	);
+	
+	public static final Supplier<AttachmentType<DelayedReveal>> DELAYED_REVEAL = createNoSync(
+			"delayed_reveal",
+			() -> null
+	);
+	
+	public static final Supplier<AttachmentType<Unit>> REVEALED = create(
+			"revealed",
+			() -> AttachmentType.<Unit>builder(() -> null)
+					.sync(ByteBufCodecs.BOOL.map((value) -> value ? Unit.INSTANCE : null, Objects::nonNull))
 					.build()
 	);
 	

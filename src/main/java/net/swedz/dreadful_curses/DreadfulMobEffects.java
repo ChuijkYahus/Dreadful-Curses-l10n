@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.swedz.dreadful_curses.datagen.client.provider.LanguageDatagenProvider;
 import net.swedz.dreadful_curses.effect.BolsteringMightMobEffect;
 import net.swedz.dreadful_curses.effect.GuiltMobEffect;
+import net.swedz.dreadful_curses.effect.RevealedEffect;
 
 import java.util.function.Supplier;
 
@@ -26,6 +27,12 @@ public final class DreadfulMobEffects
 			"guilt",
 			"Guilt",
 			GuiltMobEffect::new
+	);
+	
+	public static final DeferredHolder<MobEffect, RevealedEffect> REVEALED = create(
+			"revealed",
+			"Revealed",
+			RevealedEffect::new
 	);
 	
 	private static <E extends MobEffect> DeferredHolder<MobEffect, E> create(

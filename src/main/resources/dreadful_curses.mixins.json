@@ -22,7 +22,9 @@
         "minecraft.BloodBarMixin",
         "minecraft.DarkVisionBrightnessMixin",
         "minecraft.GameRendererMixin",
-        "minecraft.PreventTransformedPlayerDecorationsRenderingMixin"
+        "minecraft.PreventTransformedPlayerDecorationsRenderingMixin",
+        "minecraft.RevealedColorMixin",
+        "minecraft.RevealedGlowingMixin"
     ],
     "injectors": {
         "defaultRequire": 1

@@ -91,13 +91,14 @@ public final class CursedBookPages
 						DreadfulGeasa.OATH_OF_THE_MONSTER_HUNTER,
 						"""
 						Destroy all evil.
-						- Killing monsters brings you joy
-						- Monsters struggle to track you\
+						- Fighting monsters grants Bolstering Might
+						- Monsters struggle to track you
+						- Negative effects are half as long\
 						""",
 						"""
 						Practice what you preach.
-						- Hurting innocents brings you guilt
-						- Decreased scythe proficiency\
+						- Hurting innocents brings you Guilt
+						- Cursed items are forbidden\
 						"""
 				)
 				.end();

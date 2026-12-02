@@ -55,7 +55,8 @@ public final class MonsterHunterOathGeas extends ExtendedGeasEffect implements C
 		lines.accept(DreadfulCurses.text().effect().positive().monstersStruggleToTrackYou());
 		this.addAttributeTooltipComponents(lines, flag, Attribute.Sentiment.POSITIVE);
 		
-		lines.accept(DreadfulCurses.text().effect().negative().hurtingInnocentsBringsYouGuilt());
+		lines.accept(DreadfulCurses.text().effect().negative().hurtingInnocentsBringsGuilt());
+		lines.accept(DreadfulCurses.text().effect().negative().cursedItemsForbidden());
 		this.addAttributeTooltipComponents(lines, flag, Attribute.Sentiment.NEGATIVE);
 	}
 	

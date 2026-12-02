@@ -72,7 +72,7 @@ public final class MonsterHunterOathGeas extends ExtendedGeasEffect implements C
 			Multimap<Holder<Attribute>, AttributeModifier> modifiers
 	)
 	{
-		this.addAttributeModifier(modifiers, DreadfulAttributes.NEGATIVE_EFFECT_DURATION, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+		this.addAttributeModifier(modifiers, DreadfulAttributes.NEGATIVE_EFFECT_DURATION, -0.5, AttributeModifier.Operation.ADD_VALUE);
 		return modifiers;
 	}
 	

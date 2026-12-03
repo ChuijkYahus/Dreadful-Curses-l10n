@@ -1,4 +1,4 @@
-package net.swedz.dreadful_curses.mixin.minecraft;
+package net.swedz.dreadful_curses.mixin.minecraft.revealed;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;

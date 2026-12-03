@@ -23,8 +23,9 @@
         "minecraft.DarkVisionBrightnessMixin",
         "minecraft.GameRendererMixin",
         "minecraft.PreventTransformedPlayerDecorationsRenderingMixin",
-        "minecraft.RevealedColorMixin",
-        "minecraft.RevealedGlowingMixin"
+        "minecraft.revealed.RevealedColorMixin",
+        "minecraft.revealed.RevealedGlowingMixin",
+        "minecraft.revealed.RevealedNoCullingMixin"
     ],
     "injectors": {
         "defaultRequire": 1

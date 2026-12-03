@@ -1,4 +1,4 @@
-package net.swedz.dreadful_curses.mixin.minecraft;
+package net.swedz.dreadful_curses.mixin.minecraft.revealed;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -21,15 +21,15 @@ public class RevealedColorMixin
 			)
 	)
 	private int getGlowingColor(
-			Entity entity,
+			Entity instance,
 			Operation<Integer> original
 	)
 	{
-		if(entity instanceof LivingEntity livingEntity &&
+		if(instance instanceof LivingEntity livingEntity &&
 		   livingEntity.hasData(DreadfulAttachments.REVEALED))
 		{
 			return RevealedEffect.getColor(livingEntity);
 		}
-		return original.call(entity);
+		return original.call(instance);
 	}
 }

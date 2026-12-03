@@ -1,9 +1,10 @@
 package net.swedz.dreadful_curses.item.hunterslantern;
 
+import com.google.common.collect.Sets;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,20 +15,27 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulMobEffects;
+import net.swedz.dreadful_curses.DreadfulSounds;
 import net.swedz.dreadful_curses.geas.CursedGeasHelper;
+import net.swedz.dreadful_curses.proxy.DreadfulProxy;
+import net.swedz.tesseract.neoforge.proxy.Proxies;
 
 import java.util.Comparator;
+import java.util.Set;
+import java.util.UUID;
 
 @EventBusSubscriber(modid = DreadfulCurses.ID)
 public final class HuntersLanternItem extends Item
 {
-	// TODO inventory particles
+	// TODO inventory particles and texture
 	
 	public HuntersLanternItem(Properties properties)
 	{
@@ -43,18 +51,16 @@ public final class HuntersLanternItem extends Item
 	)
 	{
 		var stack = player.getItemInHand(hand);
+		
 		player.startUsingItem(hand);
-		// TODO custom sound
-		level.playSound(
-				player,
-				player.getX(),
-				player.getY(),
-				player.getZ(),
-				SoundEvents.TRIAL_SPAWNER_ABOUT_TO_SPAWN_ITEM,
-				SoundSource.PLAYERS,
-				1,
-				1
-		);
+		
+		if(level.isClientSide())
+		{
+			player.setData(DreadfulAttachments.USING_HUNTERS_LANTERN, Unit.INSTANCE);
+			
+			Proxies.get(DreadfulProxy.class).startUseHuntersLanternSound(player);
+		}
+		
 		return InteractionResultHolder.consume(stack);
 	}
 	
@@ -81,23 +87,21 @@ public final class HuntersLanternItem extends Item
 			int timeCharged
 	)
 	{
-		// TODO stop the sound from `use`, play fizzle sound
+		level.playSound(
+				null,
+				entity.getX(),
+				entity.getY(),
+				entity.getZ(),
+				DreadfulSounds.HUNTERS_LANTERN_INTERRUPTED.get(),
+				SoundSource.PLAYERS,
+				1,
+				1
+		);
 		
-		if(entity instanceof Player player)
+		if(level.isClientSide())
 		{
-			player.getCooldowns().addCooldown(stack.getItem(), 2 * 20);
+			entity.removeData(DreadfulAttachments.USING_HUNTERS_LANTERN);
 		}
-	}
-	
-	@Override
-	public void onUseTick(
-			Level level,
-			LivingEntity entity,
-			ItemStack stack,
-			int remainingUseDuration
-	)
-	{
-		// TODO particles?
 	}
 	
 	private double getRevealDistance(Player player)
@@ -125,6 +129,13 @@ public final class HuntersLanternItem extends Item
 			LivingEntity entity
 	)
 	{
+		if(level.isClientSide())
+		{
+			entity.removeData(DreadfulAttachments.USING_HUNTERS_LANTERN);
+			
+			Proxies.get(DreadfulProxy.class).finishUseHuntersLanternSound(entity);
+		}
+		
 		if(entity instanceof Player player)
 		{
 			// TODO cooldown
@@ -162,6 +173,14 @@ public final class HuntersLanternItem extends Item
 		return stack;
 	}
 	
+	private static Set<UUID> HEARD_REVEAL_SOUND_THIS_TICK = Sets.newConcurrentHashSet();
+	
+	@SubscribeEvent(priority = EventPriority.HIGHEST)
+	private static void onPreTick(LevelTickEvent.Pre event)
+	{
+		HEARD_REVEAL_SOUND_THIS_TICK.clear();
+	}
+	
 	private static void revealEntity(
 			ServerLevel level,
 			LivingEntity entity,
@@ -169,17 +188,17 @@ public final class HuntersLanternItem extends Item
 	)
 	{
 		var caster = level.getEntity(data.caster());
-		if(caster != null)
+		if(caster != null &&
+		   HEARD_REVEAL_SOUND_THIS_TICK.add(caster.getUUID()))
 		{
-			// TODO custom sound, dont play sound if it already did this tick
 			level.playSound(
 					null,
 					caster.getX(),
 					caster.getY(),
 					caster.getZ(),
-					SoundEvents.EXPERIENCE_ORB_PICKUP,
+					DreadfulSounds.HUNTERS_LANTERN_REVEALED.get(),
 					SoundSource.PLAYERS,
-					0.25f,
+					1,
 					(float) data.delta() + 0.5f
 			);
 		}

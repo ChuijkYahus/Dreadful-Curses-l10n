@@ -69,11 +69,11 @@ public final class DreadfulAttachments
 			() -> null
 	);
 	
-	public static final Supplier<AttachmentType<Unit>> REVEALED = create(
-			"revealed",
-			() -> AttachmentType.<Unit>builder(() -> null)
-					.sync(ByteBufCodecs.BOOL.map((value) -> value ? Unit.INSTANCE : null, Objects::nonNull))
-					.build()
+	public static final Supplier<AttachmentType<Unit>> REVEALED = createTransientState("revealed");
+	
+	public static final Supplier<AttachmentType<Unit>> USING_HUNTERS_LANTERN = createNoSync(
+			"using_hunters_lantern",
+			() -> null
 	);
 	
 	private static <T> Supplier<AttachmentType<T>> create(
@@ -92,6 +92,18 @@ public final class DreadfulAttachments
 		return create(
 				name,
 				() -> AttachmentType.builder(defaultSupplier).build()
+		);
+	}
+	
+	private static Supplier<AttachmentType<Unit>> createTransientState(
+			String name
+	)
+	{
+		return create(
+				name,
+				() -> AttachmentType.<Unit>builder(() -> null)
+						.sync(ByteBufCodecs.BOOL.map((value) -> value ? Unit.INSTANCE : null, Objects::nonNull))
+						.build()
 		);
 	}
 	

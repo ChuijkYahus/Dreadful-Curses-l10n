@@ -1,6 +1,5 @@
 package net.swedz.dreadful_curses;
 
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.entity.BatRenderer;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
@@ -13,15 +12,14 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.swedz.dreadful_curses.client.item.CustomRendererClientItemExtension;
+import net.swedz.dreadful_curses.client.item.HuntersLanternClientItemExtension;
 import net.swedz.dreadful_curses.client.model.entity.BatItemInHandLayer;
 import net.swedz.dreadful_curses.client.model.item.BloodTieredItemUnbakedModel;
 import net.swedz.dreadful_curses.client.renderer.BloodTieredItemRenderer;
 import net.swedz.dreadful_curses.client.tooltip.BloodContainerTooltipComponent;
 import net.swedz.dreadful_curses.client.tooltip.BloodContainerTooltipData;
-
-import java.util.function.Supplier;
 
 @Mod(value = DreadfulCurses.ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = DreadfulCurses.ID, value = Dist.CLIENT)
@@ -51,25 +49,18 @@ public final class DreadfulClient
 		event.register(BloodTieredItemUnbakedModel.ID, BloodTieredItemUnbakedModel.LOADER);
 	}
 	
-	private static IClientItemExtensions customItemRendererExtension(Supplier<BlockEntityWithoutLevelRenderer> renderer)
-	{
-		return new IClientItemExtensions()
-		{
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer()
-			{
-				return renderer.get();
-			}
-		};
-	}
-	
 	@SubscribeEvent
 	private static void registerClientExtensions(RegisterClientExtensionsEvent event)
 	{
 		event.registerItem(
-				customItemRendererExtension(BloodTieredItemRenderer::new),
+				new CustomRendererClientItemExtension(BloodTieredItemRenderer::new),
 				DreadfulItems.BLOOD_BOTTLE.asItem(),
 				DreadfulItems.BLOODLUST.asItem()
+		);
+		
+		event.registerItem(
+				new HuntersLanternClientItemExtension(),
+				DreadfulItems.HUNTERS_LANTERN.asItem()
 		);
 	}
 	

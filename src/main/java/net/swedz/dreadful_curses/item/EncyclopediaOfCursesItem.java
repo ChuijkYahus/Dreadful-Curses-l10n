@@ -47,6 +47,6 @@ public final class EncyclopediaOfCursesItem extends Item implements ParticleEmit
 	@Override
 	public void spawnLateParticles(ScreenParticleHolder target, Level level, float partialTick, ItemStack stack, float x, float y)
 	{
-		MalumlikeRenderHelper.spawnSwirlingScreenParticles(target, level, partialTick, new Color(0xCA0D00), new Color(0xCA0D00));
+		MalumlikeRenderHelper.spawnSwirlingScreenParticles(target, level, partialTick, 7.5f, new Color(0xCA0D00), new Color(0xCA0D00), true);
 	}
 }

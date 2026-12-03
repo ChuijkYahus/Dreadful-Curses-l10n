@@ -1,5 +1,7 @@
 package net.swedz.dreadful_curses.datagen.client.provider;
 
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.ModelProvider;
@@ -32,7 +34,10 @@ public final class ItemModelsDatagenProvider extends ItemModelProvider
 		}
 	}
 	
-	private static Consumer<ItemModelProvider> bloodTiered(ItemHolder item, String parentModel)
+	private static Consumer<ItemModelProvider> bloodTiered(
+			ItemHolder item,
+			String parentModel
+	)
 	{
 		return (provider) ->
 		{
@@ -65,6 +70,13 @@ public final class ItemModelsDatagenProvider extends ItemModelProvider
 	public static Consumer<ItemModelProvider> bloodTieredHandheld(ItemHolder item)
 	{
 		return bloodTiered(item, "item/handheld");
+	}
+	
+	public static Consumer<ItemModelBuilder> lanternGenerated(ItemHolder item)
+	{
+		return (builder) -> builder
+				.parent(new ModelFile.UncheckedModelFile(DreadfulCurses.ID + ":item/generated_lantern"))
+				.texture("layer0", ResourceLocation.fromNamespaceAndPath(item.identifier().modId(), "item/" + item.identifier().id()));
 	}
 	
 	@Override

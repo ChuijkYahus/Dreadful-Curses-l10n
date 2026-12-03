@@ -59,7 +59,7 @@ public final class DreadfulItems
 					HuntersLanternItem::new,
 					DreadfulSortOrder.GEAR
 			)
-			.withModelBuilder(CommonModelBuilders::generated)
+			.withModelBuilder(ItemModelsDatagenProvider::lanternGenerated)
 			.register();
 	
 	public static Set<ItemHolder> values()

@@ -30,12 +30,27 @@ import static net.minecraft.util.Mth.*;
 /// Methods are edited copies of ones in Malum's {@link CodexRenderHelper} and {@link ScreenParticleEffects}.
 public final class MalumlikeRenderHelper
 {
-	public static void renderGeasIcon(ResourceLocation location, PoseStack stack, Color primaryColor, Color secondaryColor, float x, float y)
+	public static void renderGeasIcon(
+			ResourceLocation location,
+			PoseStack stack,
+			Color primaryColor,
+			Color secondaryColor,
+			float x,
+			float y
+	)
 	{
 		renderGeasIcon(location, stack, primaryColor, secondaryColor, x, y, 0);
 	}
 	
-	public static void renderGeasIcon(ResourceLocation texture, PoseStack stack, Color primaryColor, Color secondaryColor, float x, float y, int z)
+	public static void renderGeasIcon(
+			ResourceLocation texture,
+			PoseStack stack,
+			Color primaryColor,
+			Color secondaryColor,
+			float x,
+			float y,
+			int z
+	)
 	{
 		var shaderInstance = LodestoneShaders.SCREEN_DISTORTED_TEXTURE.getShaderInstance();
 		shaderInstance.safeGetUniform("YFrequency").set(10f);
@@ -85,7 +100,13 @@ public final class MalumlikeRenderHelper
 		shaderInstance.setUniformDefaults();
 	}
 	
-	public static void spawnGeasItemScreenParticles(ScreenParticleHolder target, Level level, float partialTick, Color color, Color endColor)
+	public static void spawnGeasItemScreenParticles(
+			ScreenParticleHolder target,
+			Level level,
+			float partialTick,
+			Color color,
+			Color endColor
+	)
 	{
 		if(level.getGameTime() % 4L == 0)
 		{
@@ -133,7 +154,11 @@ public final class MalumlikeRenderHelper
 		}
 	}
 	
-	public static void spawnSpiritShardScreenParticles(ScreenParticleHolder target, Color color, Color endColor)
+	public static void spawnSpiritShardScreenParticles(
+			ScreenParticleHolder target,
+			Color color,
+			Color endColor
+	)
 	{
 		var random = Minecraft.getInstance().level.getRandom();
 		
@@ -157,10 +182,17 @@ public final class MalumlikeRenderHelper
 				.spawnOnStack(0, 0);
 	}
 	
-	public static void spawnSwirlingScreenParticles(ScreenParticleHolder target, Level level, float partialTick, Color color, Color endColor)
+	public static void spawnSwirlingScreenParticles(
+			ScreenParticleHolder target,
+			Level level,
+			float partialTick,
+			float distance,
+			Color color,
+			Color endColor,
+			boolean darkGlow
+	)
 	{
 		var random = level.getRandom();
-		float distance = 7.5f;
 		for(int i = 0; i < 2; i++)
 		{
 			float time = (((level.getGameTime() + partialTick) * 0.05f + i * (6.28f / 2)) % 6.28f);
@@ -184,16 +216,20 @@ public final class MalumlikeRenderHelper
 			);
 			float gameTime = level.getGameTime() + partialTick;
 			var spinParticleData = SpinParticleData.createRandomDirection(random, level.random.nextBoolean() ? 1 : -2).setSpinOffset(0.025f * gameTime % 6.28f).build();
-			ScreenParticleBuilder.create(LodestoneScreenParticleTypes.WISP, target)
+			var particle = ScreenParticleBuilder.create(LodestoneScreenParticleTypes.WISP, target)
 					.setScaleData(GenericParticleData.create(0, 0.1f * scalar, 0).setEasing(Easing.SINE_IN_OUT).setEasing(Easing.EXPO_OUT).build())
 					.setTransparencyData(GenericParticleData.create(0f, 0.25f, 0f).setEasing(Easing.SINE_IN_OUT).build())
 					.setColorData(ColorParticleData.create(color, endColor.darker()).setCoefficient(1.25f).build())
 					.setSpinData(spinParticleData)
 					.setLifetime(60)
-					.spawnOnStack(xOffset, yOffset)
-					.setRenderType(LodestoneScreenParticleRenderType.LUMITRANSPARENT)
-					.setScaleData(GenericParticleData.create(0.25f * scalar, RandomHelper.randomBetween(random, 0.3f, 0.4f) * scalar, 0).setEasing(Easing.SINE_IN_OUT).setEasing(Easing.EXPO_OUT).build())
-					.repeatOnStack(xOffset, yOffset, 2);
+					.spawnOnStack(xOffset, yOffset);
+			if(darkGlow)
+			{
+				particle.setRenderType(LodestoneScreenParticleRenderType.LUMITRANSPARENT)
+						.setScaleData(GenericParticleData.create(0.25f * scalar, RandomHelper.randomBetween(random, 0.3f, 0.4f) * scalar, 0).setEasing(Easing.SINE_IN_OUT).setEasing(Easing.EXPO_OUT).build());
+				
+			}
+			particle.repeatOnStack(xOffset, yOffset, 2);
 		}
 	}
 }

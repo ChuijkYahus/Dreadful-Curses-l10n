@@ -76,6 +76,11 @@ public final class DreadfulAttachments
 			() -> null
 	);
 	
+	public static final Supplier<AttachmentType<Integer>> LAST_REVEALED_TIME = createNoSync(
+			"last_revealed_time",
+			() -> 0
+	);
+	
 	private static <T> Supplier<AttachmentType<T>> create(
 			String name,
 			Supplier<AttachmentType<T>> supplier

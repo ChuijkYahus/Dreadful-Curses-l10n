@@ -1,0 +1,6 @@
+{
+  "parent": "dreadful_curses:item/generated_lantern",
+  "textures": {
+    "layer0": "dreadful_curses:item/hunters_lantern"
+  }
+}

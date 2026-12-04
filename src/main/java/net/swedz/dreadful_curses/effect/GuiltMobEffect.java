@@ -1,6 +1,5 @@
 package net.swedz.dreadful_curses.effect;
 
-import com.sammy.malum.registry.common.MalumDamageTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,7 +8,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulMobEffects;
 import net.swedz.dreadful_curses.geas.CursedGeasHelper;
-import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.registry.common.LodestoneAttributes;
 
 public final class GuiltMobEffect extends MobEffect
@@ -59,6 +57,6 @@ public final class GuiltMobEffect extends MobEffect
 			int amplifier
 	)
 	{
-		entity.hurt(DamageTypeHelper.create(entity.level(), MalumDamageTypes.KARMIC), entity.getMaxHealth() * 0.1f);
+		CursedGeasHelper.karma(entity, entity.getMaxHealth() * 0.1f);
 	}
 }

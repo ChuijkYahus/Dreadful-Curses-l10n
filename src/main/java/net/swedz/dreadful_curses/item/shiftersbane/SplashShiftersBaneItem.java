@@ -1,0 +1,84 @@
+package net.swedz.dreadful_curses.item.shiftersbane;
+
+import net.minecraft.core.Direction;
+import net.minecraft.core.Position;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ProjectileItem;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.level.Level;
+import net.swedz.dreadful_curses.DreadfulMobEffects;
+
+import java.util.List;
+import java.util.Optional;
+
+public final class SplashShiftersBaneItem extends Item implements ProjectileItem
+{
+	public SplashShiftersBaneItem(Properties properties)
+	{
+		super(properties);
+	}
+	
+	private static ItemStack convertStackForPotion(ItemStack stack)
+	{
+		var copy = stack.copyWithCount(1);
+		copy.set(
+				DataComponents.POTION_CONTENTS,
+				new PotionContents(
+						Optional.empty(),
+						Optional.of(DreadfulMobEffects.SHIFTERS_BANE.get().getColor()),
+						List.of(
+								new MobEffectInstance(
+										DreadfulMobEffects.SHIFTERS_BANE,
+										10 * 20
+								)
+						)
+				)
+		);
+		return copy;
+	}
+	
+	@Override
+	public InteractionResultHolder<ItemStack> use(
+			Level level,
+			Player player,
+			InteractionHand hand
+	)
+	{
+		var stack = player.getItemInHand(hand);
+		
+		if(!level.isClientSide())
+		{
+			var thrownPotionEntity = new ThrownPotion(level, player);
+			thrownPotionEntity.setItem(convertStackForPotion(stack));
+			thrownPotionEntity.shootFromRotation(player, player.getXRot(), player.getYRot(), -20, 0.5f, 1);
+			level.addFreshEntity(thrownPotionEntity);
+		}
+		
+		player.awardStat(Stats.ITEM_USED.get(this));
+		stack.consume(1, player);
+		
+		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+	}
+	
+	@Override
+	public Projectile asProjectile(
+			Level level,
+			Position position,
+			ItemStack stack,
+			Direction direction
+	)
+	{
+		var thrownPotionEntity = new ThrownPotion(level, position.x(), position.y(), position.z());
+		thrownPotionEntity.setItem(convertStackForPotion(stack));
+		return thrownPotionEntity;
+	}
+}

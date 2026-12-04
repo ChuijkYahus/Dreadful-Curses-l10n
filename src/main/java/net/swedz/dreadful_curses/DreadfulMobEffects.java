@@ -10,6 +10,7 @@ import net.swedz.dreadful_curses.datagen.client.provider.LanguageDatagenProvider
 import net.swedz.dreadful_curses.effect.BolsteringMightMobEffect;
 import net.swedz.dreadful_curses.effect.GuiltMobEffect;
 import net.swedz.dreadful_curses.effect.RevealedEffect;
+import net.swedz.dreadful_curses.effect.ShiftersBaneEffect;
 
 import java.util.function.Supplier;
 
@@ -33,6 +34,12 @@ public final class DreadfulMobEffects
 			"revealed",
 			"Revealed",
 			RevealedEffect::new
+	);
+	
+	public static final DeferredHolder<MobEffect, ShiftersBaneEffect> SHIFTERS_BANE = create(
+			"shifters_bane",
+			"Shifter's Bane",
+			ShiftersBaneEffect::new
 	);
 	
 	private static <E extends MobEffect> DeferredHolder<MobEffect, E> create(

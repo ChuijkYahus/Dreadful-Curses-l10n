@@ -2,6 +2,7 @@ package net.swedz.dreadful_curses.geas;
 
 import com.google.common.collect.Lists;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
+import com.sammy.malum.registry.common.MalumDamageTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
@@ -10,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Enemy;
 import net.swedz.dreadful_curses.DreadfulTags;
+import team.lodestar.lodestone.helpers.DamageTypeHelper;
 
 import java.util.List;
 
@@ -105,5 +107,10 @@ public final class CursedGeasHelper
 				true,
 				true
 		));
+	}
+	
+	public static void karma(LivingEntity entity, float damage)
+	{
+		entity.hurt(DamageTypeHelper.create(entity.level(), MalumDamageTypes.KARMIC), damage);
 	}
 }

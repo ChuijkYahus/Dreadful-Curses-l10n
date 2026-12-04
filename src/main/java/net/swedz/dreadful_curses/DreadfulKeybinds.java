@@ -2,12 +2,10 @@ package net.swedz.dreadful_curses;
 
 import com.google.common.collect.Sets;
 import com.mojang.blaze3d.platform.InputConstants;
-import com.sammy.malum.core.systems.geas.GeasEffect;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Unit;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
@@ -17,7 +15,6 @@ import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 import net.swedz.dreadful_curses.geas.vampirism.VampirismGeas;
 import net.swedz.dreadful_curses.network.packet.SetTransformationStatePacket;
-import net.swedz.tesseract.neoforge.cooldown.PlayerCooldowns;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.Collections;
@@ -94,29 +91,11 @@ public final class DreadfulKeybinds
 		var geas = CursedGeasHelper.getGeasOf(player, TransformationGeas.class);
 		if(geas != null)
 		{
-			if(PlayerCooldowns.isOnCooldown(player, TransformationGeas.COOLDOWN_KEY))
-			{
-				return;
-			}
 			var state = !player.hasData(DreadfulAttachments.TRANSFORMATION);
-			if(state)
+			if(TransformationGeas.tryTransformation(geas, player, state))
 			{
-				player.setData(DreadfulAttachments.TRANSFORMATION, Unit.INSTANCE);
+				new SetTransformationStatePacket(state).sendToServer();
 			}
-			else
-			{
-				player.removeData(DreadfulAttachments.TRANSFORMATION);
-			}
-			PlayerCooldowns.add(player, TransformationGeas.COOLDOWN_KEY, geas.getTransformationCooldown());
-			if(geas instanceof GeasEffect effect)
-			{
-				effect.setDirty();
-				effect.updateAttributes(player);
-				player.refreshDimensions();
-				player.setBoundingBox(player.getDimensions(player.getPose()).makeBoundingBox(player.position()));
-			}
-			geas.onTransform(player, state);
-			new SetTransformationStatePacket(state).sendToServer();
 		}
 	}
 	

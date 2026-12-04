@@ -51,13 +51,13 @@
             "dreadful_curses:john_chungus"
         ]
     },
-    "hunters_lantern.using": {
+    "huntsmans_eye.using": {
         "sounds": [
             "minecraft:block/trial_spawner/about_to_spawn_item"
         ],
-        "subtitle": "subtitles.dreadful_curses.hunters_lantern.using"
+        "subtitle": "subtitles.dreadful_curses.huntsmans_eye.using"
     },
-    "hunters_lantern.interrupted": {
+    "huntsmans_eye.interrupted": {
         "sounds": [
             {
                 "attenuation_distance": 8,
@@ -153,24 +153,24 @@
                 "volume": 0.9
             }
         ],
-        "subtitle": "subtitles.dreadful_curses.hunters_lantern.interrupted"
+        "subtitle": "subtitles.dreadful_curses.huntsmans_eye.interrupted"
     },
-    "hunters_lantern.activated": {
+    "huntsmans_eye.activated": {
         "sounds": [
             "malum:curiosities/augments/warping_engine_reverberates1",
             "malum:curiosities/augments/warping_engine_reverberates2",
             "malum:curiosities/augments/warping_engine_reverberates3",
             "malum:curiosities/augments/warping_engine_reverberates4"
         ],
-        "subtitle": "subtitles.dreadful_curses.hunters_lantern.activated"
+        "subtitle": "subtitles.dreadful_curses.huntsmans_eye.activated"
     },
-    "hunters_lantern.revealed": {
+    "huntsmans_eye.revealed": {
         "sounds": [
             {
                 "name": "minecraft:random/orb",
                 "volume": 0.25
             }
         ],
-        "subtitle": "subtitles.dreadful_curses.hunters_lantern.revealed"
+        "subtitle": "subtitles.dreadful_curses.huntsmans_eye.revealed"
     }
 }

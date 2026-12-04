@@ -9,7 +9,7 @@ import net.swedz.dreadful_curses.datagen.client.provider.ItemModelsDatagenProvid
 import net.swedz.dreadful_curses.item.BloodBottleItem;
 import net.swedz.dreadful_curses.item.BloodlustItem;
 import net.swedz.dreadful_curses.item.EncyclopediaOfCursesItem;
-import net.swedz.dreadful_curses.item.hunterslantern.HuntersLanternItem;
+import net.swedz.dreadful_curses.item.huntsmanseye.MedallionOfTheHuntsmansThirdEyeItem;
 import net.swedz.tesseract.neoforge.registry.SortOrder;
 import net.swedz.tesseract.neoforge.registry.common.CommonModelBuilders;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
@@ -52,14 +52,14 @@ public final class DreadfulItems
 			.withModel(ItemModelsDatagenProvider::bloodTieredHandheld)
 			.register();
 	
-	public static final ItemHolder<HuntersLanternItem> HUNTERS_LANTERN = create
+	public static final ItemHolder<MedallionOfTheHuntsmansThirdEyeItem> MEDALLION_OF_THE_HUNTSMANS_THIRD_EYE = create
 			(
-					"hunters_lantern",
-					"Hunter's Lantern",
-					HuntersLanternItem::new,
+					"medallion_of_the_huntsmans_third_eye",
+					"Medallion of the Huntsman's Third Eye",
+					MedallionOfTheHuntsmansThirdEyeItem::new,
 					DreadfulSortOrder.GEAR
 			)
-			.withModelBuilder(ItemModelsDatagenProvider::lanternGenerated)
+			.withModelBuilder(CommonModelBuilders::generated)
 			.register();
 	
 	public static Set<ItemHolder> values()

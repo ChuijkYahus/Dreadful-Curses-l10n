@@ -16,10 +16,10 @@ public final class DreadfulSounds
 	public static final Supplier<SoundEvent> LINGERING_CURSE_STARVATION = createVariableRangeEvent("lingering_curse.starvation", "Curse of Starvation");
 	public static final Supplier<SoundEvent> LINGERING_CURSE_LEVITATION = createVariableRangeEvent("lingering_curse.levitation", "Curse of Levitation");
 	
-	public static final Supplier<SoundEvent> HUNTERS_LANTERN_USING       = createVariableRangeEvent("hunters_lantern.using", "Casting Hunter's Lantern");
-	public static final Supplier<SoundEvent> HUNTERS_LANTERN_INTERRUPTED = createVariableRangeEvent("hunters_lantern.interrupted", "Interrupted Hunter's Lantern");
-	public static final Supplier<SoundEvent> HUNTERS_LANTERN_ACTIVATED   = createVariableRangeEvent("hunters_lantern.activated", "Activated Hunter's Lantern");
-	public static final Supplier<SoundEvent> HUNTERS_LANTERN_REVEALED    = createVariableRangeEvent("hunters_lantern.revealed", "Monster Revealed");
+	public static final Supplier<SoundEvent> HUNTSMANS_EYE_USING       = createVariableRangeEvent("huntsmans_eye.using", "Casting Huntsman's Eye");
+	public static final Supplier<SoundEvent> HUNTSMANS_EYE_INTERRUPTED = createVariableRangeEvent("huntsmans_eye.interrupted", "Interrupted Huntsman's Eye");
+	public static final Supplier<SoundEvent> HUNTSMANS_EYE_ACTIVATED   = createVariableRangeEvent("huntsmans_eye.activated", "Activated Huntsman's Eye");
+	public static final Supplier<SoundEvent> HUNTSMANS_EYE_REVEALED    = createVariableRangeEvent("huntsmans_eye.revealed", "Monster Revealed");
 	
 	private static Supplier<SoundEvent> createVariableRangeEvent(
 			String name,

@@ -8,7 +8,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import net.swedz.dreadful_curses.item.hunterslantern.DelayedReveal;
+import net.swedz.dreadful_curses.item.huntsmanseye.DelayedReveal;
 import net.swedz.dreadful_curses.lingeringcurse.hallucination.Hallucination;
 
 import java.util.Objects;

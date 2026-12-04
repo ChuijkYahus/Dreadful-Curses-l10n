@@ -1,4 +1,4 @@
-package net.swedz.dreadful_curses.item.hunterslantern;
+package net.swedz.dreadful_curses.item.huntsmanseye;
 
 import com.google.common.collect.Sets;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
@@ -26,7 +26,6 @@ import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
 import net.swedz.dreadful_curses.DreadfulMobEffects;
 import net.swedz.dreadful_curses.DreadfulSounds;
-import net.swedz.dreadful_curses.client.MalumlikeRenderHelper;
 import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import net.swedz.dreadful_curses.proxy.DreadfulProxy;
 import net.swedz.tesseract.neoforge.proxy.Proxies;
@@ -37,7 +36,6 @@ import team.lodestar.lodestone.systems.particle.builder.ScreenParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
-import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleDataBuilder;
 import team.lodestar.lodestone.systems.particle.screen.ScreenParticleHolder;
 
 import java.awt.Color;
@@ -46,9 +44,9 @@ import java.util.Set;
 import java.util.UUID;
 
 @EventBusSubscriber(modid = DreadfulCurses.ID)
-public final class HuntersLanternItem extends Item implements ParticleEmitterHandler.ItemParticleSupplier
+public final class MedallionOfTheHuntsmansThirdEyeItem extends Item implements ParticleEmitterHandler.ItemParticleSupplier
 {
-	public HuntersLanternItem(Properties properties)
+	public MedallionOfTheHuntsmansThirdEyeItem(Properties properties)
 	{
 		super(properties
 				.stacksTo(1));
@@ -103,7 +101,7 @@ public final class HuntersLanternItem extends Item implements ParticleEmitterHan
 				entity.getX(),
 				entity.getY(),
 				entity.getZ(),
-				DreadfulSounds.HUNTERS_LANTERN_INTERRUPTED.get(),
+				DreadfulSounds.HUNTSMANS_EYE_INTERRUPTED.get(),
 				SoundSource.PLAYERS,
 				1,
 				1
@@ -164,7 +162,7 @@ public final class HuntersLanternItem extends Item implements ParticleEmitterHan
 								(
 										LivingEntity.class,
 										bounds,
-										HuntersLanternItem::canBeRevealed
+										MedallionOfTheHuntsmansThirdEyeItem::canBeRevealed
 								)
 						.stream()
 						.map((target) -> new NearbyEntity(
@@ -212,7 +210,7 @@ public final class HuntersLanternItem extends Item implements ParticleEmitterHan
 					caster.getX(),
 					caster.getY(),
 					caster.getZ(),
-					DreadfulSounds.HUNTERS_LANTERN_REVEALED.get(),
+					DreadfulSounds.HUNTSMANS_EYE_REVEALED.get(),
 					SoundSource.PLAYERS,
 					1,
 					(float) data.delta() + 0.5f
@@ -254,12 +252,12 @@ public final class HuntersLanternItem extends Item implements ParticleEmitterHan
 			float y
 	)
 	{
-		var firstColor = new Color(255, 255, 0);
-		var secondColor = new Color(255, 255, 255);
+		var firstColor = new Color(255, 255, 255);
+		var secondColor = new Color(255, 255, 0);
 		
-		float alphaMultiplier = 0.5f;
+		float alphaMultiplier = 0.25f;
 		float time = level.getGameTime() + partialTick;
-		final SpinParticleDataBuilder spinDataBuilder = SpinParticleData.create(0, 1).setSpinOffset(0.025f * time % 6.28f).setEasing(Easing.EXPO_IN_OUT);
+		var spinDataBuilder = SpinParticleData.create(0, 1).setSpinOffset(0.025f * time % 6.28f).setEasing(Easing.EXPO_IN_OUT);
 		ScreenParticleBuilder.create(LodestoneScreenParticleTypes.STAR, target)
 				.setTransparencyData(GenericParticleData.create(0.11f * alphaMultiplier, 0f).setEasing(Easing.QUINTIC_IN).build())
 				.setScaleData(GenericParticleData.create((float) (0.75f + Math.sin(time * 0.05f) * 0.125f), 0).build())
@@ -267,12 +265,10 @@ public final class HuntersLanternItem extends Item implements ParticleEmitterHan
 				.setSpinData(spinDataBuilder.build())
 				.setLifetime(7)
 				.setRandomOffset(0.05f)
-				.spawnOnStack(0, 1)
+				.spawnOnStack(-3, -3)
 				.setScaleData(GenericParticleData.create((float) (0.75f - Math.sin(time * 0.075f) * 0.125f), 0).build())
 				.setColorData(ColorParticleData.create(secondColor, firstColor).build())
 				.setSpinData(spinDataBuilder.setSpinOffset(0.785f - 0.01f * time % 6.28f).build())
-				.spawnOnStack(0, 1);
-		
-		MalumlikeRenderHelper.spawnSwirlingScreenParticles(target, level, partialTick, 5, firstColor, secondColor, false);
+				.spawnOnStack(-3, -3);
 	}
 }

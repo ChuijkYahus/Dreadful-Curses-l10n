@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.swedz.dreadful_curses.client.item.CustomRendererClientItemExtension;
-import net.swedz.dreadful_curses.client.item.HuntersLanternClientItemExtension;
+import net.swedz.dreadful_curses.client.item.HuntsmansEyeClientItemExtension;
 import net.swedz.dreadful_curses.client.model.entity.BatItemInHandLayer;
 import net.swedz.dreadful_curses.client.model.item.BloodTieredItemUnbakedModel;
 import net.swedz.dreadful_curses.client.renderer.BloodTieredItemRenderer;
@@ -59,8 +59,8 @@ public final class DreadfulClient
 		);
 		
 		event.registerItem(
-				new HuntersLanternClientItemExtension(),
-				DreadfulItems.HUNTERS_LANTERN.asItem()
+				new HuntsmansEyeClientItemExtension(),
+				DreadfulItems.MEDALLION_OF_THE_HUNTSMANS_THIRD_EYE.asItem()
 		);
 	}
 	

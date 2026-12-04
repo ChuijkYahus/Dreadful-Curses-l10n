@@ -14,7 +14,7 @@ public final class UsingHuntersLanternSoundInstance extends AbstractTickableSoun
 	public UsingHuntersLanternSoundInstance(LivingEntity entity)
 	{
 		super(
-				DreadfulSounds.HUNTERS_LANTERN_USING.get(),
+				DreadfulSounds.HUNTSMANS_EYE_USING.get(),
 				SoundSource.PLAYERS,
 				SoundInstance.createUnseededRandom()
 		);

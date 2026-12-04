@@ -33,7 +33,7 @@ public class DreadfulClientProxy extends DreadfulProxy
 	public void finishUseHuntersLanternSound(LivingEntity entity)
 	{
 		var sound = new EntityBoundSoundInstance(
-				DreadfulSounds.HUNTERS_LANTERN_ACTIVATED.get(),
+				DreadfulSounds.HUNTSMANS_EYE_ACTIVATED.get(),
 				SoundSource.PLAYERS,
 				1,
 				1,

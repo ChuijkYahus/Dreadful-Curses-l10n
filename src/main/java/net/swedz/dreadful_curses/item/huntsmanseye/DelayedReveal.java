@@ -1,4 +1,4 @@
-package net.swedz.dreadful_curses.item.hunterslantern;
+package net.swedz.dreadful_curses.item.huntsmanseye;
 
 import java.util.UUID;
 

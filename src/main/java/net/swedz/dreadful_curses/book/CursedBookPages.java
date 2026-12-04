@@ -104,6 +104,42 @@ public final class CursedBookPages
 				.end();
 	}
 	
+	public static final Supplier<CodexEntryBuilder> MEDALLION_OF_THE_HUNTSMANS_THIRD_EYE = include(CursedBookPages::medallionOfTheHuntsmansThirdEye);
+	
+	private static CodexEntryBuilder medallionOfTheHuntsmansThirdEye()
+	{
+		return new CodexEntryBuilder
+				(
+						"medallion_of_the_huntsmans_third_eye",
+						DreadfulItems.MEDALLION_OF_THE_HUNTSMANS_THIRD_EYE,
+						"Medallion of the Huntsman's Third Eye",
+						"Show thyself, creatures of the night",
+						-1,
+						-2,
+						false
+				)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_GOOD)
+				.design(SMALL, RUNEWOOD, PAPER)
+				
+				.addPage()
+				.headline(
+						"Medallion of the Huntsman's Third Eye",
+						"""
+						Monsters have eluded me for too long. This medallion promises to remedy my struggle. Once \
+						activated, it will reveal all nearby monsters for a brief moment. Cursed beings especially \
+						become quite noticeable.
+						
+						This medallion resonates with those who have sworn the Oath of the Monster Hunter, granting a \
+						significant increase to its area of effect.\
+						"""
+				)
+				.end()
+				
+				.addPage()
+				.recipeSpiritInfusion(DreadfulItems.MEDALLION_OF_THE_HUNTSMANS_THIRD_EYE)
+				.end();
+	}
+	
 	public static final Supplier<CodexEntryBuilder> BLOODLUST = include(CursedBookPages::bloodlust);
 	
 	private static CodexEntryBuilder bloodlust()

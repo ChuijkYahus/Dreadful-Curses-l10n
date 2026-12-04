@@ -3,14 +3,18 @@ package net.swedz.dreadful_curses.effect;
 import net.minecraft.util.Unit;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.EffectCure;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulMobEffects;
 import net.swedz.dreadful_curses.geas.CursedGeasHelper;
+
+import java.util.Set;
 
 @EventBusSubscriber(modid = DreadfulCurses.ID)
 public final class RevealedEffect extends MobEffect
@@ -24,6 +28,14 @@ public final class RevealedEffect extends MobEffect
 	public RevealedEffect()
 	{
 		super(MobEffectCategory.HARMFUL, 0x94A061);
+	}
+	
+	@Override
+	public void fillEffectCures(
+			Set<EffectCure> cures,
+			MobEffectInstance effectInstance
+	)
+	{
 	}
 	
 	@SubscribeEvent

@@ -14,5 +14,5 @@ public final class DreadfulStyles
 	public static Style DEBUG_INFO = Style.EMPTY.applyFormats(ChatFormatting.GRAY);
 	
 	public static Style BOOK_ENTRY_TITLE_EVIL = Style.EMPTY.applyFormats(ChatFormatting.RED);
-	public static Style BOOK_ENTRY_TITLE_GOOD = Style.EMPTY.applyFormats(ChatFormatting.AQUA);
+	public static Style BOOK_ENTRY_TITLE_GOOD = Style.EMPTY.applyFormats(ChatFormatting.YELLOW);
 }

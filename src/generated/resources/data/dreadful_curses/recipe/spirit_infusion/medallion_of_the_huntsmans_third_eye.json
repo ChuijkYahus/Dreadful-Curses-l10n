@@ -1,0 +1,43 @@
+{
+  "type": "malum:spirit_infusion",
+  "extraInputs": [
+    {
+      "count": 16,
+      "item": "malum:hallowed_gold_ingot"
+    },
+    {
+      "count": 4,
+      "item": "malum:cthonic_gold_fragment"
+    },
+    {
+      "count": 2,
+      "item": "malum:warp_flux"
+    }
+  ],
+  "input": {
+    "count": 1,
+    "item": "minecraft:ender_eye"
+  },
+  "result": {
+    "count": 1,
+    "id": "dreadful_curses:medallion_of_the_huntsmans_third_eye"
+  },
+  "spirits": [
+    {
+      "type": "malum:sacred",
+      "count": 16
+    },
+    {
+      "type": "malum:arcane",
+      "count": 16
+    },
+    {
+      "type": "malum:eldritch",
+      "count": 8
+    },
+    {
+      "type": "malum:wicked",
+      "count": 4
+    }
+  ]
+}

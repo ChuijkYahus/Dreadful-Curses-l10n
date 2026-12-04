@@ -47,6 +47,22 @@ public final class RecipesDatagenProvider extends RecipeProvider
 				.addExtraItem(MalumItems.HALLOWED_GOLD_INGOT.get(), 2)
 				.save(output);
 		
+		new SpiritInfusionRecipeBuilder
+				(
+						Items.ENDER_EYE,
+						1,
+						DreadfulItems.MEDALLION_OF_THE_HUNTSMANS_THIRD_EYE.asItem(),
+						1
+				)
+				.addSpirit(MalumSpiritTypes.SACRED_SPIRIT, 16)
+				.addSpirit(MalumSpiritTypes.ARCANE_SPIRIT, 16)
+				.addSpirit(MalumSpiritTypes.ELDRITCH_SPIRIT, 8)
+				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 4)
+				.addExtraItem(MalumItems.HALLOWED_GOLD_INGOT.get(), 16)
+				.addExtraItem(MalumItems.CTHONIC_GOLD_FRAGMENT.get(), 4)
+				.addExtraItem(MalumItems.WARP_FLUX.get(), 2)
+				.save(output);
+		
 		new SoulBindingRecipeBuilder
 				(
 						MalumItems.SOUL_STAINED_STEEL_PLATING.get(),

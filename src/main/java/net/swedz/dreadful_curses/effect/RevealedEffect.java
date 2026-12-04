@@ -39,7 +39,7 @@ public final class RevealedEffect extends MobEffect
 	}
 	
 	@SubscribeEvent
-	private static void onAdd(MobEffectEvent.Added event)
+	private static void onAdded(MobEffectEvent.Added event)
 	{
 		if(event.getEffectInstance().getEffect().is(DreadfulMobEffects.REVEALED.getKey()))
 		{
@@ -57,7 +57,7 @@ public final class RevealedEffect extends MobEffect
 	}
 	
 	@SubscribeEvent
-	private static void onExpire(MobEffectEvent.Expired event)
+	private static void onExpired(MobEffectEvent.Expired event)
 	{
 		if(event.getEffectInstance().getEffect().is(DreadfulMobEffects.REVEALED.getKey()))
 		{

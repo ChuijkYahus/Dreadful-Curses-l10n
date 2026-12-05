@@ -337,7 +337,7 @@ public final class CursedBookPages
 						Consequences of immortality.
 						-You are undead
 						-Your desire for blood grows ever stronger
-						-While transformed, your health is greatly reduced\
+						-While transformed, your power is greatly reduced\
 						"""
 				)
 				.end();

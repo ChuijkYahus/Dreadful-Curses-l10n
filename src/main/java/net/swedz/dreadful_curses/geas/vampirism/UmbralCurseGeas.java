@@ -24,6 +24,7 @@ import net.swedz.dreadful_curses.DreadfulGeasa;
 import net.swedz.dreadful_curses.DreadfulTags;
 import net.swedz.dreadful_curses.client.GeasClientEffects;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
+import team.lodestar.lodestone.registry.common.LodestoneAttributes;
 
 import java.awt.Color;
 import java.util.function.Consumer;
@@ -95,6 +96,8 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 		this.addAttributeModifier(modifiers, NeoForgeMod.CREATIVE_FLIGHT, 1, AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(modifiers, Attributes.SCALE, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		this.addAttributeModifier(modifiers, Attributes.MAX_HEALTH, -0.7, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+		this.addAttributeModifier(modifiers, Attributes.ATTACK_DAMAGE, -0.7, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+		this.addAttributeModifier(modifiers, LodestoneAttributes.MAGIC_DAMAGE, -0.7, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		return modifiers;
 	}
 	

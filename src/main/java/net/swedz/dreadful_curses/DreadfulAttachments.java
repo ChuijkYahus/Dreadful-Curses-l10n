@@ -78,7 +78,7 @@ public final class DreadfulAttachments
 	
 	public static final Supplier<AttachmentType<Integer>> LAST_REVEALED_TIME = createNoSync(
 			"last_revealed_time",
-			() -> 0
+			() -> Integer.MIN_VALUE
 	);
 	
 	private static <T> Supplier<AttachmentType<T>> create(

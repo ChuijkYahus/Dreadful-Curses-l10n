@@ -2,28 +2,16 @@ package net.swedz.dreadful_curses.effect;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.neoforge.common.EffectCure;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.geas.CursedGeasHelper;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
-
-import java.util.Set;
 
 public final class ShiftersBaneEffect extends MobEffect
 {
 	public ShiftersBaneEffect()
 	{
 		super(MobEffectCategory.HARMFUL, 0xFF3E54);
-	}
-	
-	@Override
-	public void fillEffectCures(
-			Set<EffectCure> cures,
-			MobEffectInstance effectInstance
-	)
-	{
 	}
 	
 	@Override

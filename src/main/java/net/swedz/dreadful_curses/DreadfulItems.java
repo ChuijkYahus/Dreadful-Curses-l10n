@@ -3,6 +3,7 @@ package net.swedz.dreadful_curses;
 import com.google.common.collect.Maps;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.swedz.dreadful_curses.datagen.client.provider.ItemModelsDatagenProvider;
@@ -83,6 +84,7 @@ public final class DreadfulItems
 					DreadfulSortOrder.SHIFTERS_BANE.and(1)
 			)
 			.withModelBuilder(CommonModelBuilders::generated)
+			.withRegistrationListener(DispenserBlock::registerProjectileBehavior)
 			.register();
 	
 	public static final ItemHolder<ShiftersBaneSplashBottleItem> SHIFTERS_BANE_LINGERING_BOTTLE = create
@@ -93,6 +95,7 @@ public final class DreadfulItems
 					DreadfulSortOrder.SHIFTERS_BANE.and(2)
 			)
 			.withModelBuilder(CommonModelBuilders::generated)
+			.withRegistrationListener(DispenserBlock::registerProjectileBehavior)
 			.register();
 	
 	public static final ItemHolder<ShiftersBaneArrowItem> SHIFTERS_BANE_ARROW = create
@@ -104,6 +107,7 @@ public final class DreadfulItems
 			)
 			.tag(ItemTags.ARROWS)
 			.withModelBuilder(CommonModelBuilders::generated)
+			.withRegistrationListener(DispenserBlock::registerProjectileBehavior)
 			.register();
 	
 	public static Set<ItemHolder> values()

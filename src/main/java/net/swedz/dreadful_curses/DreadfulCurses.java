@@ -26,7 +26,7 @@ import org.slf4j.LoggerFactory;
 public final class DreadfulCurses
 {
 	public static final String ID = "dreadful_curses";
-	public static final String NAME = "Malum: Dreadful Curses";
+	public static final String NAME = "Dreadful Curses";
 	
 	public static ResourceLocation id(String path)
 	{

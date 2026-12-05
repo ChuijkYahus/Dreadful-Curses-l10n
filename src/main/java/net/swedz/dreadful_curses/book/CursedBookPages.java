@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.data.loading.DatagenModLoader;
 import net.swedz.dreadful_curses.DreadfulComponents;
 import net.swedz.dreadful_curses.DreadfulCurses;
@@ -138,6 +139,47 @@ public final class CursedBookPages
 				.addPage()
 				.recipeSpiritInfusion(DreadfulItems.MEDALLION_OF_THE_HUNTSMANS_THIRD_EYE)
 				.end();
+	}
+	
+	public static final Supplier<CodexEntryBuilder> SHIFTERS_BANE = include(CursedBookPages::shiftersBane);
+	
+	private static CodexEntryBuilder shiftersBane()
+	{
+		var builder = new CodexEntryBuilder
+				(
+						"shifters_bane",
+						DreadfulItems.SHIFTERS_BANE_BOTTLE,
+						"Shifter's Bane",
+						"I know what you are",
+						1,
+						-2,
+						false
+				)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_GOOD)
+				.design(SMALL, RUNEWOOD, PAPER)
+				
+				.addPage()
+				.headline(
+						"Shifter's Bane",
+						"""
+						Those who are willing to cast aside their humanity and bestow a curse upon themselves are most \
+						vile. Some are capable of transforming into more powerful or elusive forms. This elixer proves \
+						capable of hindering such transformations.\
+						"""
+				)
+				.end();
+		
+		for(var item : new ItemLike[]{
+				DreadfulItems.SHIFTERS_BANE_BOTTLE,
+				DreadfulItems.SHIFTERS_BANE_SPLASH_BOTTLE,
+				DreadfulItems.SHIFTERS_BANE_LINGERING_BOTTLE,
+				DreadfulItems.SHIFTERS_BANE_ARROW
+		})
+		{
+			builder.addPage().recipeSpiritInfusion(item).end();
+		}
+		
+		return builder;
 	}
 	
 	public static final Supplier<CodexEntryBuilder> BLOODLUST = include(CursedBookPages::bloodlust);

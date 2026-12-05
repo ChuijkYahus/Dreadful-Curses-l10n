@@ -7,15 +7,18 @@ import com.sammy.malum.registry.common.magic.MalumSpiritTypes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.swedz.dreadful_curses.DreadfulComponents;
+import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulGeasa;
 import net.swedz.dreadful_curses.DreadfulItems;
 import net.swedz.dreadful_curses.component.blood.BloodTier;
 import net.swedz.dreadful_curses.datagen.builtin.BuiltinBloodTiers;
+import net.swedz.tesseract.neoforge.compat.vanilla.recipe.ShapedRecipeBuilder;
 
 public final class RecipesDatagenProvider extends RecipeProvider
 {
@@ -33,6 +36,16 @@ public final class RecipesDatagenProvider extends RecipeProvider
 			HolderLookup.Provider registryAccess
 	)
 	{
+		new ShapedRecipeBuilder()
+				.define('B', MalumItems.ENCYCLOPEDIA_ESOTERICA.get())
+				.define('C', ItemTags.CANDLES)
+				.define('S', MalumItems.CURSED_SAPBALL.get())
+				.define('H', Items.SKELETON_SKULL, Items.WITHER_SKELETON_SKULL)
+				.pattern("BC")
+				.pattern("SH")
+				.output(DreadfulItems.ENCYCLOPEDIA_OF_CURSES, 1)
+				.offerTo(output, DreadfulCurses.id("encyclopedia_of_curses"));
+		
 		new SpiritInfusionRecipeBuilder
 				(
 						Items.IRON_SWORD,

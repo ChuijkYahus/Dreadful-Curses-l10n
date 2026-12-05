@@ -33,7 +33,8 @@ public final class ShiftersBaneSplashBottleItem extends Item implements Projecti
 			boolean lingering
 	)
 	{
-		super(properties);
+		super(properties
+				.stacksTo(8));
 		this.lingering = lingering;
 	}
 	

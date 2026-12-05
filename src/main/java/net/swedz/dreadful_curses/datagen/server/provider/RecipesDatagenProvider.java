@@ -21,17 +21,18 @@ public final class RecipesDatagenProvider extends RecipeProvider
 {
 	public RecipesDatagenProvider(GatherDataEvent event)
 	{
-		super(event.getGenerator().getPackOutput(), event.getLookupProvider());
+		super(
+				event.getGenerator().getPackOutput(),
+				event.getLookupProvider()
+		);
 	}
 	
 	@Override
-	protected void buildRecipes(RecipeOutput output, HolderLookup.Provider registryAccess)
+	protected void buildRecipes(
+			RecipeOutput output,
+			HolderLookup.Provider registryAccess
+	)
 	{
-		var bloodTiers = registryAccess.lookupOrThrow(BloodTier.KEY);
-		var mortalBlood = bloodTiers.getOrThrow(BuiltinBloodTiers.getKey(BuiltinBloodTiers.MORTAL));
-		var innocentBlood = bloodTiers.getOrThrow(BuiltinBloodTiers.getKey(BuiltinBloodTiers.INNOCENT));
-		var legendaryBlood = bloodTiers.getOrThrow(BuiltinBloodTiers.getKey(BuiltinBloodTiers.LEGENDARY));
-		
 		new SpiritInfusionRecipeBuilder
 				(
 						Items.IRON_SWORD,
@@ -62,6 +63,81 @@ public final class RecipesDatagenProvider extends RecipeProvider
 				.addExtraItem(MalumItems.CTHONIC_GOLD_FRAGMENT.get(), 4)
 				.addExtraItem(MalumItems.WARP_FLUX.get(), 2)
 				.save(output);
+		
+		new SpiritInfusionRecipeBuilder
+				(
+						Items.HONEY_BOTTLE,
+						1,
+						DreadfulItems.SHIFTERS_BANE_BOTTLE.asItem(),
+						2
+				)
+				.addSpirit(MalumSpiritTypes.AQUEOUS_SPIRIT, 2)
+				.addSpirit(MalumSpiritTypes.SACRED_SPIRIT, 2)
+				.addSpirit(MalumSpiritTypes.INFERNAL_SPIRIT, 2)
+				.addExtraItem(MalumItems.AURIC_EMBERS.get(), 1)
+				.addExtraItem(MalumItems.VOID_SALTS.get(), 1)
+				.save(output);
+		
+		new SpiritInfusionRecipeBuilder
+				(
+						Items.HONEY_BOTTLE,
+						1,
+						DreadfulItems.SHIFTERS_BANE_SPLASH_BOTTLE.asItem(),
+						2
+				)
+				.addSpirit(MalumSpiritTypes.AQUEOUS_SPIRIT, 3)
+				.addSpirit(MalumSpiritTypes.SACRED_SPIRIT, 2)
+				.addSpirit(MalumSpiritTypes.INFERNAL_SPIRIT, 2)
+				.addExtraItem(MalumItems.AURIC_EMBERS.get(), 1)
+				.addExtraItem(MalumItems.VOID_SALTS.get(), 1)
+				.addExtraItem(Items.GUNPOWDER, 1)
+				.save(output);
+		
+		new SpiritInfusionRecipeBuilder
+				(
+						Items.HONEY_BOTTLE,
+						1,
+						DreadfulItems.SHIFTERS_BANE_LINGERING_BOTTLE.asItem(),
+						2
+				)
+				.addSpirit(MalumSpiritTypes.AQUEOUS_SPIRIT, 4)
+				.addSpirit(MalumSpiritTypes.SACRED_SPIRIT, 2)
+				.addSpirit(MalumSpiritTypes.INFERNAL_SPIRIT, 2)
+				.addExtraItem(MalumItems.AURIC_EMBERS.get(), 1)
+				.addExtraItem(MalumItems.VOID_SALTS.get(), 1)
+				.addExtraItem(Items.GUNPOWDER, 1)
+				.addExtraItem(Items.DRAGON_BREATH, 1)
+				.save(output);
+		
+		new SpiritInfusionRecipeBuilder
+				(
+						Items.HONEY_BOTTLE,
+						1,
+						DreadfulItems.SHIFTERS_BANE_ARROW.asItem(),
+						16
+				)
+				.addSpirit(MalumSpiritTypes.AQUEOUS_SPIRIT, 5)
+				.addSpirit(MalumSpiritTypes.SACRED_SPIRIT, 2)
+				.addSpirit(MalumSpiritTypes.INFERNAL_SPIRIT, 2)
+				.addExtraItem(Items.ARROW, 16)
+				.addExtraItem(MalumItems.AURIC_EMBERS.get(), 1)
+				.addExtraItem(MalumItems.VOID_SALTS.get(), 1)
+				.addExtraItem(Items.GUNPOWDER, 1)
+				.addExtraItem(Items.DRAGON_BREATH, 1)
+				.save(output);
+		
+		this.geasa(output, registryAccess);
+	}
+	
+	private void geasa(
+			RecipeOutput output,
+			HolderLookup.Provider registryAccess
+	)
+	{
+		var bloodTiers = registryAccess.lookupOrThrow(BloodTier.KEY);
+		var mortalBlood = bloodTiers.getOrThrow(BuiltinBloodTiers.getKey(BuiltinBloodTiers.MORTAL));
+		var innocentBlood = bloodTiers.getOrThrow(BuiltinBloodTiers.getKey(BuiltinBloodTiers.INNOCENT));
+		var legendaryBlood = bloodTiers.getOrThrow(BuiltinBloodTiers.getKey(BuiltinBloodTiers.LEGENDARY));
 		
 		new SoulBindingRecipeBuilder
 				(

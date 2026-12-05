@@ -1,0 +1,35 @@
+{
+  "type": "malum:spirit_infusion",
+  "extraInputs": [
+    {
+      "count": 1,
+      "item": "malum:auric_embers"
+    },
+    {
+      "count": 1,
+      "item": "malum:void_salts"
+    }
+  ],
+  "input": {
+    "count": 1,
+    "item": "minecraft:honey_bottle"
+  },
+  "result": {
+    "count": 2,
+    "id": "dreadful_curses:shifters_bane"
+  },
+  "spirits": [
+    {
+      "type": "malum:aqueous",
+      "count": 2
+    },
+    {
+      "type": "malum:sacred",
+      "count": 2
+    },
+    {
+      "type": "malum:infernal",
+      "count": 2
+    }
+  ]
+}

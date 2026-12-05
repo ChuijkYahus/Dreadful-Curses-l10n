@@ -15,6 +15,7 @@
         "malum.accessor.TotemicRuneCurioItemAccessor",
         "minecraft.AccelerateHungerMixin",
         "minecraft.NoFoodFromNonVampiricFoodsMixin",
+        "minecraft.ShiftersBaneThrownPotionLingeringMixin",
         "minecraft.VampiresSensitiveToSmiteMixin"
     ],
     "client": [

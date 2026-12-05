@@ -1,12 +1,8 @@
 package net.swedz.dreadful_curses;
 
 import com.google.common.collect.Maps;
-import com.sammy.malum.common.item.food.BottledDrinkItem;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.swedz.dreadful_curses.datagen.client.provider.ItemModelsDatagenProvider;
@@ -15,7 +11,8 @@ import net.swedz.dreadful_curses.item.BloodlustItem;
 import net.swedz.dreadful_curses.item.EncyclopediaOfCursesItem;
 import net.swedz.dreadful_curses.item.huntsmanseye.MedallionOfTheHuntsmansThirdEyeItem;
 import net.swedz.dreadful_curses.item.shiftersbane.ShiftersBaneArrowItem;
-import net.swedz.dreadful_curses.item.shiftersbane.SplashShiftersBaneItem;
+import net.swedz.dreadful_curses.item.shiftersbane.ShiftersBaneBottleItem;
+import net.swedz.dreadful_curses.item.shiftersbane.ShiftersBaneSplashBottleItem;
 import net.swedz.tesseract.neoforge.registry.SortOrder;
 import net.swedz.tesseract.neoforge.registry.common.CommonModelBuilders;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
@@ -68,45 +65,44 @@ public final class DreadfulItems
 			.withModelBuilder(CommonModelBuilders::generated)
 			.register();
 	
+	public static final ItemHolder<ShiftersBaneBottleItem> SHIFTERS_BANE_BOTTLE = create
+			(
+					"shifters_bane",
+					"Bottle of Shifter's Bane",
+					ShiftersBaneBottleItem::new,
+					DreadfulSortOrder.SHIFTERS_BANE.and(0)
+			)
+			.withModelBuilder(CommonModelBuilders::generated)
+			.register();
+	
+	public static final ItemHolder<ShiftersBaneSplashBottleItem> SHIFTERS_BANE_SPLASH_BOTTLE = create
+			(
+					"shifters_bane_splash",
+					"Splash Bottle of Shifter's Bane",
+					(p) -> new ShiftersBaneSplashBottleItem(p, false),
+					DreadfulSortOrder.SHIFTERS_BANE.and(1)
+			)
+			.withModelBuilder(CommonModelBuilders::generated)
+			.register();
+	
+	public static final ItemHolder<ShiftersBaneSplashBottleItem> SHIFTERS_BANE_LINGERING_BOTTLE = create
+			(
+					"shifters_bane_lingering",
+					"Lingering Bottle of Shifter's Bane",
+					(p) -> new ShiftersBaneSplashBottleItem(p, true),
+					DreadfulSortOrder.SHIFTERS_BANE.and(2)
+			)
+			.withModelBuilder(CommonModelBuilders::generated)
+			.register();
+	
 	public static final ItemHolder<ShiftersBaneArrowItem> SHIFTERS_BANE_ARROW = create
 			(
 					"shifters_bane_arrow",
 					"Arrow of Shifter's Bane",
 					ShiftersBaneArrowItem::new,
-					DreadfulSortOrder.GEAR
+					DreadfulSortOrder.SHIFTERS_BANE.and(3)
 			)
 			.tag(ItemTags.ARROWS)
-			.withModelBuilder(CommonModelBuilders::generated)
-			.register();
-	
-	public static final ItemHolder<BottledDrinkItem> SHIFTERS_BANE_BOTTLE = create
-			(
-					"shifters_bane",
-					"Bottle of Shifter's Bane",
-					BottledDrinkItem::new,
-					DreadfulSortOrder.GEAR
-			)
-			.withModelBuilder(CommonModelBuilders::generated)
-			.withProperties((p) -> p.food(new FoodProperties.Builder()
-					.alwaysEdible()
-					.effect(
-							() -> new MobEffectInstance(
-									DreadfulMobEffects.SHIFTERS_BANE,
-									60 * 20
-							),
-							1
-					)
-					.usingConvertsTo(Items.GLASS_BOTTLE)
-					.build()))
-			.register();
-	
-	public static final ItemHolder<SplashShiftersBaneItem> SHIFTERS_BANE_SPLASH_BOTTLE = create
-			(
-					"shifters_bane_splash",
-					"Splash Bottle of Shifter's Bane",
-					SplashShiftersBaneItem::new,
-					DreadfulSortOrder.GEAR
-			)
 			.withModelBuilder(CommonModelBuilders::generated)
 			.register();
 	

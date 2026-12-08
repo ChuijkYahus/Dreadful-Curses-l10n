@@ -55,6 +55,28 @@ public interface DreadfulPositiveEffectText
 		
 		@LangKey(text = "Protected from sunlight")
 		MutableComponent protectedFromSunlight();
+		
+		@LangKey(text = "Sprinting, swimming, and jumping does not exhaust you")
+		MutableComponent noMovementExhaustion();
+		
+		@LangKey(text = "Moonlight boosts your vitality")
+		MutableComponent moonlightVitality();
+		
+		@LangKey(text = "Nearby pack members grant Bolstering Might")
+		MutableComponent packTactics();
+		
+		@LangKey(text = "Your claws deal extra damage and yield spirit collection")
+		MutableComponent clawAttacks();
+		
+		@LangKey(text = "You can lunge forward executing low health creatures <lycan_lunge_keybind>")
+		MutableComponent lycanLunge();
+		
+		@PlaceholderKey("lycan_lunge_keybind")
+		default MutableComponent lycanLungeKeybind()
+		{
+			var id = DreadfulKeybinds.LYCAN_LUNGE.id();
+			return DreadfulCurses.text().boxedKeybind(id.toLanguageKey());
+		}
 	}
 	
 	default MutableComponent fightingMonstersGrantsBolsteringMight()
@@ -85,5 +107,30 @@ public interface DreadfulPositiveEffectText
 	default MutableComponent protectedFromSunlight()
 	{
 		return this.line(this.inner().protectedFromSunlight());
+	}
+	
+	default MutableComponent noMovementExhaustion()
+	{
+		return this.line(this.inner().noMovementExhaustion());
+	}
+	
+	default MutableComponent moonlightVitality()
+	{
+		return this.line(this.inner().moonlightVitality());
+	}
+	
+	default MutableComponent packTactics()
+	{
+		return this.line(this.inner().packTactics());
+	}
+	
+	default MutableComponent clawAttacks()
+	{
+		return this.line(this.inner().clawAttacks());
+	}
+	
+	default MutableComponent lycanLunge()
+	{
+		return this.line(this.inner().lycanLunge());
 	}
 }

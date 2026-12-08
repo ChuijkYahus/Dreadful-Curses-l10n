@@ -2,6 +2,7 @@ package net.swedz.dreadful_curses;
 
 import com.google.common.collect.Sets;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.sammy.malum.core.handlers.GeasEffectHandler;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -12,8 +13,9 @@ import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.swedz.dreadful_curses.client.EyesOfTheNightHandler;
 import net.swedz.dreadful_curses.geas.CursedGeasHelper;
+import net.swedz.dreadful_curses.geas.DarkVisionGeas;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
-import net.swedz.dreadful_curses.geas.vampirism.VampirismGeas;
+import net.swedz.dreadful_curses.geas.lycanthropy.LycanCurseGeas;
 import net.swedz.dreadful_curses.network.packet.SetTransformationStatePacket;
 import org.lwjgl.glfw.GLFW;
 
@@ -66,7 +68,7 @@ public final class DreadfulKeybinds
 	private static void toggleEyesOfTheNight()
 	{
 		var player = Minecraft.getInstance().player;
-		if(VampirismGeas.isVampire(player))
+		if(CursedGeasHelper.hasGeasOf(player, DarkVisionGeas.class))
 		{
 			EyesOfTheNightHandler.toggle();
 		}
@@ -99,7 +101,37 @@ public final class DreadfulKeybinds
 		}
 	}
 	
-	private static Keybind create(String name, String englishName, Function<String, KeyMapping> creator, Runnable action)
+	public static final Keybind LYCAN_LUNGE = create(
+			"lycan_lunge",
+			"Lycan Lunge",
+			(id) -> new KeyMapping(
+					id,
+					KeyConflictContext.IN_GAME,
+					InputConstants.Type.KEYSYM,
+					GLFW.GLFW_KEY_UNKNOWN,
+					CATEGORY
+			),
+			DreadfulKeybinds::lycanLunge
+	);
+	
+	private static void lycanLunge()
+	{
+		var player = Minecraft.getInstance().player;
+		if(player.hasData(DreadfulAttachments.TRANSFORMATION) &&
+		   !player.hasData(DreadfulAttachments.LYCAN_LUNGE) &&
+		   GeasEffectHandler.hasGeasEffect(player, DreadfulGeasa.LYCAN_CURSE) &&
+		   LycanCurseGeas.canLunge(player))
+		{
+			LycanCurseGeas.lunge(player);
+		}
+	}
+	
+	private static Keybind create(
+			String name,
+			String englishName,
+			Function<String, KeyMapping> creator,
+			Runnable action
+	)
 	{
 		var id = DreadfulCurses.id(name);
 		var descriptionId = Util.makeDescriptionId("key", id);

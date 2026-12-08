@@ -208,5 +208,34 @@ public final class RecipesDatagenProvider extends RecipeProvider
 				.addExtraItem(new SizedIngredient(DataComponentIngredient.of(false, DreadfulComponents.BLOOD_TIER, innocentBlood, DreadfulItems.BLOOD_BOTTLE), 32))
 				.addExtraItem(new SizedIngredient(DataComponentIngredient.of(false, DreadfulComponents.BLOOD_TIER, legendaryBlood, DreadfulItems.BLOOD_BOTTLE), 16))
 				.save(output);
+		
+		new SoulBindingRecipeBuilder
+				(
+						MalumItems.GRIM_TALC.get(),
+						8,
+						DreadfulGeasa.LUNAR_CURSE
+				)
+				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 32)
+				.addSpirit(MalumSpiritTypes.AERIAL_SPIRIT, 32)
+				.addExtraItem(MalumItems.ASTRAL_WEAVE.get(), 8)
+				.addExtraItem(MalumItems.NULL_SLATE.get(), 8)
+				.addExtraItem(MalumItems.CONCENTRATED_GLUTTONY.get(), 16)
+				.addExtraItem(Items.GHAST_TEAR, 8)
+				.save(output);
+		
+		new SoulBindingRecipeBuilder
+				(
+						DreadfulItems.CURSED_RESONANCE.asItem(),
+						1,
+						DreadfulGeasa.LYCAN_CURSE
+				)
+				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 64)
+				.addSpirit(MalumSpiritTypes.AERIAL_SPIRIT, 64)
+				.addSpirit(MalumSpiritTypes.ELDRITCH_SPIRIT, 64)
+				.addExtraItem(MalumItems.GRIM_TALC.get(), 32)
+				.addExtraItem(MalumItems.WIND_NUCLEUS.get(), 16)
+				.addExtraItem(MalumItems.CONCENTRATED_GLUTTONY.get(), 32)
+				.addExtraItem(Items.GHAST_TEAR, 16)
+				.save(output);
 	}
 }

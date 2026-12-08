@@ -14,9 +14,13 @@
         "malum.GeasTooltipMixin",
         "malum.accessor.TotemicRuneCurioItemAccessor",
         "minecraft.AccelerateHungerMixin",
-        "minecraft.NoFoodFromNonVampiricFoodsMixin",
+        "minecraft.LycanBitePlayerTouchMixin",
+        "minecraft.LycanPreventNegativeEffectsEatingMixin",
+        "minecraft.OnlySomeFoodsHungeringDesireGeasFoodsMixin",
         "minecraft.ShiftersBaneThrownPotionLingeringMixin",
-        "minecraft.VampiresSensitiveToSmiteMixin"
+        "minecraft.VampiresSensitiveToSmiteMixin",
+        "minecraft.movementexhaustion.MovementExhaustionPlayerMixin",
+        "minecraft.movementexhaustion.MovementExhaustionServerPlayerMixin"
     ],
     "client": [
         "malum.CustomGeasDistortionMixin",

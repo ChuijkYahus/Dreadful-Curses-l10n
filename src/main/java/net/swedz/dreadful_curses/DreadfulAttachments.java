@@ -81,6 +81,17 @@ public final class DreadfulAttachments
 			() -> Integer.MIN_VALUE
 	);
 	
+	public static final Supplier<AttachmentType<Long>> LAST_KILLED_SECONDS_AGO = create(
+			"last_killed_seconds_ago",
+			() -> AttachmentType.builder(() -> 0L)
+					.serialize(Codec.LONG)
+					.sync(ByteBufCodecs.VAR_LONG)
+					.copyOnDeath()
+					.build()
+	);
+	
+	public static final Supplier<AttachmentType<Unit>> LYCAN_LUNGE = createTransientState("lycan_lunge");
+	
 	private static <T> Supplier<AttachmentType<T>> create(
 			String name,
 			Supplier<AttachmentType<T>> supplier

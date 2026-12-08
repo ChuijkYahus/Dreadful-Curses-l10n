@@ -1,0 +1,40 @@
+{
+  "type": "malum:soul_binding",
+  "extraInputs": [
+    {
+      "count": 32,
+      "item": "malum:grim_talc"
+    },
+    {
+      "count": 16,
+      "item": "malum:wind_nucleus"
+    },
+    {
+      "count": 32,
+      "item": "malum:concentrated_gluttony"
+    },
+    {
+      "count": 16,
+      "item": "minecraft:ghast_tear"
+    }
+  ],
+  "input": {
+    "count": 1,
+    "item": "dreadful_curses:cursed_resonance"
+  },
+  "result": "dreadful_curses:lycan_curse",
+  "spirits": [
+    {
+      "type": "malum:wicked",
+      "count": 64
+    },
+    {
+      "type": "malum:aerial",
+      "count": 64
+    },
+    {
+      "type": "malum:eldritch",
+      "count": 64
+    }
+  ]
+}

@@ -38,6 +38,18 @@ public interface DreadfulNegativeEffectText
 		@LangKey(text = "You are undead")
 		MutableComponent undead();
 		
+		@LangKey(text = "Addiction to slaughter")
+		MutableComponent addictionToSlaughter();
+		
+		@LangKey(text = "Only raw meat satiates your hunger")
+		MutableComponent onlyRawMeatFood();
+		
+		@LangKey(text = "Malignant weapons always critically hit you")
+		MutableComponent malignantWeaponsCritYou();
+		
+		@LangKey(text = "Weapons are significantly less effective")
+		MutableComponent weaponsLessEffective();
+		
 		@LangKey(text = "Lingers on your soul")
 		MutableComponent lingersOnYourSoul();
 	}
@@ -70,6 +82,26 @@ public interface DreadfulNegativeEffectText
 	default MutableComponent undead()
 	{
 		return this.line(this.inner().undead());
+	}
+	
+	default MutableComponent addictionToSlaughter()
+	{
+		return this.line(this.inner().addictionToSlaughter());
+	}
+	
+	default MutableComponent onlyRawMeatFood()
+	{
+		return this.line(this.inner().onlyRawMeatFood());
+	}
+	
+	default MutableComponent malignantWeaponsCritYou()
+	{
+		return this.line(this.inner().malignantWeaponsCritYou());
+	}
+	
+	default MutableComponent weaponsLessEffective()
+	{
+		return this.line(this.inner().weaponsLessEffective());
 	}
 	
 	default MutableComponent lingersOnYourSoul()

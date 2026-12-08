@@ -4,6 +4,7 @@ import com.sammy.malum.core.systems.geas.GeasEffectType;
 import com.sammy.malum.registry.common.magic.MalumGeasEffectTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -13,8 +14,10 @@ public final class DreadfulTags
 {
 	public interface Items
 	{
-		TagKey<Item> VAMPIRE_FOODS = create("vampire_foods");
-		TagKey<Item> CURSED        = create("cursed");
+		TagKey<Item> VAMPIRE_FOODS    = create("vampire_foods");
+		TagKey<Item> WEREWOLF_FOODS   = create("werewolf_foods");
+		TagKey<Item> CURSED           = create("cursed");
+		TagKey<Item> MALIGNANT_WEAPON = create("malignant_weapon");
 		
 		private static TagKey<Item> create(String path)
 		{
@@ -32,6 +35,8 @@ public final class DreadfulTags
 		TagKey<EntityType<?>> LIVING     = create("living");
 		TagKey<EntityType<?>> NOT_LIVING = create("not_living");
 		
+		TagKey<EntityType<?>> IS_PACK_MEMBER = create("is_pack_member");
+		
 		private static TagKey<EntityType<?>> create(String path)
 		{
 			return TagKey.create(Registries.ENTITY_TYPE, DreadfulCurses.id(path));
@@ -41,10 +46,21 @@ public final class DreadfulTags
 	public interface MobEffects
 	{
 		TagKey<MobEffect> BYPASSES_NEGATIVE_EFFECT_DURATION_ATTRIBUTE = create("bypasses_negative_effect_duration_attribute");
+		TagKey<MobEffect> WEREWOLF_IMMUNE_FROM_EATING                 = create("werewolf_immune_from_eating");
 		
 		private static TagKey<MobEffect> create(String path)
 		{
 			return TagKey.create(Registries.MOB_EFFECT, DreadfulCurses.id(path));
+		}
+	}
+	
+	public interface DamageTypes
+	{
+		TagKey<DamageType> TRIGGERS_PACK_TACTICS = create("triggers_pack_tactics");
+		
+		private static TagKey<DamageType> create(String path)
+		{
+			return TagKey.create(Registries.DAMAGE_TYPE, DreadfulCurses.id(path));
 		}
 	}
 	

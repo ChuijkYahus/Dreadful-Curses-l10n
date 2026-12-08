@@ -172,5 +172,109 @@
             }
         ],
         "subtitle": "subtitles.dreadful_curses.huntsmans_eye.revealed"
+    },
+    "lycanthropy.hunger": {
+        "sounds": [
+            {
+                "name": "minecraft:mob/wolf/growl1",
+                "volume": 0.25,
+                "pitch": 0.75
+            },
+            {
+                "name": "minecraft:mob/wolf/growl2",
+                "volume": 0.25,
+                "pitch": 0.75
+            },
+            {
+                "name": "minecraft:mob/wolf/growl3",
+                "volume": 0.25,
+                "pitch": 0.75
+            }
+        ],
+        "subtitle": "subtitles.dreadful_curses.lycanthropy.hunger"
+    },
+    "lycanthropy.claws": {
+        "sounds": [
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep1",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep2",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep3",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep4",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep5",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep6",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep7",
+                "volume": 1,
+                "pitch": 1.25
+            }
+        ],
+        "subtitle": "subtitles.dreadful_curses.lycanthropy.claws"
+    },
+    "lycanthropy.lunge": {
+        "sounds": [
+            {
+                "name": "minecraft:entity/player/attack/knockback1",
+                "volume": 0.7,
+                "pitch": 0.01
+            },
+            {
+                "name": "minecraft:entity/player/attack/knockback2",
+                "volume": 0.7,
+                "pitch": 0.01
+            },
+            {
+                "name": "minecraft:entity/player/attack/knockback3",
+                "volume": 0.7,
+                "pitch": 0.01
+            },
+            {
+                "name": "minecraft:entity/player/attack/knockback4",
+                "volume": 0.7,
+                "pitch": 0.01
+            }
+        ],
+        "subtitle": "subtitles.dreadful_curses.lycanthropy.lunge"
+    },
+    "lycanthropy.bite": {
+        "sounds": [
+            {
+                "name": "minecraft:mob/zombie/woodbreak",
+                "volume": 0.5,
+                "pitch": 1.5
+            }
+        ],
+        "subtitle": "subtitles.dreadful_curses.lycanthropy.bite"
+    },
+    "cursed.transformation": {
+        "sounds": [
+            "malum:curiosities/geas/berserker_impact1",
+            "malum:curiosities/geas/berserker_impact2",
+            "malum:curiosities/geas/berserker_impact3",
+            "malum:curiosities/geas/berserker_impact4"
+        ],
+        "subtitle": "subtitles.dreadful_curses.cursed.transformation"
     }
 }

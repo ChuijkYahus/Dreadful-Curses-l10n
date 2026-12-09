@@ -406,6 +406,7 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 			if(target.isDeadOrDying())
 			{
 				player.getFoodData().eat(10, 10);
+				PlayerCooldowns.remove(player, LUNGE_COOLDOWN_KEY);
 			}
 		}
 		

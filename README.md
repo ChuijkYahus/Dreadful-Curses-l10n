@@ -24,6 +24,14 @@ vampiric abilities such as the ability to transform into a bat.
 <!-- Direct image link: ![Bat Transformation](https://raw.githubusercontent.com/Swedz/Dreadful-Curses/refs/heads/1.21.1/src/main/resources/assets/dreadful_curses/readme/bat_transformation.gif) -->
 ![Bat Transformation](src/main/resources/assets/dreadful_curses/readme/bat_transformation.gif)
 
+### Lunar and Lycan Curses
+
+Answer the call of the moon and curse yourself with lycanthropy. Hunt your prey and devour raw meat to sustain
+yourself. Evolve the Lunar Curse into the Lycan Curse, granting you the powerful transformation of a large wolf.
+
+<!-- Direct image link: ![Wolf Transformation](https://raw.githubusercontent.com/Swedz/Dreadful-Curses/refs/heads/1.21.1/src/main/resources/assets/dreadful_curses/readme/wolf_transformation.gif) -->
+![Wolf Transformation](src/main/resources/assets/dreadful_curses/readme/wolf_transformation.gif)
+
 ### Oath of the Monster Hunter
 
 Reject the temptation of curses and pledge to destroy all evil. Gain increased strength against monstrous creatures.
